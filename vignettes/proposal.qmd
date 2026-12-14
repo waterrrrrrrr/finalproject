@@ -2,6 +2,7 @@
 title: "Proposal: Physical Activity, Pulse Rate, and Regional Patterns of Firearm Legislation"
 author: "Jialan Yang"
 date: 2026-11-18
+bibliography: refs.bib
 vignette: >
   %\VignetteIndexEntry{Proposal: Physical Activity, Pulse Rate, and Regional Patterns of Firearm Legislation}
   %\VignetteEngine{quarto::html}
@@ -18,7 +19,7 @@ For my final project, I plan to explore two datasets introduced in class: NHANES
 
 **How are participation in physical activity and weekly activity frequency associated with pulse rate among adults aged 19–40?**
 
-Previous research suggests that regular exercise can lower resting heart rate (Reimers et al., 2018). I am interested in whether a similar pattern can be observed among young adults in NHANES and whether more frequent activity is associated with a lower pulse rate.
+Previous research suggests that regular exercise can lower resting heart rate [@reimers2018]. I am interested in whether a similar pattern can be observed among young adults in NHANES and whether more frequent activity is associated with a lower pulse rate.
 
 ### Data and variables
 
@@ -51,7 +52,7 @@ Rather than counting how many laws each state has changed, I want to examine the
 
 ### Data and variables
 
-I will use the `gunleg` dataset included in the course project package, derived from RAND's State Firearm Law Database. The **unit of analysis** is a recorded law entry, including implementations, modifications, and repeals. The study population consists of entries for the 50 U.S. states with effective years 2000–2024; I will exclude 2025 because RAND's current documentation describes coverage only through September 1 of that year.
+I will use the `gunleg` dataset included in the course project package, derived from RAND's State Firearm Law Database [@hoch2026]. The **unit of analysis** is a recorded law entry, including implementations, modifications, and repeals. The study population consists of entries for the 50 U.S. states with effective years 2000–2024; I will exclude 2025 because RAND's current documentation describes coverage only through September 1 of that year.
 
 | Role | Variable | Definition and coding |
 |---|---|---|
@@ -70,12 +71,15 @@ I plan to account for effective year and law class in a simple logistic regressi
 
 These results will describe the direction of entries in RAND's selected law classes, not all legislative activity or the overall strictness of current laws. The study will not estimate the effect of legislation on firearm mortality. A comparison with mortality data could be a later extension if recommended by the teaching team.
 
-## References
+## Data documentation
 
 - National Center for Health Statistics. [National Health and Nutrition Examination Survey (NHANES)](https://www.cdc.gov/nchs/nhanes/index.html).
 - [NHANES R package documentation](https://cran.r-project.org/web/packages/NHANES/refman/NHANES.html).
-- Reimers, A. K., Knapp, G., & Reimers, C. D. (2018). Effects of exercise on the resting heart rate: A systematic review and meta-analysis of interventional studies. *Journal of Clinical Medicine, 7*(12), 503. <https://doi.org/10.3390/jcm7120503>
-- Hoch, E., Nabel, A., Fauerbach, G. W., Morral, A. R., Schell, T. L., & Smucker, S. (2026). [Development of the RAND State Firearm Law Database and Supporting Materials](https://www.rand.org/pubs/tools/TLA243-2-v4.html). RAND Corporation.
+
+## References
+
+::: {#refs}
+:::
 
 ## AI Use Disclosure
 - Model: OpenAI ChatGPT (GPT-6).
@@ -86,3 +90,5 @@ These results will describe the direction of entries in RAND's selected law clas
 3. "How can I study regional differences in firearm legislative changes using regional grouping, heatmaps, and chi-square tests?"
 4. "Help me refine the wording, improve clarity and grammar, and adjust the Markdown formatting of the proposal for my two selected research topics, following the course instructions."
 
+
+**December 14 update:** OpenAI ChatGPT (GPT-6.2) assisted with checking the repository against the course requirements and converting the two existing research references to BibTeX/citeproc. No data analysis results were generated for this update. The original research questions and analysis plan are retained.
