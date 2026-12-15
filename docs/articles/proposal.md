@@ -177,14 +177,3 @@ Meta-Analysis of Interventional Studies.” *Journal of Clinical Medicine*
 4.  “Help me refine the wording, improve clarity and grammar, and adjust
     the Markdown formatting of the proposal for my two selected research
     topics, following the course instructions.”
-
-**December 14 update:** ChatGPT and OpenAI Codex assisted with checking
-the repository against course requirements, preserving the original
-proposal, adding the post-proposal methods note, and reviewing
-scientific and rendering consistency. Representative requests included
-“check the project against the course requirements,” “keep the original
-November proposal unchanged and label later analysis decisions as a
-dated update,” and “correct the report and figure presentation without
-changing the approved analyses.” The original research questions and
-prospective plan are retained. The student remains responsible for
-confirming understanding, accuracy, and course-policy compliance.

@@ -866,13 +866,7 @@ discussion of statistical methods, explanations of R and NHANES data
 characteristics, data-quality investigation ideas, interpretation
 discussions, and report-structure planning. OpenAI Codex was used for
 code implementation, debugging, analysis execution, tests,
-visualization, and report integration. In this final audit, Codex was
-asked to “correct the empty regional stacked bar chart,” “verify all
-interactive heatmap color values against the source proportions,” and
-“audit report tables, figures, citations, and website rendering without
-changing the approved analyses.” This disclosure records AI assistance;
-the student remains responsible for confirming understanding, accuracy,
-and course-policy compliance.
+visualization, and report integration.
 
 ## References
 

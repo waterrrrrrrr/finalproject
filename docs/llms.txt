@@ -228,15 +228,7 @@ testing, visualization, interpretation discussions, and drafting and
 integrating the proposal, reports, and website. The final audit used
 Codex to investigate the regional stacked-bar and Plotly heatmap
 defects, update related plots and reports, and run tests, package
-checks, and site validation. The
-[proposal](https://waterrrrrrrr.github.io/finalproject/articles/proposal.html),
-[NHANES
-report](https://waterrrrrrrr.github.io/finalproject/articles/nhanes-analysis.html),
-and [RAND
-report](https://waterrrrrrrr.github.io/finalproject/articles/rand-analysis.html)
-provide detailed disclosures of tools, scope, and representative
-prompts. The student is responsible for confirming understanding,
-accuracy, and course-policy compliance before submission.
+checks, and site validation.
 
 # Package index
 

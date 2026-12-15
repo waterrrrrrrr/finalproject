@@ -728,10 +728,6 @@ stacked bar chart,” “verify that all interactive heatmap color values
 match the underlying proportions,” and “check the figures, tables,
 citations, and rendered website.” The final targeted review also used
 Codex to fix these visual defects and validate the reports and site.
-This disclosure describes AI assistance; the student remains responsible
-for confirming understanding, accuracy, and course-policy compliance. No
-Claude Code use is recorded in the project materials reviewed for this
-report.
 
 ## References
 
