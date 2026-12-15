@@ -17,9 +17,10 @@ project website.
 frequency associated with pulse rate among adults aged 19–40?**
 
 Previous research suggests that regular exercise can lower resting heart
-rate (Reimers et al., 2018). I am interested in whether a similar
-pattern can be observed among young adults in NHANES and whether more
-frequent activity is associated with a lower pulse rate.
+rate ([Reimers et al. 2018](#ref-reimers2018)). I am interested in
+whether a similar pattern can be observed among young adults in NHANES
+and whether more frequent activity is associated with a lower pulse
+rate.
 
 ### Data and variables
 
@@ -78,12 +79,12 @@ have shifted over time.
 ### Data and variables
 
 I will use the `gunleg` dataset included in the course project package,
-derived from RAND’s State Firearm Law Database. The **unit of analysis**
-is a recorded law entry, including implementations, modifications, and
-repeals. The study population consists of entries for the 50 U.S. states
-with effective years 2000–2024; I will exclude 2025 because RAND’s
-current documentation describes coverage only through September 1 of
-that year.
+derived from RAND’s State Firearm Law Database ([Hoch et al.
+2026](#ref-hoch2026)). The **unit of analysis** is a recorded law entry,
+including implementations, modifications, and repeals. The study
+population consists of entries for the 50 U.S. states with effective
+years 2000–2024; I will exclude 2025 because RAND’s current
+documentation describes coverage only through September 1 of that year.
 
 | Role | Variable | Definition and coding |
 |----|----|----|
@@ -119,22 +120,25 @@ current laws. The study will not estimate the effect of legislation on
 firearm mortality. A comparison with mortality data could be a later
 extension if recommended by the teaching team.
 
-## References
+## Data documentation
 
 - National Center for Health Statistics. [National Health and Nutrition
   Examination Survey
   (NHANES)](https://www.cdc.gov/nchs/nhanes/index.html).
 - [NHANES R package
   documentation](https://cran.r-project.org/web/packages/NHANES/refman/NHANES.html).
-- Reimers, A. K., Knapp, G., & Reimers, C. D. (2018). Effects of
-  exercise on the resting heart rate: A systematic review and
-  meta-analysis of interventional studies. *Journal of Clinical
-  Medicine, 7*(12), 503. <https://doi.org/10.3390/jcm7120503>
-- Hoch, E., Nabel, A., Fauerbach, G. W., Morral, A. R., Schell, T. L., &
-  Smucker, S. (2026). [Development of the RAND State Firearm Law
-  Database and Supporting
-  Materials](https://www.rand.org/pubs/tools/TLA243-2-v4.html). RAND
-  Corporation.
+
+## References
+
+Hoch, Emily, Amy Nabel, Gregory Weider Fauerbach, Andrew R. Morral,
+Terry L. Schell, and Sierra Smucker. 2026. *Development of the RAND
+State Firearm Law Database and Supporting Materials*. TL-A243-2-v4. RAND
+Corporation. <https://doi.org/10.7249/TLA243-2-v4>.
+
+Reimers, Anne Kerstin, Guido Knapp, and Carl-Detlev Reimers. 2018.
+“Effects of Exercise on the Resting Heart Rate: A Systematic Review and
+Meta-Analysis of Interventional Studies.” *Journal of Clinical Medicine*
+7 (12): 503. <https://doi.org/10.3390/jcm7120503>.
 
 ## AI Use Disclosure
 
@@ -157,3 +161,9 @@ extension if recommended by the teaching team.
 4.  “Help me refine the wording, improve clarity and grammar, and adjust
     the Markdown formatting of the proposal for my two selected research
     topics, following the course instructions.”
+
+**December 14 update:** OpenAI ChatGPT (GPT-6.2) assisted with checking
+the repository against the course requirements and converting the two
+existing research references to BibTeX/citeproc. No data analysis
+results were generated for this update. The original research questions
+and analysis plan are retained.

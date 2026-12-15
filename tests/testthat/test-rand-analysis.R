@@ -1,0 +1,151 @@
+testthat::test_that("state-region mapping uses the four requested labels", {
+  out <- rand_state_region(c("New York", "North Dakota", "Alabama", "California", "District of Columbia"))
+  testthat::expect_identical(as.character(out[1:4]),
+                             c("Northeast", "Midwest", "South", "West"))
+  testthat::expect_true(is.na(out[5]))
+  testthat::expect_identical(levels(out), rand_region_levels())
+})
+
+testthat::test_that("preparation retains inclusive year endpoints and codes effects", {
+  x <- data.frame(
+    Law.ID = paste0("ID", 1:9),
+    State = c(rep("California", 8), "District of Columbia"),
+    Effective.Date.Year = c(1999, 2000, 2004, 2005, 2009, 2010, 2020, 2024, 2024),
+    Effect = c("Restrictive", "Restrictive", "Permissive", "Restrictive", "Permissive",
+               "Restrictive", "Permissive", "Restrictive", "Permissive"),
+    Law.Class = "example class", stringsAsFactors = FALSE
+  )
+  out <- rand_prepare_data(x)$data
+  testthat::expect_equal(out$EffectiveYear, c(2000L, 2004L, 2005L, 2009L, 2010L, 2020L, 2024L))
+  testthat::expect_equal(as.character(out$Period),
+    c("2000–2004", "2000–2004", "2005–2009", "2005–2009", "2010–2014", "2020–2024", "2020–2024"))
+  testthat::expect_equal(out$Restrictive, c(1L, 0L, 1L, 0L, 1L, 0L, 1L))
+  testthat::expect_equal(levels(out$LawClass), "example class")
+})
+
+testthat::test_that("group summaries use eligible-entry denominators", {
+  x <- data.frame(Effect = factor(c("Restrictive", "Permissive", "Permissive"),
+                                  levels = c("Permissive", "Restrictive")),
+                  Restrictive = c(1L, 0L, 0L),
+                  Region = factor(c("West", "West", "Midwest"), levels = rand_region_levels()))
+  out <- rand_entry_summary(x, "Region", complete = TRUE)
+  west <- out[out$Region == "West", ]
+  midwest <- out[out$Region == "Midwest", ]
+  south <- out[out$Region == "South", ]
+  testthat::expect_equal(west$total_entries, 2L)
+  testthat::expect_equal(west$restrictive_entries, 1L)
+  testthat::expect_equal(west$permissive_entries, 1L)
+  testthat::expect_equal(west$restrictive_proportion, .5)
+  testthat::expect_equal(midwest$restrictive_proportion, 0)
+  testthat::expect_equal(south$total_entries, 0L)
+  testthat::expect_true(is.na(south$restrictive_proportion))
+  testthat::expect_true(is.na(south$permissive_proportion))
+})
+
+testthat::test_that("prepared bundled RAND data has the expected analytical scope", {
+  utils::data("gunleg", package = "finalproject", envir = environment())
+  out <- rand_prepare_data(gunleg)
+  testthat::expect_equal(nrow(out$data), 550L)
+  testthat::expect_equal(length(unique(out$data$State)), 50L)
+  testthat::expect_equal(range(out$data$EffectiveYear), c(2000L, 2024L))
+  testthat::expect_false(any(out$data$State == "District of Columbia", na.rm = TRUE))
+  testthat::expect_false(any(out$data$EffectiveYear == 2025L))
+  testthat::expect_equal(sum(out$data$Restrictive), sum(out$data$Effect == "Restrictive"))
+})
+
+testthat::test_that("regression data uses Midwest and the first period as treatment references", {
+  x <- data.frame(
+    Law.ID = paste0("ID", 1:5),
+    State = c("California", "New York", "Texas", "Ohio", "California"),
+    Effective.Date.Year = c(2000, 2005, 2010, 2015, 2024),
+    Effect = c("Restrictive", "Permissive", "Restrictive", "Permissive", "Restrictive"),
+    Law.Class = "example class", stringsAsFactors = FALSE
+  )
+  d <- rand_prepare_regression_data(rand_prepare_data(x)$data)
+  testthat::expect_identical(levels(d$Region)[1], "Midwest")
+  testthat::expect_identical(levels(d$Period)[1], "2000–2004")
+  testthat::expect_false(is.ordered(d$Period))
+  mm <- stats::model.matrix(~ Region + Period, d)
+  testthat::expect_true("RegionNortheast" %in% colnames(mm))
+  testthat::expect_true("Period2005–2009" %in% colnames(mm))
+  testthat::expect_false(any(grepl("\\.(L|Q|C|[0-9]+)$", colnames(mm))))
+  testthat::expect_equal(d$YearCentered, c(-12L, -7L, -2L, 3L, 12L))
+})
+
+testthat::test_that("association summaries use the restrictive-entry denominator", {
+  x <- data.frame(Region = factor(c("Northeast", "Northeast", "West"),
+                                  levels = rand_region_levels()),
+                  Restrictive = c(1L, 0L, 1L))
+  out <- rand_region_association(x)
+  testthat::expect_equal(unname(out$counts["Northeast", "Restrictive"]), 1L)
+  testthat::expect_equal(out$region_proportions$restrictive_proportion[1], .5)
+  testthat::expect_true(is.na(out$region_proportions$restrictive_proportion[2]))
+  testthat::expect_equal(sum(out$counts), 3L)
+  testthat::expect_true(is.finite(out$cramer_v))
+  testthat::expect_equal(nrow(out$pairwise_differences), 6L)
+})
+
+testthat::test_that("heatmap data exposes all counts and separates empty from zero-share cells", {
+  x <- data.frame(Law.ID = paste0("ID", 1:3),
+                  State = c("New York", "New York", "California"),
+                  Effective.Date.Year = c(2000, 2001, 2000),
+                  Effect = c("Restrictive", "Permissive", "Permissive"),
+                  Law.Class = "example class", stringsAsFactors = FALSE)
+  d <- rand_prepare_data(x)$data
+  heat <- rand_region_period_heatmap_data(d)
+  northeast <- heat[heat$Region == "Northeast" & heat$Period == "2000–2004", ]
+  west <- heat[heat$Region == "West" & heat$Period == "2000–2004", ]
+  south <- heat[heat$Region == "South" & heat$Period == "2000–2004", ]
+  testthat::expect_equal(nrow(heat), 20L)
+  testthat::expect_equal(northeast$total_entries, 2L)
+  testthat::expect_equal(northeast$restrictive_percent, 50)
+  testthat::expect_equal(west$total_entries, 1L)
+  testthat::expect_equal(west$restrictive_percent, 0)
+  testthat::expect_true(west$small_denominator)
+  testthat::expect_true(grepl("Restrictive entries: 0", west$hover_text))
+  testthat::expect_true(south$no_records)
+  testthat::expect_true(is.na(south$restrictive_percent))
+  testthat::expect_identical(south$cell_label, "No records")
+  testthat::expect_true(grepl("No eligible legislative entries", south$hover_text))
+})
+
+testthat::test_that("state weighting gives each eligible state equal weight", {
+  x <- data.frame(State = factor(c("A", "A", "B"), levels = c("A", "B", "C")),
+                  Region = factor(c("West", "West", "West"), levels = rand_region_levels()),
+                  Restrictive = c(1L, 1L, 0L))
+  out <- rand_weighted_region_summary(x)
+  west <- out[out$Region == "West", ]
+  south <- out[out$Region == "South", ]
+  testthat::expect_equal(west$eligible_states, 2L)
+  testthat::expect_equal(west$total_entries, 3L)
+  testthat::expect_equal(west$entry_weighted_proportion, 2/3)
+  testthat::expect_equal(west$state_weighted_proportion, .5)
+  testthat::expect_equal(west$difference_pp, 100 * (.5 - 2/3))
+  testthat::expect_equal(c(west$state_minimum, west$state_median, west$state_maximum), c(0, .5, 1))
+  testthat::expect_equal(south$eligible_states, 0L)
+  testthat::expect_equal(south$total_entries, 0L)
+  testthat::expect_true(is.na(south$entry_weighted_proportion))
+  testthat::expect_true(is.na(south$state_weighted_proportion))
+})
+
+testthat::test_that("leave-one-state-out differences are signed and handle empty remainders", {
+  x <- data.frame(State = factor(c("A", "A", "B", "C"), levels = c("A", "B", "C")),
+                  Region = factor(c("West", "West", "West", "Northeast"), levels = rand_region_levels()),
+                  Restrictive = c(1L, 1L, 0L, 1L))
+  out <- rand_leave_one_state_out(x)
+  state_a <- out[out$State == "A", ]
+  state_b <- out[out$State == "B", ]
+  state_c <- out[out$State == "C", ]
+  testthat::expect_equal(state_a$excluded_entries, 2L)
+  testthat::expect_equal(state_a$change_pp, -100 * (2/3))
+  testthat::expect_equal(state_b$leave_one_out_proportion, 1)
+  testthat::expect_equal(state_b$change_pp, 100 * (1 - 2/3))
+  testthat::expect_equal(state_c$remaining_entries, 0L)
+  testthat::expect_true(is.na(state_c$leave_one_out_proportion))
+  testthat::expect_true(is.na(state_c$change_pp))
+  summary <- rand_leave_one_state_summary(x, out)
+  west <- summary[summary$Region == "West", ]
+  testthat::expect_equal(west$loo_minimum, 0)
+  testthat::expect_equal(west$loo_maximum, 1)
+  testthat::expect_true(west$most_influential_state %in% c("A", "B"))
+})
