@@ -240,11 +240,13 @@ plot_effects$Region <- factor(plot_effects$Region, levels = c("Northeast", "Sout
 ggplot2::ggsave(file.path(fig_dir, "regional-odds-ratio-comparison.png"),
   ggplot2::ggplot(plot_effects, ggplot2::aes(odds_ratio, Region, color = Model, shape = Inference)) +
     ggplot2::geom_vline(xintercept = 1, linetype = 2, color = "grey50") +
-    ggplot2::geom_errorbar(ggplot2::aes(xmin = or_ci_low, xmax = or_ci_high),
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = or_ci_low, xmax = or_ci_high, linetype = Inference),
                            orientation = "y", position = ggplot2::position_dodge(width = .65), width = .18) +
     ggplot2::geom_point(position = ggplot2::position_dodge(width = .65), size = 2.4) +
     ggplot2::scale_x_log10() +
     ggplot2::scale_color_manual(values = model_colors) +
+    ggplot2::scale_shape_manual(values = c("State-clustered HC1" = 16, "Model-based, not clustered" = 17)) +
+    ggplot2::scale_linetype_manual(values = c("State-clustered HC1" = "solid", "Model-based, not clustered" = "22"), guide = "none") +
     ggplot2::guides(color = ggplot2::guide_legend(nrow = 2, byrow = TRUE),
                     shape = ggplot2::guide_legend(nrow = 1)) +
     ggplot2::labs(title = "Regional odds ratios relative to the Midwest",
@@ -254,14 +256,18 @@ ggplot2::ggsave(file.path(fig_dir, "regional-odds-ratio-comparison.png"),
 
 weighted_long <- rbind(
   data.frame(Region = weighted$Region, Weighting = "Entry-weighted", proportion = weighted$entry_weighted_proportion),
-  data.frame(Region = weighted$Region, Weighting = "State-weighted", proportion = weighted$state_weighted_proportion)
+  data.frame(Region = weighted$Region, Weighting = "Equally state-weighted", proportion = weighted$state_weighted_proportion)
 )
 weighted_long$Region <- factor(weighted_long$Region, levels = rand_region_levels())
+weighted_long$label <- sprintf("%.1f%%", 100 * weighted_long$proportion)
 ggplot2::ggsave(file.path(fig_dir, "entry-vs-state-weighted.png"),
   ggplot2::ggplot(weighted_long, ggplot2::aes(Region, proportion, fill = Weighting)) +
     ggplot2::geom_col(position = ggplot2::position_dodge(width = .76), width = .68) +
-    ggplot2::scale_fill_manual(values = c("Entry-weighted" = academic_colors[["sage"]], "State-weighted" = academic_colors[["gold"]])) +
-    ggplot2::scale_y_continuous(labels = function(x) paste0(round(100 * x), "%"), limits = c(0, 1)) +
+    ggplot2::geom_text(ggplot2::aes(label = label), position = ggplot2::position_dodge(width = .76),
+                       vjust = 1.2, size = 2.9, color = "#252525") +
+    ggplot2::scale_fill_manual(values = c("Entry-weighted" = academic_colors[["sage"]], "Equally state-weighted" = academic_colors[["gold"]])) +
+    ggplot2::scale_y_continuous(labels = function(x) paste0(round(100 * x), "%"), breaks = seq(0, 1, .2),
+                                limits = c(0, 1), expand = ggplot2::expansion(mult = c(0, .02))) +
     ggplot2::labs(title = "Regional restrictive-entry proportions by weighting",
                   x = NULL, y = "Restrictive entries (%)", fill = "Weighting") +
     academic_theme(), width = 8, height = 5, dpi = 160)
@@ -282,20 +288,10 @@ ggplot2::ggsave(file.path(fig_dir, "leave-one-state-out-influence.png"),
     ggplot2::labs(title = "Change in regional share after omitting each state",
                   x = "Change in restrictive proportion (percentage points)", y = NULL) +
     academic_theme(9) + ggplot2::theme(legend.position = "none"),
-  width = 8, height = 10, dpi = 160)
+  width = 8, height = 12.5, dpi = 160)
 
-loo_range <- merge(weighted, loo_summary, by = "Region", sort = FALSE)
-loo_range$Region <- factor(loo_range$Region, levels = rand_region_levels())
 ggplot2::ggsave(file.path(fig_dir, "leave-one-state-out-regional-range.png"),
-  ggplot2::ggplot(loo_range, ggplot2::aes(y = Region)) +
-    ggplot2::geom_segment(ggplot2::aes(x = loo_minimum, xend = loo_maximum, yend = Region),
-                          linewidth = 1.1, color = academic_colors[["indigo"]]) +
-    ggplot2::geom_point(ggplot2::aes(x = entry_weighted_proportion), color = academic_colors[["sage"]], size = 2.8) +
-    ggplot2::scale_x_continuous(labels = function(x) paste0(round(100 * x), "%"), limits = c(0, 1)) +
-    ggplot2::labs(title = "Regional shares and leave-one-state-out ranges",
-                  x = "Restrictive entries (%)", y = NULL,
-                  caption = "Point: full entry-weighted proportion; line: minimum–maximum after omitting one state.") +
-    academic_theme(), width = 8, height = 5, dpi = 160)
+  rand_loo_range_plot(weighted, loo_summary), width = 8, height = 5, dpi = 160)
 
 package_versions <- data.frame(package = required_packages,
                                version = vapply(required_packages, function(p) as.character(utils::packageVersion(p)), character(1)))

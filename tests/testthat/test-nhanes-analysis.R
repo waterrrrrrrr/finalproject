@@ -59,3 +59,37 @@ testthat::test_that("Phase 1C sex interaction sample and BMI complete cases are 
   testthat::expect_equal(sum(is.na(d$BMI)), 9)
   testthat::expect_equal(sum(table(d$Sex, d$PhysActive)), 1870)
 })
+
+testthat::test_that("frequency figure retains seven means, intervals, and group sample sizes", {
+  testthat::skip_if_not_installed("ggplot2")
+  d <- nhanes_prepare_participation(NHANES::NHANES)$unique_id
+  d <- d[d$SurveyYr == "2009_10" & d$PhysActive == "Yes" &
+           !is.na(d$PhysActiveDays) & d$PhysActiveDays %in% 1:7 &
+           d$PhysActiveDays == floor(d$PhysActiveDays), , drop = FALSE]
+  d <- d[complete.cases(d[c("Pulse", "PhysActiveDays", "Age", "Sex", "Race1")]), , drop = FALSE]
+  summary <- nhanes_frequency_summary(d)
+  testthat::expect_equal(summary$days, 1:7)
+  testthat::expect_equal(summary$n, c(92L, 113L, 153L, 74L, 75L, 17L, 47L))
+  testthat::expect_equal(sum(summary$n), 571L)
+  testthat::expect_true(all(is.finite(summary$mean_pulse)))
+  testthat::expect_true(all(is.finite(summary$conf_low) & is.finite(summary$conf_high)))
+  testthat::expect_true(all(summary$conf_low <= summary$mean_pulse &
+                              summary$mean_pulse <= summary$conf_high))
+  plot <- nhanes_plot_frequency(summary)
+  built <- ggplot2::ggplot_build(plot)
+  testthat::expect_equal(nrow(built$data[[1L]]), 7L)
+  testthat::expect_equal(nrow(built$data[[2L]]), 7L)
+  testthat::expect_equal(nrow(built$data[[3L]]), 7L)
+  x_labels <- plot$scales$get_scales("x")$get_labels(1:7)
+  testthat::expect_true(all(vapply(summary$n, function(n) any(grepl(paste0("n=", n, ")"), x_labels, fixed = TRUE)), logical(1))))
+})
+
+testthat::test_that("participation histogram bin counts cover the complete-case sample", {
+  testthat::skip_if_not_installed("ggplot2")
+  d <- nhanes_prepare_participation(NHANES::NHANES)$unique_id
+  d <- d[complete.cases(d[c("Pulse", "PhysActive", "Age", "Sex", "Race1")]), , drop = FALSE]
+  plot <- nhanes_plot_participation(d)
+  built <- ggplot2::ggplot_build(plot)
+  testthat::expect_equal(sum(built$data[[1L]]$count), nrow(d))
+  testthat::expect_equal(nrow(d), 1870L)
+})

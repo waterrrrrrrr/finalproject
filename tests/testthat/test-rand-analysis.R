@@ -112,6 +112,94 @@ testthat::test_that("heatmap data exposes all counts and separates empty from ze
   testthat::expect_true(grepl("No eligible legislative entries", south$hover_text))
 })
 
+testthat::test_that("regional composition plot uses complete within-region proportions", {
+  testthat::skip_if_not_installed("ggplot2")
+  utils::data("gunleg", package = "finalproject", envir = environment())
+  d <- rand_prepare_regression_data(rand_prepare_data(gunleg)$data)
+  composition <- rand_region_effect_data(d)
+  testthat::expect_equal(nrow(composition), 8L)
+  testthat::expect_true(all(is.finite(composition$share)))
+  testthat::expect_equal(as.numeric(tapply(composition$share, composition$Region, sum)), rep(1, 4))
+  keys <- paste(as.character(composition$Region), as.character(composition$Effect))
+  expected <- c("Northeast Permissive" = 12L, "Northeast Restrictive" = 114L,
+                "Midwest Permissive" = 53L, "Midwest Restrictive" = 64L,
+                "South Permissive" = 62L, "South Restrictive" = 82L,
+                "West Permissive" = 29L, "West Restrictive" = 134L)
+  actual <- stats::setNames(composition$N, keys)
+  testthat::expect_equal(unname(actual[names(expected)]), unname(expected))
+
+  warnings <- character()
+  built <- withCallingHandlers(ggplot2::ggplot_build(rand_region_composition_plot(d)),
+    warning = function(w) {
+      warnings <<- c(warnings, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    })
+  bars <- built$data[[1L]]
+  testthat::expect_length(warnings, 0L)
+  testthat::expect_equal(nrow(bars), 8L)
+  testthat::expect_true(all(is.finite(bars$ymin) & is.finite(bars$ymax)))
+  testthat::expect_true(all(bars$ymax > bars$ymin))
+  testthat::expect_equal(as.numeric(tapply(bars$ymax - bars$ymin, bars$x, sum)), rep(1, 4))
+})
+
+testthat::test_that("static heatmap separates percentage from secondary cell counts", {
+  testthat::skip_if_not_installed("ggplot2")
+  utils::data("gunleg", package = "finalproject", envir = environment())
+  d <- rand_prepare_regression_data(rand_prepare_data(gunleg)$data)
+  warnings <- character()
+  plot <- rand_region_period_heatmap_plot(d)
+  built <- withCallingHandlers(ggplot2::ggplot_build(plot), warning = function(w) {
+    warnings <<- c(warnings, conditionMessage(w))
+    invokeRestart("muffleWarning")
+  })
+  testthat::expect_length(warnings, 0L)
+  testthat::expect_equal(nrow(built$data[[1L]]), 20L)
+  testthat::expect_equal(nrow(built$data[[2L]]), 20L)
+  testthat::expect_equal(nrow(built$data[[3L]]), 20L)
+  testthat::expect_true("100%" %in% built$data[[2L]]$label)
+  testthat::expect_true("N=14*" %in% built$data[[3L]]$label)
+  testthat::expect_identical(plot$scales$get_scales("fill")$limits, c(0, 100))
+})
+
+testthat::test_that("interactive heatmap serializes actual keyed proportions and tooltips", {
+  testthat::skip_if_not_installed("plotly")
+  utils::data("gunleg", package = "finalproject", envir = environment())
+  d <- rand_prepare_regression_data(rand_prepare_data(gunleg)$data)
+  cells <- rand_region_period_heatmap_data(d)
+  built <- plotly::plotly_build(rand_plotly_region_period_heatmap(d))
+  trace <- built$x$data[[which(vapply(built$x$data, function(x) identical(x$type, "heatmap"), logical(1)))[1L]]]
+  regions <- rand_region_levels()
+  periods <- levels(d$Period)
+  testthat::expect_identical(as.character(trace$x), periods)
+  testthat::expect_equal(as.numeric(trace$y), seq_along(regions))
+  testthat::expect_equal(trace$zmin, 0)
+  testthat::expect_equal(trace$zmax, 1)
+  testthat::expect_identical(dim(trace$z), c(4L, 5L))
+  for (i in seq_along(regions)) {
+    for (j in seq_along(periods)) {
+      cell <- cells[as.character(cells$Region) == regions[i] &
+                    as.character(cells$Period) == periods[j], , drop = FALSE]
+      testthat::expect_equal(as.numeric(trace$z[i, j]), cell$restrictive_proportion)
+      testthat::expect_identical(trace$text[i, j], cell$hover_text)
+    }
+  }
+  cell_check <- function(region, period, expected) {
+    i <- match(region, regions); j <- match(period, periods)
+    actual <- trace$text[i, j]
+    testthat::expect_true(all(vapply(expected, grepl, logical(1), x = actual, fixed = TRUE)))
+  }
+  cell_check("Midwest", "2005–2009", c("Restrictive entries: 8", "Permissive entries: 22",
+                                        "Total eligible entries: 30", "Restrictive percentage: 26.7%"))
+  cell_check("West", "2015–2019", c("Restrictive entries: 36", "Permissive entries: 7",
+                                      "Total eligible entries: 43", "Restrictive percentage: 83.7%"))
+  cell_check("Northeast", "2005–2009", c("Restrictive entries: 14", "Permissive entries: 0",
+                                           "Total eligible entries: 14", "Restrictive percentage: 100.0%",
+                                           "Small denominator (N < 20)"))
+  annotations <- built$x$layout$annotations
+  testthat::expect_length(annotations, 20L)
+  testthat::expect_true(all(vapply(annotations, function(x) identical(x$captureevents, FALSE), logical(1))))
+})
+
 testthat::test_that("state weighting gives each eligible state equal weight", {
   x <- data.frame(State = factor(c("A", "A", "B"), levels = c("A", "B", "C")),
                   Region = factor(c("West", "West", "West"), levels = rand_region_levels()),

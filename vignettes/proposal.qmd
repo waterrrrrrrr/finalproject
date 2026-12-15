@@ -3,6 +3,7 @@ title: "Proposal: Physical Activity, Pulse Rate, and Regional Patterns of Firear
 author: "Jialan Yang"
 date: 2026-11-18
 bibliography: refs.bib
+citeproc: true
 vignette: >
   %\VignetteIndexEntry{Proposal: Physical Activity, Pulse Rate, and Regional Patterns of Firearm Legislation}
   %\VignetteEngine{quarto::html}
@@ -15,13 +16,13 @@ For my final project, I plan to explore two datasets introduced in class: NHANES
 
 ## Study 1: Physical Activity and Pulse Rate in Young Adults
 
-### Research question
+### Research Question
 
 **How are participation in physical activity and weekly activity frequency associated with pulse rate among adults aged 19–40?**
 
 Previous research suggests that regular exercise can lower resting heart rate [@reimers2018]. I am interested in whether a similar pattern can be observed among young adults in NHANES and whether more frequent activity is associated with a lower pulse rate.
 
-### Data and variables
+### Data and Variables
 
 I will use the educational `NHANES` dataset from the R package of the same name, based on the 2009–2010 and 2011–2012 surveys conducted by the National Center for Health Statistics (NCHS). The package dataset was resampled from `NHANESraw` for teaching. The **unit of analysis** is a participant record, and the study population is adults aged 19–40, inclusive, represented in the dataset.
 
@@ -34,7 +35,7 @@ I will use the educational `NHANES` dataset from the R package of the same name,
 
 I will report missing values and use complete records for each analysis. Participants reporting no physical activity will remain in the participation analysis, but the frequency analysis will include only active participants with valid activity-day responses. I will inspect activity-day values for inactive participants separately; missing responses will not be treated as zero.
 
-### Planned analysis
+### Planned Analysis
 
 I will compare the distribution of pulse rate between active and inactive participants using descriptive statistics and boxplots. Among active participants, I will plot pulse rate against weekly activity frequency and examine the association using linear regression.
 
@@ -44,13 +45,13 @@ Physical activity is self-reported, and the data are cross-sectional, so the ass
 
 ## Study 2: Regional and Temporal Patterns of Firearm Legislation in the United States
 
-### Research question
+### Research Question
 
 **How does the proportion of restrictive versus permissive firearm legislative changes vary across U.S. regions and over time?**
 
 Rather than counting how many laws each state has changed, I want to examine the direction of those changes and whether regional patterns have shifted over time.
 
-### Data and variables
+### Data and Variables
 
 I will use the `gunleg` dataset included in the course project package, derived from RAND's State Firearm Law Database [@hoch2026]. The **unit of analysis** is a recorded law entry, including implementations, modifications, and repeals. The study population consists of entries for the 50 U.S. states with effective years 2000–2024; I will exclude 2025 because RAND's current documentation describes coverage only through September 1 of that year.
 
@@ -63,7 +64,7 @@ I will use the `gunleg` dataset included in the course project package, derived 
 
 I will match each state to its region and exclude the District of Columbia, entries outside 2000–2024, and any records with missing or unclassifiable states, years, or effects from the main comparison. I will report the number excluded. The supplied data have no missing values in these core fields.
 
-### Planned analysis
+### Planned Analysis
 
 I will calculate the number and proportion of restrictive and permissive entries by region, using the total number of eligible entries in each group as the denominator. Stacked bar charts and a heatmap will show regional differences and changes across five-year periods. I will write a reusable function to summarize these proportions by region and period.
 
@@ -71,18 +72,22 @@ I plan to account for effective year and law class in a simple logistic regressi
 
 These results will describe the direction of entries in RAND's selected law classes, not all legislative activity or the overall strictness of current laws. The study will not estimate the effect of legislation on firearm mortality. A comparison with mortality data could be a later extension if recommended by the teaching team.
 
-## Data documentation
+## Data Documentation
 
 - National Center for Health Statistics. [National Health and Nutrition Examination Survey (NHANES)](https://www.cdc.gov/nchs/nhanes/index.html).
 - [NHANES R package documentation](https://cran.r-project.org/web/packages/NHANES/refman/NHANES.html).
+- RAND Corporation. [Development of the RAND State Firearm Law Database and Supporting Materials](https://www.rand.org/pubs/tools/TLA243-2-v4.html).
 
-## References
+## Post-Proposal Update (December 14, 2026)
+
+This dated update records decisions made after the original proposal; it does not revise the November 18, 2026 prospective plan. The NHANES participation analysis uses unique participants following an audit of repeated IDs. The primary activity-frequency analysis is limited to 2009–2010 because activity-day values differed substantially between the two teaching datasets in 2011–2012; this comparison does not establish which dataset contains the correct values. In the RAND analysis, ordinary maximum-likelihood estimation with law-class adjustment encountered formal separation. The final analysis therefore uses mean bias reduction for that model and labels its model-based uncertainty separately from the state-clustered inference used in the other models.
+
+## References {.unnumbered}
 
 ::: {#refs}
 :::
 
-## AI Use Disclosure
-- Model: OpenAI ChatGPT (GPT-6).
+## AI Use Disclosure {.unnumbered}
 - Scope of use: I selected the two research topics based on my personal interests and made the final decisions about the research questions and project scope. I consulted ChatGPT to discuss the feasibility of potential topics, clarify dataset characteristics, and organize my research ideas into a structured proposal. I also used it to improve grammar, readability, and Quarto formatting.
 - Prompts:
 1. "Explain the available datasets, their structures, and potential research questions."
@@ -91,4 +96,4 @@ These results will describe the direction of entries in RAND's selected law clas
 4. "Help me refine the wording, improve clarity and grammar, and adjust the Markdown formatting of the proposal for my two selected research topics, following the course instructions."
 
 
-**December 14 update:** OpenAI ChatGPT (GPT-6.2) assisted with checking the repository against the course requirements and converting the two existing research references to BibTeX/citeproc. No data analysis results were generated for this update. The original research questions and analysis plan are retained.
+**December 14 update:** ChatGPT and OpenAI Codex assisted with checking the repository against course requirements, preserving the original proposal, adding the post-proposal methods note, and reviewing scientific and rendering consistency. Representative requests included “check the project against the course requirements,” “keep the original November proposal unchanged and label later analysis decisions as a dated update,” and “correct the report and figure presentation without changing the approved analyses.” The original research questions and prospective plan are retained. The student remains responsible for confirming understanding, accuracy, and course-policy compliance.

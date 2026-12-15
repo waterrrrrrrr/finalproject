@@ -171,6 +171,162 @@ rand_heatmap_text_colour <- function(percent) {
   }, character(1))
 }
 
+rand_region_effect_data <- function(data) {
+  if (!all(c("Region", "Effect") %in% names(data))) {
+    stop("Data must contain Region and Effect columns.")
+  }
+  regions <- rand_region_levels()
+  effects <- c("Permissive", "Restrictive")
+  counts <- as.data.frame(table(
+    Region = factor(as.character(data$Region), levels = regions),
+    Effect = factor(as.character(data$Effect), levels = effects)
+  ), stringsAsFactors = FALSE)
+  names(counts)[3L] <- "N"
+  counts$Region <- factor(counts$Region, levels = regions)
+  counts$Effect <- factor(counts$Effect, levels = effects)
+  totals <- stats::aggregate(N ~ Region, counts, sum)
+  counts$total_entries <- totals$N[match(as.character(counts$Region), as.character(totals$Region))]
+  counts$share <- ifelse(counts$total_entries > 0, counts$N / counts$total_entries, NA_real_)
+  counts$share_label <- ifelse(counts$N > 0, sprintf("%.1f%%", 100 * counts$share), "")
+  counts
+}
+
+rand_region_composition_plot <- function(data) {
+  if (!requireNamespace("ggplot2", quietly = TRUE)) {
+    stop("The ggplot2 package is required to create plots.")
+  }
+  composition <- rand_region_effect_data(data)
+  region_totals <- unique(composition[c("Region", "total_entries")])
+  effect_colors <- c(Permissive = "#DF7A5E", Restrictive = "#82B29A")
+  ggplot2::ggplot(composition, ggplot2::aes(Region, share, fill = Effect)) +
+    ggplot2::geom_col(color = "white", width = .72) +
+    ggplot2::geom_text(ggplot2::aes(label = share_label),
+      position = ggplot2::position_stack(vjust = .5), color = "#252525", size = 3.2) +
+    ggplot2::geom_text(data = region_totals,
+      ggplot2::aes(x = Region, y = 1.045, label = paste0("N = ", total_entries)),
+      inherit.aes = FALSE, color = "#252525", size = 3.2) +
+    ggplot2::scale_fill_manual(values = effect_colors, drop = FALSE) +
+    ggplot2::scale_y_continuous(breaks = seq(0, 1, .25),
+      labels = function(x) paste0(round(100 * x), "%"),
+      expand = ggplot2::expansion(mult = c(0, .12))) +
+    ggplot2::coord_cartesian(ylim = c(0, 1.12), clip = "off") +
+    ggplot2::labs(x = NULL, y = "Share of eligible entries", fill = "RAND-coded effect") +
+    ggplot2::theme_minimal(base_size = 11) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid.major = ggplot2::element_line(color = "#E5E5E5", linewidth = .35),
+      panel.grid.minor = ggplot2::element_line(color = "#F0F0F0", linewidth = .25),
+      plot.margin = ggplot2::margin(8, 14, 8, 8)
+    )
+}
+
+rand_region_period_heatmap_plot <- function(data, small_cell_n = 20L) {
+  if (!requireNamespace("ggplot2", quietly = TRUE)) {
+    stop("The ggplot2 package is required to create plots.")
+  }
+  heat <- rand_region_period_heatmap_data(data, small_cell_n = small_cell_n)
+  heat$Region <- factor(as.character(heat$Region), levels = rev(rand_region_levels()))
+  periods <- c("2000\u20132004", "2005\u20132009", "2010\u20132014",
+               "2015\u20132019", "2020\u20132024")
+  heat$Period <- factor(as.character(heat$Period), levels = periods)
+  heat$label_colour <- rand_heatmap_text_colour(heat$restrictive_percent)
+  heat$percent_label <- ifelse(heat$no_records, "No records",
+    paste0(round(heat$restrictive_percent), "%"))
+  heat$count_label <- ifelse(heat$no_records, "",
+    paste0("N=", heat$total_entries, ifelse(heat$small_denominator, "*", "")))
+  ggplot2::ggplot(heat, ggplot2::aes(Period, Region, fill = restrictive_percent)) +
+    ggplot2::geom_tile(color = "white", linewidth = .5) +
+    ggplot2::geom_text(ggplot2::aes(label = percent_label, color = label_colour),
+      position = ggplot2::position_nudge(y = .13), size = 3.4, fontface = "bold") +
+    ggplot2::geom_text(ggplot2::aes(label = count_label, color = label_colour),
+      position = ggplot2::position_nudge(y = -.16), size = 2.7, na.rm = TRUE) +
+    ggplot2::scale_color_identity() +
+    ggplot2::scale_fill_gradientn(
+      colours = c("#F4F1DE", "#DCE8D8", "#B7D5C2", "#82B29A", "#56866E"),
+      limits = c(0, 100), breaks = seq(0, 100, 20), na.value = "#E4E4E4",
+      name = "Restrictive entries (%)"
+    ) +
+    ggplot2::labs(x = "Effective-year period", y = NULL,
+      caption = "Cell labels show the restrictive percentage and entry count; * denotes N < 20.") +
+    ggplot2::theme_minimal(base_size = 11) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_text(angle = 20, hjust = 1),
+      plot.margin = ggplot2::margin(8, 8, 8, 8)
+    )
+}
+
+rand_plotly_region_period_heatmap <- function(data, small_cell_n = 20L) {
+  if (!requireNamespace("plotly", quietly = TRUE)) {
+    stop("The plotly package is required to create interactive plots.")
+  }
+  regions <- rand_region_levels()
+  periods <- c("2000\u20132004", "2005\u20132009", "2010\u20132014",
+               "2015\u20132019", "2020\u20132024")
+  cells <- rand_region_period_heatmap_data(data, small_cell_n = small_cell_n)
+  z <- matrix(NA_real_, nrow = length(regions), ncol = length(periods),
+              dimnames = list(regions, periods))
+  hover <- matrix("", nrow = length(regions), ncol = length(periods),
+                  dimnames = list(regions, periods))
+  labels <- matrix("No records", nrow = length(regions), ncol = length(periods),
+                   dimnames = list(regions, periods))
+  for (i in seq_len(nrow(cells))) {
+    region <- as.character(cells$Region[i])
+    period <- as.character(cells$Period[i])
+    if (!region %in% regions || !period %in% periods) next
+    if (!cells$no_records[i]) z[region, period] <- cells$restrictive_proportion[i]
+    hover[region, period] <- cells$hover_text[i]
+    labels[region, period] <- if (cells$no_records[i]) "No records" else
+      paste0("<b>", round(cells$restrictive_percent[i]), "%</b><br>",
+             "<span style='font-size:10px'>N=", cells$total_entries[i],
+             if (cells$small_denominator[i]) "*" else "", "</span>")
+  }
+  heat_colors <- c("#F4F1DE", "#DCE8D8", "#B7D5C2", "#82B29A", "#56866E")
+  colorscale <- lapply(seq_along(heat_colors), function(i) {
+    list((i - 1) / (length(heat_colors) - 1), heat_colors[[i]])
+  })
+  annotations <- unlist(lapply(seq_along(regions), function(i) {
+    lapply(seq_along(periods), function(j) {
+      value <- cells$restrictive_percent[
+        as.character(cells$Region) == regions[i] & as.character(cells$Period) == periods[j]
+      ][1L]
+      list(x = periods[j], y = i, text = labels[i, j], showarrow = FALSE,
+           xref = "x", yref = "y", captureevents = FALSE,
+           font = list(size = 13, color = rand_heatmap_text_colour(value)))
+    })
+  }), recursive = FALSE)
+
+  widget <- plotly::plot_ly(
+    x = periods, y = seq_along(regions), z = unname(z),
+    text = unname(hover), type = "heatmap", colorscale = colorscale,
+    zmin = 0, zmax = 1, hoverongaps = FALSE,
+    hovertemplate = "%{text}<extra></extra>",
+    colorbar = list(title = "Restrictive share", tickmode = "array",
+                    tickvals = seq(0, 1, .2),
+                    ticktext = paste0(seq(0, 100, 20), "%"))
+  )
+  plotly::layout(widget,
+    xaxis = list(title = "Effective-year period", categoryorder = "array",
+                 categoryarray = periods, tickangle = -25, showgrid = FALSE,
+                 zeroline = FALSE),
+    yaxis = list(title = "", tickmode = "array", tickvals = seq_along(regions),
+                 ticktext = regions, autorange = "reversed", showgrid = FALSE,
+                 zeroline = FALSE),
+    annotations = annotations, hovermode = "closest",
+    plot_bgcolor = "white", paper_bgcolor = "white",
+    margin = list(l = 105, r = 25, t = 20, b = 85)
+  )
+}
+
 rand_prepare_regression_data <- function(data) {
   required <- c("State", "Region", "EffectiveYear", "Period", "LawClass", "Restrictive")
   missing_columns <- setdiff(required, names(data))
@@ -306,4 +462,48 @@ rand_leave_one_state_summary <- function(data, loo = rand_leave_one_state_out(da
                stringsAsFactors = FALSE)
   })
   do.call(rbind, rows)
+}
+
+rand_loo_range_plot <- function(weighted, loo_summary) {
+  if (!requireNamespace("ggplot2", quietly = TRUE)) {
+    stop("The ggplot2 package is required to create plots.")
+  }
+  required_weighted <- c("Region", "entry_weighted_proportion")
+  required_loo <- c("Region", "loo_minimum", "loo_maximum")
+  if (!all(required_weighted %in% names(weighted)) || !all(required_loo %in% names(loo_summary))) {
+    stop("Weighted and leave-one-state-out summaries must contain their region and proportion columns.")
+  }
+  out <- merge(weighted[required_weighted], loo_summary[required_loo], by = "Region", sort = FALSE)
+  regions <- rand_region_levels()
+  out$Region <- factor(as.character(out$Region), levels = regions)
+  out$y <- length(regions) - match(as.character(out$Region), regions) + 1L
+  out$full_label <- sprintf("Full %.1f%%", 100 * out$entry_weighted_proportion)
+  out$range_label <- sprintf("%.1f-%.1f%%", 100 * out$loo_minimum, 100 * out$loo_maximum)
+  ggplot2::ggplot(out) +
+    ggplot2::geom_segment(ggplot2::aes(x = loo_minimum, xend = loo_maximum, y = y, yend = y),
+                          linewidth = 2.2, lineend = "round", color = "#82B29A") +
+    ggplot2::geom_point(ggplot2::aes(x = entry_weighted_proportion, y = y),
+                         color = "#3C405B", size = 3.2) +
+    ggplot2::geom_text(ggplot2::aes(x = entry_weighted_proportion, y = y + .19, label = full_label),
+                       color = "#3C405B", size = 3, vjust = 0) +
+    ggplot2::geom_text(ggplot2::aes(x = (loo_minimum + loo_maximum) / 2,
+                                    y = y - .19, label = range_label),
+                       color = "#252525", size = 3, vjust = 1) +
+    ggplot2::scale_x_continuous(breaks = seq(.4, 1, .1),
+      labels = function(x) paste0(round(100 * x), "%"), limits = c(.4, 1),
+      expand = ggplot2::expansion(mult = c(0, .02))) +
+    ggplot2::scale_y_continuous(breaks = rev(seq_along(regions)), labels = regions,
+      limits = c(.5, length(regions) + .5), expand = ggplot2::expansion(mult = 0)) +
+    ggplot2::labs(x = "Restrictive-entry percentage", y = NULL,
+      subtitle = "Point = full-sample share; segment = range across one-state exclusions") +
+    ggplot2::theme_minimal(base_size = 10) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid.major.y = ggplot2::element_blank(),
+      panel.grid.minor = ggplot2::element_blank(),
+      plot.margin = ggplot2::margin(8, 12, 8, 8)
+    )
 }

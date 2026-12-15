@@ -155,13 +155,14 @@ mean_data <- rbind(means(freq_primary, "Primary 2009-10 NHANES days", "primary")
                    means(supp, "Supplementary NHANESraw days", "supplementary"))
 mean_data$mean_pulse[mean_data$n == 0] <- NA_real_
 write.csv(mean_data, file.path(out_dir, "pulse_by_frequency_means.csv"), row.names = FALSE)
-ggplot2::ggsave(file.path(fig_dir, "pulse-by-frequency.png"),
-  ggplot2::ggplot(mean_data, ggplot2::aes(x = days, y = mean_pulse)) +
-    ggplot2::geom_line(na.rm = TRUE, color = academic_colors[["indigo"]]) + ggplot2::geom_point(na.rm = TRUE, color = academic_colors[["indigo"]]) +
-    ggplot2::geom_text(ggplot2::aes(label = paste0("n=", n)), vjust = -0.8, size = 3, na.rm = TRUE, color = "#252525") +
-    ggplot2::facet_wrap(~analysis) + ggplot2::scale_x_continuous(breaks = 1:7) +
-    ggplot2::labs(x = "Physical activity days per week", y = "Mean Pulse (bpm)") + nhanes_plot_theme(),
-  width = 10, height = 5, dpi = 160)
+primary_frequency_summary <- nhanes_frequency_summary(freq_primary)
+frequency_plot <- nhanes_plot_frequency(primary_frequency_summary)
+ggplot2::ggsave(file.path(fig_dir, "pulse-by-frequency.png"), frequency_plot,
+                width = 8.5, height = 5, dpi = 160)
+site_image_dir <- file.path(root, "docs", "images")
+dir.create(site_image_dir, recursive = TRUE, showWarnings = FALSE)
+ggplot2::ggsave(file.path(site_image_dir, "homepage-nhanes-frequency.png"), frequency_plot,
+                width = 8.5, height = 5, dpi = 160)
 
 # Adjusted sex-specific means and contrasts derived from the fitted interaction.
 newdat <- expand.grid(PhysActive = levels(part$PhysActive), Sex = levels(part$Sex),

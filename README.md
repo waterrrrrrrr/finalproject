@@ -18,13 +18,13 @@ Although the studies address different scientific questions, they share a method
 
 **Analytical approach.** An audit identified repeated participant IDs and inconsistencies in activity-day values between NHANES and NHANESraw. The primary participation analysis therefore used unique participants, while the primary frequency analysis was restricted to the 2009–2010 survey cycle. Linear regression models adjusted for age, sex, and race/ethnicity, with additional sensitivity analyses assessing BMI adjustment, resampling, and exploratory frequency values matched from NHANESraw.
 
-**Key results.** Among 1,870 unique participants in the primary participation analysis, physically active participants had an adjusted mean pulse 3.04 bpm lower than inactive participants (95% CI, −4.12 to −1.97). Among 571 active participants in the primary frequency analysis, each additional reported activity day per week was associated with 0.63 bpm lower pulse (95% CI, −1.13 to −0.13).
+**Key results.** Among 1,870 unique participants in the primary participation analysis, physically active participants had an adjusted mean measured pulse 3.04 bpm lower than inactive participants (95% CI, −4.12 to −1.97). Among 571 active participants in the primary frequency analysis, each additional reported activity day per week was associated with 0.63 bpm lower measured pulse (95% CI, −1.13 to −0.13).
 
 **Findings.** The estimated participation association remained negative across the examined sensitivity analyses. These findings are consistent with an association between physical activity and lower measured pulse, while demonstrating how data reliability and the definition of observational units influence statistical analysis. The cross-sectional design does not establish a causal effect.
 
 <figure>
-<img src="articles/nhanes-analysis_files/figure-html/fig-coefficient-comparison-1.png" alt="Estimated pulse differences for active versus inactive participants across the primary and sensitivity models; the resampled-record estimate is shown without a confidence interval." style="display: block; max-width: 100%; height: auto;">
-<figcaption><em>Figure 1. Estimated mean pulse differences between physically active and inactive participants across model specifications. Negative values indicate lower measured pulse among active participants. Error bars represent 95% confidence intervals where appropriate; the resampled-record model is presented as a point estimate only. N labels denote unique participants, while “records” denotes resampled records.</em></figcaption>
+<img src="https://raw.githubusercontent.com/waterrrrrrrr/finalproject/project-cleanup-dec14/docs/images/homepage-nhanes-frequency.png" alt="Unadjusted mean measured pulse by reported activity days per week among active participants in the 2009–2010 survey cycle; error bars show 95% confidence intervals and x-axis labels show group sample sizes." style="display: block; max-width: 100%; height: auto;">
+<figcaption><em>Figure 1. Unadjusted mean pulse by reported activity days per week among active participants in the 2009–2010 survey cycle. Error bars show 95% confidence intervals; labels indicate group sample sizes.</em></figcaption>
 </figure>
 
 **[Read the full NHANES study →](https://waterrrrrrrr.github.io/finalproject/articles/nhanes-analysis.html)**
@@ -37,11 +37,11 @@ Although the studies address different scientific questions, they share a method
 
 **Key results.** Among 550 eligible entries, 71.6% were coded restrictive. The restrictive share was highest in the Northeast (90.5%) and West (82.2%), compared with the South (56.9%) and Midwest (54.7%). After adjustment for five-year periods, the restrictive-versus-permissive odds were higher in the Northeast (OR = 7.08) and West (OR = 3.31) relative to the Midwest.
 
-**Findings.** Legislative-entry composition varied substantially across regions without a uniform temporal trend. The Northeast and West remained the two highest-ranked regions under both entry-weighted and equally state-weighted summaries. Equal state weighting reduced the West's restrictive share by approximately 18.3 percentage points, from 82.2% to 63.9%, and the relative ordering of the South and Midwest was sensitive to weighting and individual state contributions. These findings highlight the importance of the unit being weighted in geographic comparisons; they do not establish differences in current legal strictness or policy effectiveness.
+**Findings.** Legislative-entry composition varied substantially across regions without a uniform temporal trend. The restrictive shares in the Midwest and South were lower in 2005–2009 (26.7% and 31.6%, respectively) than in 2000–2004. The Northeast and West remained the two highest-ranked regions under both entry-weighted and equally state-weighted summaries. Equal state weighting reduced the West's restrictive share by approximately 18.3 percentage points, from 82.2% to 63.9%, and the relative ordering of the South and Midwest was sensitive to weighting and individual state contributions. These findings describe recorded legislative entries, not current legal strictness or policy effectiveness.
 
 <figure>
-<img src="articles/rand-analysis_files/figure-html/fig-rand-heatmap-static-1.png" alt="Restrictive-entry percentages across U.S. regions and five-year periods; cell labels show the percentage above the eligible entry count." style="display: block; max-width: 100%; height: auto;">
-<figcaption><em>Figure 2. Restrictive-entry percentages across U.S. regions and five-year periods. Cell labels report the percentage and number of eligible entries. An asterisk identifies cells with fewer than 20 entries, for which percentages should be interpreted cautiously.</em></figcaption>
+<img src="https://raw.githubusercontent.com/waterrrrrrrr/finalproject/project-cleanup-dec14/docs/images/homepage-rand-heatmap.png" alt="Restrictive-entry percentages by U.S. region and five-year period; cell labels show percentages and eligible entry counts, and asterisks identify cells with fewer than 20 entries." style="display: block; max-width: 100%; height: auto;">
+<figcaption><em>Figure 2. Restrictive-entry percentages by region and five-year period. Cell labels show percentages and entry counts; asterisks indicate N &lt; 20.</em></figcaption>
 </figure>
 
 **[Read the full RAND study →](https://waterrrrrrrr.github.io/finalproject/articles/rand-analysis.html)**
@@ -81,15 +81,22 @@ devtools::install_github(
 )
 ```
 
-This installs the committed GitHub version; it does not include uncommitted local changes.
-
 ### Reproduce the Analyses
 
-Clone the repository and run these scripts from the repository root. The script paths require a source checkout; installing the package alone does not provide this working-directory layout. Generated analytical outputs are saved under `results/`.
+Clone the repository, install the analysis dependencies from the repository root, and then run the scripts. The script paths require a source checkout; installing the package alone does not provide this working-directory layout. Generated analytical outputs are saved under `results/`.
 
 ```bash
 git clone https://github.com/waterrrrrrrr/finalproject.git
 cd finalproject
+```
+
+```r
+devtools::install_deps(dependencies = TRUE)
+```
+
+Then run:
+
+```bash
 Rscript inst/scripts/nhanes-phase1a.R
 Rscript inst/scripts/nhanes-phase1b.R
 Rscript inst/scripts/nhanes-phase1c.R
@@ -112,4 +119,4 @@ The analytical reports and website are generated from the R package, Quarto sour
 
 ## AI Use
 
-ChatGPT (web) and OpenAI Codex assisted with project planning, data and methods discussions, coding and debugging, analysis implementation, testing, visualization, interpretation discussions, and drafting and integrating the proposal, reports, and website. The [proposal](https://waterrrrrrrr.github.io/finalproject/articles/proposal.html), [NHANES report](https://waterrrrrrrr.github.io/finalproject/articles/nhanes-analysis.html), and [RAND report](https://waterrrrrrrr.github.io/finalproject/articles/rand-analysis.html) provide detailed disclosures of tools, scope, and representative prompts. The student reviewed the scientific work and remains responsible for the submitted materials.
+ChatGPT (web) and OpenAI Codex assisted with project planning, data and methods discussions, coding and debugging, analysis implementation, testing, visualization, interpretation discussions, and drafting and integrating the proposal, reports, and website. The final audit used Codex to investigate the regional stacked-bar and Plotly heatmap defects, update related plots and reports, and run tests, package checks, and site validation. The [proposal](https://waterrrrrrrr.github.io/finalproject/articles/proposal.html), [NHANES report](https://waterrrrrrrr.github.io/finalproject/articles/nhanes-analysis.html), and [RAND report](https://waterrrrrrrr.github.io/finalproject/articles/rand-analysis.html) provide detailed disclosures of tools, scope, and representative prompts. The student is responsible for confirming understanding, accuracy, and course-policy compliance before submission.

@@ -191,13 +191,56 @@ nhanes_plot_theme <- function(base_size = 11) {
     )
 }
 
+nhanes_frequency_summary <- function(data, day_var = "PhysActiveDays") {
+  required <- c("Pulse", day_var)
+  missing_columns <- setdiff(required, names(data))
+  if (length(missing_columns)) {
+    stop("Missing required columns: ", paste(missing_columns, collapse = ", "))
+  }
+  do.call(rbind, lapply(1:7, function(day) {
+    values <- data$Pulse[!is.na(data[[day_var]]) & data[[day_var]] == day]
+    values <- values[!is.na(values)]
+    n <- length(values)
+    estimate <- if (n) mean(values) else NA_real_
+    half_width <- if (n > 1L) {
+      stats::qt(.975, df = n - 1L) * stats::sd(values) / sqrt(n)
+    } else NA_real_
+    data.frame(days = day, n = n, mean_pulse = estimate,
+               conf_low = estimate - half_width, conf_high = estimate + half_width)
+  }))
+}
+
+nhanes_plot_frequency <- function(summary_data) {
+  if (!requireNamespace("ggplot2", quietly = TRUE)) {
+    stop("The ggplot2 package is required to create plots.")
+  }
+  if (!all(c("days", "n", "mean_pulse", "conf_low", "conf_high") %in% names(summary_data))) {
+    stop("Frequency summary must contain days, n, mean_pulse, conf_low, and conf_high.")
+  }
+  labels <- function(x) {
+    n <- summary_data$n[match(x, summary_data$days)]
+    paste0(x, "\n(n=", n, ")")
+  }
+  ggplot2::ggplot(summary_data, ggplot2::aes(x = days, y = mean_pulse, group = 1)) +
+    ggplot2::geom_line(na.rm = TRUE, color = "#3C405B", linewidth = .65) +
+    ggplot2::geom_errorbar(ggplot2::aes(ymin = conf_low, ymax = conf_high),
+                           width = .12, na.rm = TRUE, color = "#3C405B", linewidth = .55) +
+    ggplot2::geom_point(color = "#3C405B", size = 2.2) +
+    ggplot2::scale_x_continuous(breaks = 1:7, labels = labels, limits = c(.75, 7.25)) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .08))) +
+    ggplot2::labs(x = "Reported activity days per week",
+                  y = "Unadjusted mean measured pulse (beats per minute)") +
+    nhanes_plot_theme()
+}
+
 nhanes_plot_participation <- function(data) {
   if (!requireNamespace("ggplot2", quietly = TRUE)) {
     stop("The ggplot2 package is required to create plots.")
   }
   ggplot2::ggplot(data, ggplot2::aes(x = Pulse)) +
     ggplot2::geom_histogram(bins = 30, na.rm = TRUE, fill = "#82B29A", color = "white") +
-    ggplot2::labs(title = "Pulse distribution", x = "Pulse (beats per minute)", y = "Count") +
+    ggplot2::labs(title = "Measured pulse distribution",
+                  x = "Measured pulse (beats per minute)", y = "Participants") +
     nhanes_plot_theme()
 }
 
@@ -208,8 +251,9 @@ nhanes_plot_pulse_by_activity <- function(data) {
   ggplot2::ggplot(data, ggplot2::aes(x = PhysActive, y = Pulse, fill = PhysActive)) +
     ggplot2::geom_boxplot(na.rm = TRUE, show.legend = FALSE) +
     ggplot2::scale_fill_manual(values = c(No = "#F2CC8E", Yes = "#82B29A")) +
-    ggplot2::labs(title = "Pulse by physical activity participation",
-                  x = "Physical activity", y = "Pulse (beats per minute)") +
+    ggplot2::scale_x_discrete(labels = c(No = "Inactive", Yes = "Active")) +
+    ggplot2::labs(title = "Measured pulse by physical activity participation",
+                  x = "Physical activity participation", y = "Measured pulse (beats per minute)") +
     nhanes_plot_theme()
 }
 
