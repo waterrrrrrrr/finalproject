@@ -38,6 +38,7 @@ if (file.exists("R/rand-analysis.R")) {
   pkg_ns <- asNamespace("finalproject")
   for (fn in c("rand_region_levels", "rand_state_region", "rand_prepare_data",
                "rand_entry_summary", "rand_region_period_heatmap_data",
+               "rand_heatmap_text_colour",
                "rand_prepare_regression_data", "rand_region_association",
                "rand_weighted_region_summary", "rand_leave_one_state_out",
                "rand_leave_one_state_summary")) {
@@ -175,31 +176,66 @@ region_effect_long <- rbind(
 )
 region_effect_long$Region <- factor(region_effect_long$Region, levels = rand_region_levels())
 region_effect_long$Effect <- factor(region_effect_long$Effect, levels = c("Permissive", "Restrictive"))
+academic_colors <- c(cream = "#F4F1DE", terracotta = "#DF7A5E", indigo = "#3C405B",
+                     sage = "#82B29A", gold = "#F2CC8E")
+effect_colors <- c(Permissive = academic_colors[["terracotta"]], Restrictive = academic_colors[["sage"]])
+region_colors <- c(Northeast = academic_colors[["indigo"]], Midwest = academic_colors[["sage"]],
+                   South = academic_colors[["gold"]], West = academic_colors[["terracotta"]])
+model_colors <- c("M1: Region only" = academic_colors[["indigo"]],
+                  "M2: Region + linear year" = academic_colors[["sage"]],
+                  "M3: Region + five-year period" = academic_colors[["terracotta"]],
+                  "M4: Region + period + law class (bias-reduced)" = academic_colors[["gold"]])
+heat_colors <- c("#F4F1DE", "#DCE8D8", "#B7D5C2", "#82B29A", "#56866E")
+academic_theme <- function(base_size = 11) {
+  ggplot2::theme_minimal(base_size = base_size) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid.major = ggplot2::element_line(color = "#E5E5E5", linewidth = .35),
+      panel.grid.minor = ggplot2::element_line(color = "#F0F0F0", linewidth = .25)
+    )
+}
 region_plot <- ggplot2::ggplot(region_effect_long,
   ggplot2::aes(Region, N, fill = Effect, text = paste0("Region: ", Region, "<br>Effect: ", Effect, "<br>Entries: ", N))) +
   ggplot2::geom_col(position = "fill", color = "white", width = .72) +
   ggplot2::geom_text(data = region_summary,
     ggplot2::aes(x = Region, y = 1.04, label = paste0("N = ", total_entries)),
     inherit.aes = FALSE, size = 3.2) +
-  ggplot2::scale_fill_manual(values = c(Permissive = "#B18A62", Restrictive = "#547A95")) +
+  ggplot2::scale_fill_manual(values = effect_colors) +
   ggplot2::scale_y_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1.12)) +
   ggplot2::labs(x = NULL, y = "Share of eligible entries", fill = "RAND-coded effect") +
-  ggplot2::theme_minimal(base_size = 11)
+  academic_theme()
 
 heat <- rand_region_period_heatmap_data(d, small_cell_n = 20L)
 heat$Region <- factor(heat$Region, levels = rev(rand_region_levels()))
 heat$Period <- factor(heat$Period, levels = levels(d$Period))
 heat$hover_text <- as.character(heat$hover_text)
+heat$label_colour <- rand_heatmap_text_colour(heat$restrictive_percent)
 heat_plot <- ggplot2::ggplot(heat,
   ggplot2::aes(Period, Region, fill = restrictive_percent, text = hover_text)) +
   ggplot2::geom_tile(color = "white", linewidth = .5) +
-  ggplot2::geom_text(ggplot2::aes(label = cell_label), size = 3.1, lineheight = .95) +
-  ggplot2::scale_fill_gradient(low = "#E8EEF1", high = "#315B73", na.value = "#D6D6D6",
-    limits = c(0, 100), name = "Restrictive entries (%)") +
+  ggplot2::geom_text(ggplot2::aes(label = cell_label, color = label_colour), size = 3.1,
+                     lineheight = .95, fontface = "plain") +
+  ggplot2::scale_color_identity() +
+  ggplot2::scale_fill_gradientn(colours = heat_colors, limits = c(0, 100),
+    breaks = seq(0, 100, 20), na.value = "#E4E4E4", name = "Restrictive entries (%)") +
   ggplot2::labs(x = "Effective-year period", y = NULL) +
-  ggplot2::theme_minimal(base_size = 11) +
+  academic_theme() +
   ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(angle = 20, hjust = 1))
 interactive_heat <- plotly::ggplotly(heat_plot, tooltip = "text")
+# ggplotly serializes tile fill values as proportions. Pin its heatmap trace to
+# the same 0–1 palette stops as the static 0–100% ggplot scale.
+plotly_heat_scale <- lapply(seq_along(heat_colors), function(i) {
+  list((i - 1) / (length(heat_colors) - 1), heat_colors[[i]])
+})
+for (i in which(vapply(interactive_heat$x$data, function(x) identical(x$type, "heatmap"), logical(1)))) {
+  interactive_heat$x$data[[i]]$zmin <- 0
+  interactive_heat$x$data[[i]]$zmax <- 1
+  interactive_heat$x$data[[i]]$colorscale <- plotly_heat_scale
+}
 
 # Build the full 25-year by two-effect grid so absent combinations are explicit zeros.
 annual <- as.data.frame(table(
@@ -212,10 +248,10 @@ annual$Effect <- factor(annual$Effect, levels = c("Permissive", "Restrictive"))
 zero_annual_combinations <- annual[annual$Entries == 0L, , drop = FALSE]
 annual_plot <- ggplot2::ggplot(annual, ggplot2::aes(EffectiveYear, Entries, color = Effect, group = Effect)) +
   ggplot2::geom_line(linewidth = .8) + ggplot2::geom_point(size = 1.7) +
-  ggplot2::scale_color_manual(values = c(Permissive = "#B18A62", Restrictive = "#547A95")) +
+  ggplot2::scale_color_manual(values = effect_colors) +
   ggplot2::scale_x_continuous(breaks = seq(2000, 2024, 4)) +
   ggplot2::labs(x = "Effective year", y = "Legislative-entry records", color = "RAND-coded effect") +
-  ggplot2::theme_minimal(base_size = 11)
+  academic_theme()
 
 class_long <- rbind(
   data.frame(LawClass = class_summary$LawClass, Effect = "Permissive", count = class_summary$permissive_entries,
@@ -227,10 +263,10 @@ class_long <- class_long[class_long$count > 0, ]
 class_long$Effect <- factor(class_long$Effect, levels = c("Permissive", "Restrictive"))
 class_plot <- ggplot2::ggplot(class_long, ggplot2::aes(LawClass, count / total, fill = Effect)) +
   ggplot2::geom_col(width = .75) + ggplot2::coord_flip() +
-  ggplot2::scale_fill_manual(values = c(Permissive = "#B18A62", Restrictive = "#547A95")) +
+  ggplot2::scale_fill_manual(values = effect_colors) +
   ggplot2::scale_y_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1)) +
   ggplot2::labs(x = NULL, y = "Share of entries within law class", fill = "RAND-coded effect") +
-  ggplot2::theme_minimal(base_size = 10)
+  academic_theme(10)
 
 model_effects$Model <- factor(model_effects$Model, levels = rev(names(forms)))
 model_effects$Uncertainty <- ifelse(model_effects$Model == names(forms)[4],
@@ -242,10 +278,10 @@ model_plot <- ggplot2::ggplot(model_effects,
     orientation = "y", position = ggplot2::position_dodge(width = .72), width = .18) +
   ggplot2::geom_point(position = ggplot2::position_dodge(width = .72), size = 2.2) +
   ggplot2::scale_x_log10() +
-  ggplot2::scale_color_manual(values = c("#806B8A", "#547A95", "#72958D", "#B18A62")) +
+  ggplot2::scale_color_manual(values = model_colors) +
   ggplot2::labs(x = "Odds ratio relative to Midwest (log scale)", y = NULL,
                 color = "Model", shape = "Uncertainty") +
-  ggplot2::theme_minimal(base_size = 10) +
+  academic_theme(10) +
   ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
 
 weighted_long <- rbind(
@@ -255,18 +291,18 @@ weighted_long <- rbind(
 weighted_long$Region <- factor(weighted_long$Region, levels = rand_region_levels())
 weight_plot <- ggplot2::ggplot(weighted_long, ggplot2::aes(Region, share, fill = Weighting)) +
   ggplot2::geom_col(position = ggplot2::position_dodge(width = .76), width = .68) +
-  ggplot2::scale_fill_manual(values = c("Entry-weighted" = "#547A95", "State-weighted" = "#B18A62")) +
+  ggplot2::scale_fill_manual(values = c("Entry-weighted" = academic_colors[["sage"]], "State-weighted" = academic_colors[["gold"]])) +
   ggplot2::scale_y_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1)) +
-  ggplot2::labs(x = NULL, y = "Restrictive entries (%)", fill = "Summary") + ggplot2::theme_minimal(base_size = 11)
+  ggplot2::labs(x = NULL, y = "Restrictive entries (%)", fill = "Summary") + academic_theme()
 
 loo_range <- merge(weighted, loo_summary, by = "Region", sort = FALSE)
 loo_range$Region <- factor(loo_range$Region, levels = rand_region_levels())
 loo_plot <- ggplot2::ggplot(loo_range, ggplot2::aes(y = Region)) +
   ggplot2::geom_segment(ggplot2::aes(x = loo_minimum, xend = loo_maximum, yend = Region),
                         linewidth = 1.2, color = "#8AA0AA") +
-  ggplot2::geom_point(ggplot2::aes(x = entry_weighted_proportion), color = "#B18A62", size = 2.8) +
+  ggplot2::geom_point(ggplot2::aes(x = entry_weighted_proportion), color = academic_colors[["sage"]], size = 2.8) +
   ggplot2::scale_x_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1)) +
-  ggplot2::labs(x = "Restrictive entries (%)", y = NULL) + ggplot2::theme_minimal(base_size = 11)
+  ggplot2::labs(x = "Restrictive entries (%)", y = NULL) + academic_theme()
 
 loo$Region <- factor(loo$Region, levels = rand_region_levels())
 loo$StatePlot <- stats::reorder(loo$State, loo$absolute_change_pp)
@@ -275,9 +311,9 @@ loo_influence_plot <- ggplot2::ggplot(loo, ggplot2::aes(change_pp, StatePlot, co
   ggplot2::geom_segment(ggplot2::aes(x = 0, xend = change_pp, yend = StatePlot), linewidth = .4) +
   ggplot2::geom_point(size = 1.7) +
   ggplot2::facet_grid(Region ~ ., scales = "free_y", space = "free_y") +
-  ggplot2::scale_color_manual(values = c(Northeast = "#547A95", Midwest = "#72958D", South = "#B18A62", West = "#806B8A")) +
+  ggplot2::scale_color_manual(values = region_colors) +
   ggplot2::labs(x = "Change after omitting one state (percentage points)", y = NULL) +
-  ggplot2::theme_minimal(base_size = 9) + ggplot2::theme(legend.position = "none")
+  academic_theme(9) + ggplot2::theme(legend.position = "none")
 
 fmt_p(association$pearson_p)
 ```
@@ -479,7 +515,7 @@ annual_plot
 
 ```{r}
 #| label: fig-rand-heatmap-static
-#| fig-cap: "Static fallback: restrictive-entry percentage by region and five-year period. Cell labels show the record count; an asterisk denotes fewer than 20 records."
+#| fig-cap: "Restrictive-entry percentage by region and five-year period. Cell labels show the percentage above the entry count; an asterisk denotes N < 20."
 #| fig-width: 9
 #| fig-height: 5
 heat_plot
@@ -487,7 +523,7 @@ heat_plot
 
 ```{r}
 #| label: fig-rand-heatmap-interactive
-#| fig-cap: "Interactive heatmap of restrictive-entry percentages by region and period. Hover over a cell for restrictive and permissive counts, the denominator, and the percentage; gray cells indicate no records, while zero percent is shown as a valid value. An asterisk identifies cells with fewer than 20 records."
+#| fig-cap: "Interactive heatmap of restrictive-entry percentages by region and period. Percentages are the primary cell labels, with entry counts beneath; hover for restrictive and permissive counts, denominator, and percentage. Gray cells indicate no records; zero percent is valid. An asterisk marks N < 20."
 #| fig-width: 9
 #| fig-height: 5
 interactive_heat

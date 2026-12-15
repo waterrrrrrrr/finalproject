@@ -433,9 +433,9 @@ heat_plot
 
 ![](rand-analysis_files/figure-html/fig-rand-heatmap-static-1.png)
 
-Figure 3: Static fallback: restrictive-entry percentage by region and
-five-year period. Cell labels show the record count; an asterisk denotes
-fewer than 20 records.
+Figure 3: Restrictive-entry percentage by region and five-year period.
+Cell labels show the percentage above the entry count; an asterisk
+denotes N \< 20.
 
 Code
 
@@ -444,10 +444,10 @@ interactive_heat
 ```
 
 Figure 4: Interactive heatmap of restrictive-entry percentages by region
-and period. Hover over a cell for restrictive and permissive counts, the
-denominator, and the percentage; gray cells indicate no records, while
-zero percent is shown as a valid value. An asterisk identifies cells
-with fewer than 20 records.
+and period. Percentages are the primary cell labels, with entry counts
+beneath; hover for restrictive and permissive counts, denominator, and
+percentage. Gray cells indicate no records; zero percent is valid. An
+asterisk marks N \< 20.
 
 ### 5.3 Law Class Composition
 

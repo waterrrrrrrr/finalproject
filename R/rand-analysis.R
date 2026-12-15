@@ -146,8 +146,8 @@ rand_region_period_heatmap_data <- function(data, small_cell_n = 20L) {
   out$no_records <- out$total_entries == 0L
   out$small_denominator <- out$total_entries > 0L & out$total_entries < small_cell_n
   out$cell_label <- ifelse(out$no_records, "No records",
-    paste0("N=", out$total_entries, ifelse(out$small_denominator, "*", ""),
-           "\n", round(out$restrictive_percent), "%"))
+    paste0(round(out$restrictive_percent), "%\nN=", out$total_entries,
+           ifelse(out$small_denominator, "*", "")))
   out$hover_text <- ifelse(out$no_records,
     paste0("Region: ", out$Region, "<br>Period: ", out$Period,
            "<br>No eligible legislative entries"),
@@ -158,6 +158,17 @@ rand_region_period_heatmap_data <- function(data, small_cell_n = 20L) {
            "<br>Restrictive percentage: ", sprintf("%.1f%%", out$restrictive_percent),
            ifelse(out$small_denominator, paste0("<br>Small denominator (N < ", small_cell_n, ")"), "")))
   out
+}
+
+rand_heatmap_text_colour <- function(percent) {
+  palette <- c("#F4F1DE", "#DCE8D8", "#B7D5C2", "#82B29A", "#56866E")
+  vapply(percent, function(value) {
+    if (is.na(value)) return("#3C405B")
+    rgb <- grDevices::colorRamp(palette)(max(0, min(100, value)) / 100) / 255
+    linear <- ifelse(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055)^2.4)
+    luminance <- sum(linear * c(0.2126, 0.7152, 0.0722))
+    if (luminance < 0.23) "#FFFFFF" else "#252525"
+  }, character(1))
 }
 
 rand_prepare_regression_data <- function(data) {

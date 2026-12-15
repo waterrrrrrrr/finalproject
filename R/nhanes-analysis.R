@@ -178,14 +178,27 @@ nhanes_grouped_counts <- function(data, group = "PhysActive",
   do.call(rbind, pieces)
 }
 
+nhanes_plot_theme <- function(base_size = 11) {
+  ggplot2::theme_minimal(base_size = base_size) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid.major = ggplot2::element_line(color = "#E5E5E5", linewidth = .35),
+      panel.grid.minor = ggplot2::element_line(color = "#F0F0F0", linewidth = .25)
+    )
+}
+
 nhanes_plot_participation <- function(data) {
   if (!requireNamespace("ggplot2", quietly = TRUE)) {
     stop("The ggplot2 package is required to create plots.")
   }
   ggplot2::ggplot(data, ggplot2::aes(x = Pulse)) +
-    ggplot2::geom_histogram(bins = 30, na.rm = TRUE, color = "white") +
+    ggplot2::geom_histogram(bins = 30, na.rm = TRUE, fill = "#82B29A", color = "white") +
     ggplot2::labs(title = "Pulse distribution", x = "Pulse (beats per minute)", y = "Count") +
-    ggplot2::theme_minimal()
+    nhanes_plot_theme()
 }
 
 nhanes_plot_pulse_by_activity <- function(data) {
@@ -194,9 +207,10 @@ nhanes_plot_pulse_by_activity <- function(data) {
   }
   ggplot2::ggplot(data, ggplot2::aes(x = PhysActive, y = Pulse, fill = PhysActive)) +
     ggplot2::geom_boxplot(na.rm = TRUE, show.legend = FALSE) +
+    ggplot2::scale_fill_manual(values = c(No = "#F2CC8E", Yes = "#82B29A")) +
     ggplot2::labs(title = "Pulse by physical activity participation",
                   x = "Physical activity", y = "Pulse (beats per minute)") +
-    ggplot2::theme_minimal()
+    nhanes_plot_theme()
 }
 
 nhanes_plot_activity_by_sex <- function(data) {
@@ -205,9 +219,10 @@ nhanes_plot_activity_by_sex <- function(data) {
   }
   ggplot2::ggplot(data, ggplot2::aes(x = Sex, fill = PhysActive)) +
     ggplot2::geom_bar(position = "dodge") +
+    ggplot2::scale_fill_manual(values = c(No = "#F2CC8E", Yes = "#82B29A")) +
     ggplot2::labs(title = "Physical activity participation by sex",
                   x = "Sex", y = "Participants", fill = "Physical activity") +
-    ggplot2::theme_minimal()
+    nhanes_plot_theme()
 }
 
 nhanes_plot_missingness <- function(data, vars = c("Age", "Sex", "Race1", "SurveyYr",
@@ -217,8 +232,8 @@ nhanes_plot_missingness <- function(data, vars = c("Age", "Sex", "Race1", "Surve
   }
   missing <- nhanes_missingness(data, vars)
   ggplot2::ggplot(missing, ggplot2::aes(x = stats::reorder(variable, proportion), y = proportion)) +
-    ggplot2::geom_col() + ggplot2::coord_flip() +
+    ggplot2::geom_col(fill = "#82B29A") + ggplot2::coord_flip() +
     ggplot2::scale_y_continuous(labels = function(x) paste0(round(100 * x), "%")) +
     ggplot2::labs(title = "Missingness of study variables", x = NULL, y = "Missing") +
-    ggplot2::theme_minimal()
+    nhanes_plot_theme()
 }

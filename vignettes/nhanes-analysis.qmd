@@ -165,6 +165,20 @@ resampling <- data.frame(Model = c("Unique-ID adjusted model", "Original resampl
 
 characteristics <- nhanes_grouped_numeric_summary(unique_rows)
 categorical_characteristics <- nhanes_grouped_counts(unique_rows)
+academic_colors <- c(cream = "#F4F1DE", terracotta = "#DF7A5E", indigo = "#3C405B",
+                     sage = "#82B29A", gold = "#F2CC8E")
+academic_theme <- function(base_size = 11) {
+  ggplot2::theme_minimal(base_size = base_size) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid.major = ggplot2::element_line(color = "#E5E5E5", linewidth = .35),
+      panel.grid.minor = ggplot2::element_line(color = "#F0F0F0", linewidth = .25)
+    )
+}
 fmt_mean_sd <- function(x, digits = 1) if (!length(x)) "—" else sprintf(paste0("%.", digits, "f (%.", digits, "f)"), mean(x, na.rm = TRUE), sd(x, na.rm = TRUE))
 fmt_n_pct <- function(n, denom) sprintf("%d (%.1f%%)", n, 100 * n / denom)
 make_characteristic_table <- function(d) {
@@ -184,14 +198,15 @@ make_characteristic_table <- function(d) {
   data.frame(Characteristic = labels, Inactive = col[[1]], Active = col[[2]], check.names = FALSE)
 }
 table1 <- make_characteristic_table(unique_rows)
-hist_plot <- ggplot2::ggplot(main, ggplot2::aes(Pulse)) + ggplot2::geom_histogram(bins = 30, fill = "#4477AA", color = "white") + ggplot2::labs(x = "Pulse (beats per minute)", y = "Participants") + ggplot2::theme_minimal()
-activity_plot <- ggplot2::ggplot(main, ggplot2::aes(PhysActive, Pulse, fill = PhysActive)) + ggplot2::geom_boxplot(show.legend = FALSE) + ggplot2::scale_fill_manual(values = c(No = "#999999", Yes = "#4477AA")) + ggplot2::labs(x = "Physical activity participation", y = "Pulse (beats per minute)") + ggplot2::theme_minimal()
+hist_plot <- ggplot2::ggplot(main, ggplot2::aes(Pulse)) + ggplot2::geom_histogram(bins = 30, fill = academic_colors[["sage"]], color = "white") + ggplot2::labs(x = "Pulse (beats per minute)", y = "Participants") + academic_theme()
+activity_plot <- ggplot2::ggplot(main, ggplot2::aes(PhysActive, Pulse, fill = PhysActive)) + ggplot2::geom_boxplot(show.legend = FALSE) + ggplot2::scale_fill_manual(values = c(No = academic_colors[["gold"]], Yes = academic_colors[["sage"]])) + ggplot2::labs(x = "Physical activity participation", y = "Pulse (beats per minute)") + academic_theme()
 freq_plot_data <- do.call(rbind, lapply(split(freq_primary, freq_primary$PhysActiveDays), function(d) {
   n <- nrow(d); m <- mean(d$Pulse); se <- sd(d$Pulse) / sqrt(n); crit <- qt(.975, n - 1)
   data.frame(days = d$PhysActiveDays[1], n = n, mean = m, low = m - crit * se, high = m + crit * se)
 }))
-frequency_plot <- ggplot2::ggplot(freq_plot_data, ggplot2::aes(days, mean)) + ggplot2::geom_line(color = "#4477AA") + ggplot2::geom_errorbar(ggplot2::aes(ymin = low, ymax = high), width = .12, color = "#4477AA") + ggplot2::geom_point(color = "#4477AA") + ggplot2::geom_text(ggplot2::aes(label = paste0("n=", n)), vjust = -0.9, size = 3) + ggplot2::scale_x_continuous(breaks = 1:7) + ggplot2::labs(x = "Activity days per week", y = "Unadjusted mean Pulse (beats per minute)") + ggplot2::theme_minimal(base_size = 11)
-sex_plot <- ggplot2::ggplot(sex_table, ggplot2::aes(estimate, Sex)) + ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") + ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high), width = .18, orientation = "y", color = "#4477AA") + ggplot2::geom_point(color = "#4477AA") + ggplot2::labs(x = "Adjusted activity association (Pulse bpm)", y = NULL) + ggplot2::theme_minimal()
+frequency_plot <- ggplot2::ggplot(freq_plot_data, ggplot2::aes(days, mean)) + ggplot2::geom_line(color = academic_colors[["indigo"]]) + ggplot2::geom_errorbar(ggplot2::aes(ymin = low, ymax = high), width = .12, color = academic_colors[["indigo"]]) + ggplot2::geom_point(color = academic_colors[["indigo"]]) + ggplot2::geom_text(ggplot2::aes(label = paste0("n=", n)), vjust = -0.9, size = 3, color = "#252525") + ggplot2::scale_x_continuous(breaks = 1:7) + ggplot2::labs(x = "Activity days per week", y = "Unadjusted mean Pulse (beats per minute)") + academic_theme()
+sex_table$Sex <- factor(tolower(sex_table$Sex), levels = c("male", "female"))
+sex_plot <- ggplot2::ggplot(sex_table, ggplot2::aes(estimate, Sex, color = Sex)) + ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") + ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high), width = .18, orientation = "y") + ggplot2::geom_point(size = 2.5) + ggplot2::scale_color_manual(values = c(male = academic_colors[["indigo"]], female = academic_colors[["terracotta"]])) + ggplot2::labs(x = "Adjusted activity association (Pulse bpm)", y = NULL, color = "Subgroup") + academic_theme()
 comparison_data <- rbind(
   data.frame(model="Unadjusted", estimate=coef(m_unadj)["PhysActiveYes"], conf_low=confint(m_unadj)["PhysActiveYes",1], conf_high=confint(m_unadj)["PhysActiveYes",2], n=nobs(m_unadj)),
   data.frame(model="Demographically adjusted", estimate=coef(m_adj)["PhysActiveYes"], conf_low=confint(m_adj)["PhysActiveYes",1], conf_high=confint(m_adj)["PhysActiveYes",2], n=nobs(m_adj)),
@@ -199,7 +214,10 @@ comparison_data <- rbind(
   data.frame(model="BMI-adjusted model", estimate=coef(bmi_model)["PhysActiveYes"], conf_low=confint(bmi_model)["PhysActiveYes",1], conf_high=confint(bmi_model)["PhysActiveYes",2], n=nobs(bmi_model)),
   data.frame(model="Original resampled-record model", estimate=coef(resampled_model)["PhysActiveYes"], conf_low=NA, conf_high=NA, n=nobs(resampled_model)))
 comparison_data$model <- factor(comparison_data$model, levels=rev(c("Unadjusted", "Demographically adjusted", "BMI complete-case adjusted", "BMI-adjusted model", "Original resampled-record model")))
-comparison_plot <- ggplot2::ggplot(comparison_data, ggplot2::aes(estimate, model)) + ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") + ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high), width = .18, orientation = "y", na.rm = TRUE, color = "#4477AA") + ggplot2::geom_point(color = "#4477AA") + ggplot2::geom_text(ggplot2::aes(label = ifelse(model == "Original resampled-record model", paste0("records=", n), paste0("N=", n))), nudge_y = .22, size = 3) + ggplot2::labs(x = "Active vs inactive coefficient (Pulse bpm)", y = NULL) + ggplot2::theme_minimal()
+comparison_data$category <- ifelse(grepl("BMI", comparison_data$model), "BMI sensitivity",
+  ifelse(grepl("resampled", comparison_data$model), "Resampling sensitivity", "Participation models"))
+comparison_data$inference <- ifelse(is.na(comparison_data$conf_low), "Point estimate only", "Estimate with 95% CI")
+comparison_plot <- ggplot2::ggplot(comparison_data, ggplot2::aes(estimate, model)) + ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") + ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high, color = category), width = .18, orientation = "y", na.rm = TRUE) + ggplot2::geom_point(ggplot2::aes(color = category, shape = inference), size = 2.5) + ggplot2::geom_text(ggplot2::aes(label = ifelse(model == "Original resampled-record model", paste0("records=", n), paste0("N=", n))), nudge_y = .22, size = 3, color = "#252525") + ggplot2::scale_color_manual(values = c("Participation models" = academic_colors[["indigo"]], "BMI sensitivity" = academic_colors[["terracotta"]], "Resampling sensitivity" = academic_colors[["gold"]])) + ggplot2::scale_shape_manual(values = c("Estimate with 95% CI" = 16, "Point estimate only" = 17)) + ggplot2::labs(x = "Active vs inactive coefficient (Pulse bpm)", y = NULL, color = "Analysis", shape = "Inference") + academic_theme()
 ```
 
 ## Abstract {.unnumbered}
@@ -392,7 +410,10 @@ The diagnostic panels assess residual patterns, distributional departures, scale
 #| fig-width: 8
 #| fig-height: 8
 oldpar <- par(mfrow = c(2, 2))
-plot(m_adj, which = c(1, 2, 3, 4))
+plot(m_adj, which = c(1, 2, 3, 4), col = academic_colors[["indigo"]],
+     panel = function(x, y, ...) graphics::panel.smooth(x, y,
+       col = academic_colors[["indigo"]], col.smooth = academic_colors[["terracotta"]]),
+     cook.col = academic_colors[["gold"]])
 par(oldpar)
 ```
 

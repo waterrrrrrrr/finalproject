@@ -1,6 +1,7 @@
 # Phase 1B: physical activity participation regression and source audit.
 root <- if (file.exists("DESCRIPTION")) "." else file.path("..", "..")
 source(file.path(root, "R", "nhanes-analysis.R"))
+diagnostic_colors <- c(indigo = "#3C405B", terracotta = "#DF7A5E", gold = "#F2CC8E")
 out_dir <- file.path(root, "results", "phase1b")
 fig_dir <- file.path(out_dir, "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
@@ -32,7 +33,10 @@ write.csv(coefficients, file.path(out_dir, "model_coefficients.csv"), row.names 
 # Model 2 diagnostic plots; no observations are removed.
 png(file.path(fig_dir, "model2-diagnostics.png"), width = 1400, height = 1400, res = 160)
 op <- par(mfrow = c(2, 2))
-plot(model2, which = c(1, 2, 3, 4))
+plot(model2, which = c(1, 2, 3, 4), col = diagnostic_colors[["indigo"]],
+     panel = function(x, y, ...) graphics::panel.smooth(x, y,
+       col = diagnostic_colors[["indigo"]], col.smooth = diagnostic_colors[["terracotta"]]),
+     cook.col = diagnostic_colors[["gold"]])
 par(op)
 dev.off()
 

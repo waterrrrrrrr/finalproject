@@ -1,6 +1,7 @@
 # Phase 1C: frequency, sex interaction, BMI and resampling sensitivity analyses.
 root <- if (file.exists("DESCRIPTION")) "." else file.path("..", "..")
 source(file.path(root, "R", "nhanes-analysis.R"))
+academic_colors <- c(indigo = "#3C405B", terracotta = "#DF7A5E", sage = "#82B29A", gold = "#F2CC8E")
 out_dir <- file.path(root, "results", "phase1c")
 fig_dir <- file.path(out_dir, "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
@@ -119,20 +120,27 @@ comparison <- rbind(extract(base_main, "Unadjusted", "PhysActiveYes"),
                     extract(bmi_base, "BMI complete-case adjusted", "PhysActiveYes"),
                     extract(bmi_adjusted, "BMI-adjusted", "PhysActiveYes"))
 comparison$model <- factor(comparison$model, levels = rev(c("Unadjusted", "Demographically adjusted", "BMI complete-case adjusted", "BMI-adjusted", "Original resampled-record model")))
-comparison$sample_label <- paste0("n=", comparison$n)
+comparison$sample_label <- paste0("N=", comparison$n)
 resample_point <- data.frame(model = factor("Original resampled-record model", levels = levels(comparison$model)),
                              term = "PhysActiveYes", estimate = coef(resampled_model)["PhysActiveYes"],
                              se = NA_real_, conf_low = NA_real_, conf_high = NA_real_, p_value = NA_real_,
-                             n = nrow(resampled), sample_label = paste0("n=", nrow(resampled)))
+                             n = nrow(resampled), sample_label = paste0("records=", nrow(resampled)))
 comparison_plot_data <- rbind(comparison, resample_point)
+comparison_plot_data$category <- ifelse(grepl("BMI", comparison_plot_data$model), "BMI sensitivity",
+  ifelse(grepl("resampled", comparison_plot_data$model), "Resampling sensitivity", "Participation models"))
+comparison_plot_data$inference <- ifelse(is.na(comparison_plot_data$conf_low), "Point estimate only", "Estimate with 95% CI")
 write.csv(comparison_plot_data, file.path(out_dir, "coefficient_comparison.csv"), row.names = FALSE)
 ggplot2::ggsave(file.path(fig_dir, "coefficient-comparison.png"),
   ggplot2::ggplot(comparison_plot_data, ggplot2::aes(x = estimate, y = model)) +
     ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") +
-    ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high), width = .18, orientation = "y", na.rm = TRUE) +
-    ggplot2::geom_point(size = 2.5) + ggplot2::geom_text(ggplot2::aes(label = sample_label), nudge_y = .22, size = 3) +
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high, color = category), width = .18, orientation = "y", na.rm = TRUE) +
+    ggplot2::geom_point(ggplot2::aes(color = category, shape = inference), size = 2.5) +
+    ggplot2::geom_text(ggplot2::aes(label = sample_label), nudge_y = .22, size = 3, color = "#252525") +
+    ggplot2::scale_color_manual(values = c("Participation models" = academic_colors[["indigo"]],
+      "BMI sensitivity" = academic_colors[["terracotta"]], "Resampling sensitivity" = academic_colors[["gold"]])) +
+    ggplot2::scale_shape_manual(values = c("Estimate with 95% CI" = 16, "Point estimate only" = 17)) +
     ggplot2::labs(x = "PhysActive Yes vs No coefficient (Pulse bpm)", y = NULL,
-                  title = "Adjusted and sensitivity model comparisons") + ggplot2::theme_minimal(),
+                  title = "Adjusted and sensitivity model comparisons", color = "Analysis", shape = "Inference") + nhanes_plot_theme(),
   width = 9, height = 5.5, dpi = 160)
 
 # Mean Pulse by valid activity-day count, with group counts shown in labels.
@@ -149,10 +157,10 @@ mean_data$mean_pulse[mean_data$n == 0] <- NA_real_
 write.csv(mean_data, file.path(out_dir, "pulse_by_frequency_means.csv"), row.names = FALSE)
 ggplot2::ggsave(file.path(fig_dir, "pulse-by-frequency.png"),
   ggplot2::ggplot(mean_data, ggplot2::aes(x = days, y = mean_pulse)) +
-    ggplot2::geom_line(na.rm = TRUE) + ggplot2::geom_point(na.rm = TRUE) +
-    ggplot2::geom_text(ggplot2::aes(label = paste0("n=", n)), vjust = -0.8, size = 3, na.rm = TRUE) +
+    ggplot2::geom_line(na.rm = TRUE, color = academic_colors[["indigo"]]) + ggplot2::geom_point(na.rm = TRUE, color = academic_colors[["indigo"]]) +
+    ggplot2::geom_text(ggplot2::aes(label = paste0("n=", n)), vjust = -0.8, size = 3, na.rm = TRUE, color = "#252525") +
     ggplot2::facet_wrap(~analysis) + ggplot2::scale_x_continuous(breaks = 1:7) +
-    ggplot2::labs(x = "Physical activity days per week", y = "Mean Pulse (bpm)") + ggplot2::theme_minimal(),
+    ggplot2::labs(x = "Physical activity days per week", y = "Mean Pulse (bpm)") + nhanes_plot_theme(),
   width = 10, height = 5, dpi = 160)
 
 # Adjusted sex-specific means and contrasts derived from the fitted interaction.
@@ -165,11 +173,12 @@ newdat$adjusted_mean <- predict(interaction_model, newdata = newdat)
 sex_plot <- data.frame(Sex = c("male", "female"), estimate = sex_effects$estimate,
                        low = sex_effects$conf_low, high = sex_effects$conf_high)
 ggplot2::ggsave(file.path(fig_dir, "sex-specific-association.png"),
-  ggplot2::ggplot(sex_plot, ggplot2::aes(x = estimate, y = Sex)) +
+  ggplot2::ggplot(sex_plot, ggplot2::aes(x = estimate, y = Sex, color = Sex)) +
     ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") +
     ggplot2::geom_errorbar(ggplot2::aes(xmin = low, xmax = high), width = .18, orientation = "y") +
-    ggplot2::geom_point(size = 2.5) + ggplot2::labs(x = "Adjusted activity association (Pulse bpm)", y = NULL) +
-    ggplot2::theme_minimal(), width = 7, height = 4.5, dpi = 160)
+    ggplot2::geom_point(size = 2.5) + ggplot2::scale_color_manual(values = c(male = academic_colors[["indigo"]], female = academic_colors[["terracotta"]])) +
+    ggplot2::labs(x = "Adjusted activity association (Pulse bpm)", y = NULL, color = "Subgroup") +
+    nhanes_plot_theme(), width = 7, height = 4.5, dpi = 160)
 
 capture.output({
   cat("Phase 1C NHANES analyses\n\n")
