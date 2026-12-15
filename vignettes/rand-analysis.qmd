@@ -1,0 +1,635 @@
+---
+title: "Regional and Temporal Patterns of U.S. Firearm Legislative Changes, 2000–2024"
+author: "Jialan Yang"
+lang: en
+bibliography: refs.bib
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    number-sections: true
+execute:
+  warning: false
+  message: false
+  echo: true
+vignette: >
+  %\VignetteIndexEntry{Regional and Temporal Patterns of U.S. Firearm Legislative Changes, 2000–2024}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+#| include: false
+# Source helpers from the checkout for a local render. In an installed-package
+# vignette, load the same internal functions from this package's namespace.
+if (file.exists("R/rand-analysis.R")) {
+  source("R/rand-analysis.R")
+  data_env <- new.env(parent = emptyenv())
+  load("data/gunleg.rda", envir = data_env)
+  gunleg_data <- data_env$gunleg
+} else if (file.exists("../R/rand-analysis.R")) {
+  source("../R/rand-analysis.R")
+  data_env <- new.env(parent = emptyenv())
+  load("../data/gunleg.rda", envir = data_env)
+  gunleg_data <- data_env$gunleg
+} else {
+  library(finalproject)
+  pkg_ns <- asNamespace("finalproject")
+  for (fn in c("rand_region_levels", "rand_state_region", "rand_prepare_data",
+               "rand_entry_summary", "rand_region_period_heatmap_data",
+               "rand_prepare_regression_data", "rand_region_association",
+               "rand_weighted_region_summary", "rand_leave_one_state_out",
+               "rand_leave_one_state_summary")) {
+    assign(fn, get(fn, envir = pkg_ns), envir = environment())
+  }
+  utils::data("gunleg", package = "finalproject", envir = environment())
+  gunleg_data <- gunleg
+}
+required <- c("ggplot2", "plotly", "brglm2", "sandwich", "detectseparation", "knitr")
+missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing)) stop("Install vignette dependencies: ", paste(missing, collapse = ", "))
+
+prepared <- rand_prepare_data(gunleg_data)
+d <- rand_prepare_regression_data(prepared$data)
+flow <- prepared$flow
+source_n <- nrow(gunleg_data)
+region_summary <- rand_entry_summary(prepared$data, "Region", complete = TRUE)
+period_summary <- rand_entry_summary(prepared$data, "Period", complete = TRUE)
+region_period <- rand_entry_summary(prepared$data, c("Region", "Period"), complete = TRUE)
+period_share <- function(region, period) {
+  keep <- as.character(region_period$Region) == region &
+    as.character(region_period$Period) == period
+  region_period$restrictive_proportion[which(keep)[1]]
+}
+class_summary <- rand_entry_summary(prepared$data, "LawClass", complete = TRUE)
+state_summary <- rand_entry_summary(prepared$data, "State", complete = TRUE)
+association <- rand_region_association(d)
+weighted <- rand_weighted_region_summary(d)
+loo <- rand_leave_one_state_out(d)
+loo_summary <- rand_leave_one_state_summary(d, loo)
+
+# Record integrity summaries: repeated state-year-class keys may be legitimate
+# separate database entries, so these are reported rather than dropped.
+key <- interaction(gunleg_data$State, gunleg_data$Effective.Date.Year,
+                   gunleg_data$Law.Class, drop = TRUE, lex.order = TRUE)
+key_counts <- as.data.frame(table(key), stringsAsFactors = FALSE)
+names(key_counts) <- c("State-year-class key", "Records")
+repeated_keys <- key_counts[key_counts$Records > 1L, , drop = FALSE]
+exact_duplicate_rows <- sum(duplicated(gunleg_data))
+repeated_law_id_rows <- sum(duplicated(gunleg_data$Law.ID))
+repeated_law_ids <- length(unique(gunleg_data$Law.ID[duplicated(gunleg_data$Law.ID)]))
+source_missing <- vapply(gunleg_data[c("Law.ID", "State", "Effective.Date.Year", "Effect", "Law.Class")],
+                         function(x) sum(is.na(x)), integer(1))
+annual_counts <- table(factor(d$EffectiveYear, levels = 2000:2024))
+peak_year <- as.integer(names(annual_counts)[which.max(annual_counts)])
+peak_entries <- as.integer(max(annual_counts))
+class_summary$single_effect <- class_summary$restrictive_entries == 0L | class_summary$permissive_entries == 0L
+class_summary$effect_pattern <- ifelse(class_summary$restrictive_entries == 0L, "Permissive only",
+                                ifelse(class_summary$permissive_entries == 0L, "Restrictive only", "Both effects"))
+class_summary$restrictive_percent <- 100 * class_summary$restrictive_proportion
+class_summary$permissive_percent <- 100 * class_summary$permissive_proportion
+
+# Four approved logistic models. M1–M3 use state-clustered HC1 inference;
+# M4 uses mean bias reduction and model-based Wald inference.
+forms <- list(
+  "M1: Region only" = Restrictive ~ Region,
+  "M2: Region + linear year" = Restrictive ~ Region + YearCentered,
+  "M3: Region + five-year period" = Restrictive ~ Region + Period,
+  "M4: Region + period + law class (bias-reduced)" = Restrictive ~ Region + Period + LawClass
+)
+fit_warnings <- character()
+fit_capture <- function(formula, method = "glm.fit", ...) {
+  warning_text <- character()
+  fit <- withCallingHandlers(
+    stats::glm(formula, family = stats::binomial(), data = d, method = method, ...),
+    warning = function(w) {
+      warning_text <<- c(warning_text, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    }
+  )
+  list(model = fit, warnings = warning_text)
+}
+m1 <- fit_capture(forms[[1]])
+m2 <- fit_capture(forms[[2]])
+m3 <- fit_capture(forms[[3]])
+mle4 <- fit_capture(forms[[4]])
+separation_fit <- stats::glm(forms[[4]], family = stats::binomial(), data = d,
+                             method = detectseparation::detect_separation)
+m4 <- fit_capture(forms[[4]], method = brglm2::brglmFit, type = "AS_mean")
+fits <- list(m1$model, m2$model, m3$model, m4$model)
+cluster_ids <- as.character(d$State)
+cluster_n <- length(unique(cluster_ids))
+covs <- lapply(fits[1:3], function(fit)
+  sandwich::vcovCL(fit, cluster = cluster_ids, type = "HC1", cadjust = TRUE))
+covs[[4]] <- stats::vcov(fits[[4]])
+model_effects <- do.call(rbind, lapply(seq_along(fits), function(i) {
+  fit <- fits[[i]]
+  regs <- c("Northeast", "South", "West")
+  do.call(rbind, lapply(regs, function(reg) {
+    term <- paste0("Region", reg)
+    beta <- unname(stats::coef(fit)[term])
+    se <- sqrt(unname(covs[[i]][term, term]))
+    df_ref <- if (i <= 3L) cluster_n - 1L else Inf
+    crit <- if (is.finite(df_ref)) stats::qt(.975, df_ref) else stats::qnorm(.975)
+    p <- if (is.finite(df_ref)) 2 * stats::pt(-abs(beta / se), df_ref) else 2 * stats::pnorm(-abs(beta / se))
+    data.frame(Model = names(forms)[i], Region = reg, N = stats::nobs(fit),
+               Clusters = if (i <= 3L) cluster_n else NA_integer_,
+               log_odds = beta, standard_error = se,
+               log_ci_low = beta - crit * se, log_ci_high = beta + crit * se,
+               odds_ratio = exp(beta), or_ci_low = exp(beta - crit * se),
+               or_ci_high = exp(beta + crit * se), p_value = p,
+               stringsAsFactors = FALSE)
+  }))
+}))
+model_or <- function(model, region) {
+  model_effects$odds_ratio[model_effects$Model == model &
+                             model_effects$Region == region][1]
+}
+class_counts <- as.data.frame.matrix(xtabs(~ LawClass + Effect, data = d, drop.unused.levels = FALSE))
+class_counts$LawClass <- rownames(class_counts)
+class_counts$total_entries <- rowSums(class_counts[c("Permissive", "Restrictive")])
+class_counts$single_effect <- class_counts$Permissive == 0L | class_counts$Restrictive == 0L
+single_effect_n <- sum(class_counts$total_entries[class_counts$single_effect])
+separation_coef <- stats::coef(separation_fit)
+separation_terms <- names(separation_coef)[!is.finite(separation_coef)]
+mle_coef <- stats::coef(mle4$model)
+mle_coefs_table <- summary(mle4$model)$coefficients
+mle_fitted <- stats::fitted(mle4$model)
+
+# Display helpers keep p-values legible and table columns reader-facing.
+fmt_p <- function(x) ifelse(x < .001, formatC(x, format = "e", digits = 2), sprintf("%.3f", x))
+fmt_pct <- function(x, digits = 1) sprintf(paste0("%.", digits, "f%%"), 100 * x)
+fmt_ci <- function(est, lo, hi, digits = 2) sprintf(paste0("%.", digits, "f (%.", digits, "f, %.", digits, "f)"), est, lo, hi)
+show_tbl <- function(x, digits = 2, caption = NULL) {
+  knitr::kable(x, format = "html", digits = digits, row.names = FALSE,
+               caption = caption, escape = TRUE, table.attr = 'class="table table-sm"')
+}
+
+# Static and interactive visualizations are generated from current data.
+region_effect <- as.data.frame.matrix(xtabs(~ Region + Effect, data = d))
+region_effect$Region <- rownames(region_effect)
+region_effect_long <- rbind(
+  data.frame(Region = region_effect$Region, Effect = "Permissive", N = region_effect$Permissive),
+  data.frame(Region = region_effect$Region, Effect = "Restrictive", N = region_effect$Restrictive)
+)
+region_effect_long$Region <- factor(region_effect_long$Region, levels = rand_region_levels())
+region_effect_long$Effect <- factor(region_effect_long$Effect, levels = c("Permissive", "Restrictive"))
+region_plot <- ggplot2::ggplot(region_effect_long,
+  ggplot2::aes(Region, N, fill = Effect, text = paste0("Region: ", Region, "<br>Effect: ", Effect, "<br>Entries: ", N))) +
+  ggplot2::geom_col(position = "fill", color = "white", width = .72) +
+  ggplot2::geom_text(data = region_summary,
+    ggplot2::aes(x = Region, y = 1.04, label = paste0("N = ", total_entries)),
+    inherit.aes = FALSE, size = 3.2) +
+  ggplot2::scale_fill_manual(values = c(Permissive = "#B18A62", Restrictive = "#547A95")) +
+  ggplot2::scale_y_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1.12)) +
+  ggplot2::labs(x = NULL, y = "Share of eligible entries", fill = "RAND-coded effect") +
+  ggplot2::theme_minimal(base_size = 11)
+
+heat <- rand_region_period_heatmap_data(d, small_cell_n = 20L)
+heat$Region <- factor(heat$Region, levels = rev(rand_region_levels()))
+heat$Period <- factor(heat$Period, levels = levels(d$Period))
+heat$hover_text <- as.character(heat$hover_text)
+heat_plot <- ggplot2::ggplot(heat,
+  ggplot2::aes(Period, Region, fill = restrictive_percent, text = hover_text)) +
+  ggplot2::geom_tile(color = "white", linewidth = .5) +
+  ggplot2::geom_text(ggplot2::aes(label = cell_label), size = 3.1, lineheight = .95) +
+  ggplot2::scale_fill_gradient(low = "#E8EEF1", high = "#315B73", na.value = "#D6D6D6",
+    limits = c(0, 100), name = "Restrictive entries (%)") +
+  ggplot2::labs(x = "Effective-year period", y = NULL) +
+  ggplot2::theme_minimal(base_size = 11) +
+  ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(angle = 20, hjust = 1))
+interactive_heat <- plotly::ggplotly(heat_plot, tooltip = "text")
+
+# Build the full 25-year by two-effect grid so absent combinations are explicit zeros.
+annual <- as.data.frame(table(
+  EffectiveYear = factor(d$EffectiveYear, levels = 2000:2024),
+  Effect = factor(d$Effect, levels = c("Permissive", "Restrictive"))
+), stringsAsFactors = FALSE)
+names(annual) <- c("EffectiveYear", "Effect", "Entries")
+annual$EffectiveYear <- as.integer(as.character(annual$EffectiveYear))
+annual$Effect <- factor(annual$Effect, levels = c("Permissive", "Restrictive"))
+zero_annual_combinations <- annual[annual$Entries == 0L, , drop = FALSE]
+annual_plot <- ggplot2::ggplot(annual, ggplot2::aes(EffectiveYear, Entries, color = Effect, group = Effect)) +
+  ggplot2::geom_line(linewidth = .8) + ggplot2::geom_point(size = 1.7) +
+  ggplot2::scale_color_manual(values = c(Permissive = "#B18A62", Restrictive = "#547A95")) +
+  ggplot2::scale_x_continuous(breaks = seq(2000, 2024, 4)) +
+  ggplot2::labs(x = "Effective year", y = "Legislative-entry records", color = "RAND-coded effect") +
+  ggplot2::theme_minimal(base_size = 11)
+
+class_long <- rbind(
+  data.frame(LawClass = class_summary$LawClass, Effect = "Permissive", count = class_summary$permissive_entries,
+             total = class_summary$total_entries),
+  data.frame(LawClass = class_summary$LawClass, Effect = "Restrictive", count = class_summary$restrictive_entries,
+             total = class_summary$total_entries)
+)
+class_long <- class_long[class_long$count > 0, ]
+class_long$Effect <- factor(class_long$Effect, levels = c("Permissive", "Restrictive"))
+class_plot <- ggplot2::ggplot(class_long, ggplot2::aes(LawClass, count / total, fill = Effect)) +
+  ggplot2::geom_col(width = .75) + ggplot2::coord_flip() +
+  ggplot2::scale_fill_manual(values = c(Permissive = "#B18A62", Restrictive = "#547A95")) +
+  ggplot2::scale_y_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1)) +
+  ggplot2::labs(x = NULL, y = "Share of entries within law class", fill = "RAND-coded effect") +
+  ggplot2::theme_minimal(base_size = 10)
+
+model_effects$Model <- factor(model_effects$Model, levels = rev(names(forms)))
+model_effects$Uncertainty <- ifelse(model_effects$Model == names(forms)[4],
+  "Model-based Wald", "State-clustered HC1")
+model_plot <- ggplot2::ggplot(model_effects,
+  ggplot2::aes(odds_ratio, Region, color = Model, shape = Uncertainty)) +
+  ggplot2::geom_vline(xintercept = 1, linetype = 2, color = "grey55") +
+  ggplot2::geom_errorbar(ggplot2::aes(xmin = or_ci_low, xmax = or_ci_high),
+    orientation = "y", position = ggplot2::position_dodge(width = .72), width = .18) +
+  ggplot2::geom_point(position = ggplot2::position_dodge(width = .72), size = 2.2) +
+  ggplot2::scale_x_log10() +
+  ggplot2::scale_color_manual(values = c("#806B8A", "#547A95", "#72958D", "#B18A62")) +
+  ggplot2::labs(x = "Odds ratio relative to Midwest (log scale)", y = NULL,
+                color = "Model", shape = "Uncertainty") +
+  ggplot2::theme_minimal(base_size = 10) +
+  ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
+
+weighted_long <- rbind(
+  data.frame(Region = weighted$Region, Weighting = "Entry-weighted", share = weighted$entry_weighted_proportion),
+  data.frame(Region = weighted$Region, Weighting = "State-weighted", share = weighted$state_weighted_proportion)
+)
+weighted_long$Region <- factor(weighted_long$Region, levels = rand_region_levels())
+weight_plot <- ggplot2::ggplot(weighted_long, ggplot2::aes(Region, share, fill = Weighting)) +
+  ggplot2::geom_col(position = ggplot2::position_dodge(width = .76), width = .68) +
+  ggplot2::scale_fill_manual(values = c("Entry-weighted" = "#547A95", "State-weighted" = "#B18A62")) +
+  ggplot2::scale_y_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1)) +
+  ggplot2::labs(x = NULL, y = "Restrictive entries (%)", fill = "Summary") + ggplot2::theme_minimal(base_size = 11)
+
+loo_range <- merge(weighted, loo_summary, by = "Region", sort = FALSE)
+loo_range$Region <- factor(loo_range$Region, levels = rand_region_levels())
+loo_plot <- ggplot2::ggplot(loo_range, ggplot2::aes(y = Region)) +
+  ggplot2::geom_segment(ggplot2::aes(x = loo_minimum, xend = loo_maximum, yend = Region),
+                        linewidth = 1.2, color = "#8AA0AA") +
+  ggplot2::geom_point(ggplot2::aes(x = entry_weighted_proportion), color = "#B18A62", size = 2.8) +
+  ggplot2::scale_x_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1)) +
+  ggplot2::labs(x = "Restrictive entries (%)", y = NULL) + ggplot2::theme_minimal(base_size = 11)
+
+loo$Region <- factor(loo$Region, levels = rand_region_levels())
+loo$StatePlot <- stats::reorder(loo$State, loo$absolute_change_pp)
+loo_influence_plot <- ggplot2::ggplot(loo, ggplot2::aes(change_pp, StatePlot, color = Region)) +
+  ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey55") +
+  ggplot2::geom_segment(ggplot2::aes(x = 0, xend = change_pp, yend = StatePlot), linewidth = .4) +
+  ggplot2::geom_point(size = 1.7) +
+  ggplot2::facet_grid(Region ~ ., scales = "free_y", space = "free_y") +
+  ggplot2::scale_color_manual(values = c(Northeast = "#547A95", Midwest = "#72958D", South = "#B18A62", West = "#806B8A")) +
+  ggplot2::labs(x = "Change after omitting one state (percentage points)", y = NULL) +
+  ggplot2::theme_minimal(base_size = 9) + ggplot2::theme(legend.position = "none")
+
+fmt_p(association$pearson_p)
+```
+
+## Abstract {.unnumbered}
+
+This observational analysis describes `r nrow(d)` firearm legislative-entry records in the bundled RAND-derived `gunleg` teaching dataset, covering all 50 states and effective years 2000–2024. Overall, `r fmt_pct(mean(d$Restrictive))` of eligible entries were coded restrictive. We summarized regional and temporal composition and fit four logistic regression models comparing regional odds with the Midwest. Models 1–3 use state-clustered HC1 standard errors; the law-class-adjusted fourth model uses mean bias reduction after formal separation was detected. The entry-weighted restrictive share was highest in the Northeast (`r fmt_pct(region_summary$restrictive_proportion[region_summary$Region == "Northeast"])`) and West (`r fmt_pct(region_summary$restrictive_proportion[region_summary$Region == "West"])`). From 2000–04 to 2005–09, the restrictive share fell in the Midwest (`r fmt_pct(period_share("Midwest", "2000–2004"))` to `r fmt_pct(period_share("Midwest", "2005–2009"))`) and South (`r fmt_pct(period_share("South", "2000–2004"))` to `r fmt_pct(period_share("South", "2005–2009"))`). Northeast shares remained high (`r fmt_pct(min(region_period$restrictive_proportion[region_period$Region == "Northeast"]))`–`r fmt_pct(max(region_period$restrictive_proportion[region_period$Region == "Northeast"]))` across periods), while West shares exceeded 80% in every period from 2010 through 2024. There was no uniform monotonic trend across regions. Findings describe classified entries, not unique laws, current policy stringency, or policy effects; the exact release represented by the local teaching file is unverified.
+
+## Motivation: Geographic Variation in Firearm Legislation
+
+### Scientific Background
+
+State firearm legislation varies across policy topics and over time, and comparative research depends on clearly defined and consistently coded legal records. Prior studies have documented substantial state-level variation while noting that classifications and unit definitions matter for comparisons [@siegel2017; @kenter2022]. RAND developed its state firearm-law database to support longitudinal description and research, with documentation explaining its methods and policy definitions [@hoch2026]. Geographic summaries can therefore describe how the composition of selected legislative entries differs across regions without implying that one policy direction is inherently preferable or that a pattern measures policy effectiveness.
+
+### Research Objectives
+
+This study asks how the proportion of RAND-coded restrictive versus permissive firearm legislative entries varied across four U.S. regions from 2000 through 2024, how that composition changed across five-year periods, and whether regional associations persisted after accounting for time and law class. A secondary objective is to assess whether conclusions depend on weighting each legislative entry equally or each state equally, and whether one state's exclusion materially changes the descriptive regional summaries.
+
+## Data: Legislative Records and Study Scope
+
+### Data Provenance
+
+The analysis uses `gunleg`, a data frame bundled with the `finalproject` teaching package. Its package documentation identifies RAND's State Firearm Law Database as the upstream source and links to RAND's methods report [@hoch2026]. The RAND webpage currently describes the report and a Version 6.0 supporting database, but the repository's local `gunleg.rda` has no manifest or download record establishing that it corresponds exactly to Version 6.0; this report does not assign it that release. RAND documents that its database represents selected policy classes and legislative information rather than every law in every jurisdiction. This analysis uses the local teaching snapshot and does not download or alter upstream data.
+
+### Eligibility Criteria
+
+The source file contains `r nrow(gunleg_data)` rows and `r ncol(gunleg_data)` columns. We retained entries for the 50 states with effective years 2000–2024 and classifiable effects, law classes, and identifiers. The District of Columbia was excluded because the approved scope is the 50 states and the helper maps states to the four Census regions; records outside the year window were excluded to match the stated study period. These rules produced `r nrow(d)` entries across `r length(unique(d$State))` states. The observational unit is one database legislative entry, not one independent law, bill, or state.
+
+### Variable Definitions
+
+```{r}
+#| label: tbl-rand-definitions
+#| tbl-cap: "Study variables and operational definitions."
+variables <- data.frame(
+  Role = c("Outcome", "Geography", "Time", "Time grouping", "Policy category", "Entry type", "Identifier"),
+  Field = c("Effect / Restrictive", "State → Region", "Effective.Date.Year", "Period", "Law.Class", "Type.of.Change", "Law.ID"),
+  Definition = c(
+    "RAND-coded direction relative to the preceding legal regime; Restrictive = 1, Permissive = 0.",
+    "State assigned to Northeast, Midwest, South, or West; North Central is labeled Midwest.",
+    "Effective year, restricted to 2000–2024; centered at 2012 in the linear-year model.",
+    "Five-year groups: 2000–04, 2005–09, 2010–14, 2015–19, and 2020–24.",
+    "RAND-coded firearm-law class; included as a categorical covariate only in Model 4.",
+    "Implementation, modification, or repeal as recorded in the teaching file.",
+    "Database entry identifier used for duplicate-record checks."
+  ), check.names = FALSE
+)
+show_tbl(variables)
+```
+
+## Reliability: Coverage and Classification
+
+### Record Integrity
+
+No exact duplicate rows or repeated `Law.ID` values were found in the source file: respectively `r exact_duplicate_rows` and `r repeated_law_id_rows` repeated-ID rows across `r repeated_law_ids` repeated identifiers. Shared state–year–law-class combinations were more common: `r nrow(repeated_keys)` such keys involved `r sum(repeated_keys$Records)` entries. The records within these combinations were retained because they have distinct database entries; a repeated combination alone does not show duplication. Duplicate checks establish internal uniqueness of the supplied identifiers and rows, not independent legal events or correspondence to every underlying statute.
+
+### Geographic and Temporal Coverage
+
+```{r}
+#| label: tbl-rand-flow
+#| tbl-cap: "Sample selection from the bundled source file."
+flow_display <- data.frame(
+  `Selection stage` = c("Source records", "After restricting to the 50 states", "After restricting effective year to 2000–2024", "Final records with valid effect, class, and identifier"),
+  `Records retained` = c(flow$records_retained[1], flow$records_retained[2], flow$records_retained[3], tail(flow$records_retained, 1)),
+  `Records excluded at stage` = c(0L, flow$excluded_at_stage[2], flow$excluded_at_stage[3], sum(flow$excluded_at_stage[4:6])),
+  check.names = FALSE
+)
+show_tbl(flow_display, digits = 0)
+```
+
+```{r}
+#| label: tbl-rand-coverage
+#| tbl-cap: "Integrity and coverage checks for the eligible records."
+change_counts <- as.data.frame(table(factor(d$Type.of.Change, levels = c("Implement", "Modify", "Repeal"))), stringsAsFactors = FALSE)
+names(change_counts) <- c("Change type", "Entries")
+coverage <- data.frame(
+  Measure = c("Source records", "Source year range", "Eligible records", "States represented / in scope", "Eligible years", "Effect categories", "Law classes", "Exact duplicate rows", "Repeated Law.ID rows", "Repeated state–year–class keys", "Entries in repeated keys", "Missing core source fields"),
+  Result = c(source_n, paste(range(suppressWarnings(as.integer(as.character(gunleg_data$Effective.Date.Year))), na.rm = TRUE), collapse = "–"),
+             nrow(d), paste(length(unique(d$State)), "/ 50"), "2000–2024", "2", nlevels(d$LawClass), exact_duplicate_rows,
+             repeated_law_id_rows, nrow(repeated_keys), sum(repeated_keys$Records), sum(source_missing)),
+  check.names = FALSE
+)
+show_tbl(coverage)
+```
+
+The source file spans effective years `r paste(prepared$audit$source_year_range, collapse = "–")` and contains `r prepared$audit$out_of_scope_state_rows` rows outside the 50-state scope, including the District of Columbia. After excluding `r flow$excluded_at_stage[2]` out-of-scope state records, `r flow$excluded_at_stage[3]` records outside 2000–2024 were removed. All `r length(unique(d$State))` states are represented in the final period. The final records comprise `r sum(d$Type.of.Change == "Implement", na.rm = TRUE)` implementations, `r sum(d$Type.of.Change == "Modify", na.rm = TRUE)` modifications, and `r sum(d$Type.of.Change == "Repeal", na.rm = TRUE)` repeals.
+
+### Law Class Composition and Sparse Categories
+
+There are `r nlevels(d$LawClass)` law classes. `r sum(class_summary$total_entries < 10L)` have fewer than 10 eligible entries, and `r sum(class_summary$single_effect)` classes contain only one observed effect direction, covering `r single_effect_n` entries. These are sparse-data properties rather than evidence of incorrect source records. Eight single-effect categories generate separation for corresponding law-class coefficients in an ordinary maximum-likelihood model. We retain every category and entry; no law class is dropped to make a conventional maximum-likelihood estimate appear finite.
+
+```{r}
+#| label: tbl-rand-law-classes
+#| tbl-cap: "RAND-coded effect composition within each law class."
+class_table <- data.frame(
+  `Law class` = as.character(class_summary$LawClass),
+  `Total entries` = class_summary$total_entries,
+  `Restrictive, n` = class_summary$restrictive_entries,
+  `Permissive, n` = class_summary$permissive_entries,
+  `Restrictive, %` = sprintf("%.1f%%", class_summary$restrictive_percent),
+  `Observed effects` = class_summary$effect_pattern,
+  check.names = FALSE
+)
+show_tbl(class_table, digits = 0)
+```
+
+## Methodology: Regional and Temporal Analysis
+
+### Descriptive Association
+
+We report counts and restrictive-entry percentages using all eligible records in each regional or time-period denominator. A four-region by two-effect table and Cramér's V summarize the unadjusted association. The Pearson chi-square statistic is shown as a descriptive reference only because multiple entries from the same state may be correlated. Pairwise differences are differences in observed percentages, expressed in percentage points; they are not causal contrasts.
+
+For region $r$, let $\mathcal{E}_r$ be its eligible entries and let $R_i=1$ denote a restrictive classification. The entry-weighted restrictive share is
+
+$$
+\widehat p_E(r)=\frac{1}{n_r}\sum_{i\in\mathcal{E}_r}R_i.
+$$
+
+### Logistic Regression Framework
+
+We fit four prespecified logistic models to the same `r nrow(d)` records. The binary outcome $R_i$ equals 1 for a restrictive entry. The Midwest is the reference region. Model 1 estimates regional differences without time or law-class adjustment; Model 2 adds centered year, $Y_i=\text{EffectiveYear}_i-2012$; Model 3 uses five-year period indicators, with 2000–04 as reference; Model 4 adds law-class indicators to Model 3 and uses mean bias reduction to address separation. A compact form of the model is
+
+$$
+\operatorname{logit}\{P(R_i=1\mid X_i)\}=\beta_0+\beta_{r[i]}+\boldsymbol{\gamma}^{\mathsf T}\mathbf{T}_i+\boldsymbol{\delta}^{\mathsf T}\mathbf{L}_i,
+$$
+
+where the time and law-class terms are omitted in models that do not include them. For each non-reference region, the exponentiated coefficient is an odds ratio relative to Midwest, conditional on the included covariates.
+
+### Separation and Statistical Inference
+
+Models 1–3 use state-clustered HC1 sandwich covariance estimates with the cluster correction and a t reference distribution with `r cluster_n - 1` degrees of freedom [@cameronmiller2015]. The records are nested within states and should not be treated as guaranteed independent observations. Formal separation detection in the fourth model identifies `r length(separation_terms)` infinite maximum-likelihood coefficients; this is consistent with the `r sum(class_summary$single_effect)` one-effect law classes. Model 4 therefore uses mean bias reduction, which yields finite estimates in this setting [@kosmidisfirth2021]. Its confidence intervals and p-values are model-based Wald quantities and do not correct for within-state correlation. They are reported with that limitation, not as state-cluster-robust inference.
+
+### Robustness Strategy
+
+Entry-weighted and equally state-weighted proportions target different descriptive quantities. If $\mathcal{S}_r$ is the set of $S_r$ states with eligible entries in region $r$, the equally state-weighted share is
+
+$$
+\widehat p_S(r)=\frac{1}{S_r}\sum_{s\in\mathcal{S}_r}\left(\frac{1}{n_s}\sum_{i\in s}R_i\right).
+$$
+
+This is not a population-weighted or survey-weighted estimate. Leave-one-state-out (LOO) estimates recompute each regional entry-weighted share after excluding one state at a time; all states remain in the main analysis. The reported LOO minimum and maximum are sensitivity ranges, not confidence intervals. LOO checks diagnose sensitivity of the summary and ranking, not a rule for removing influential states.
+
+## Evidence: Geographic and Temporal Patterns
+
+### Regional Differences
+
+```{r}
+#| label: tbl-rand-regions
+#| tbl-cap: "Eligible entries and restrictive shares by region."
+region_table <- data.frame(
+  Region = as.character(region_summary$Region),
+  `Restrictive entries` = region_summary$restrictive_entries,
+  `Permissive entries` = region_summary$permissive_entries,
+  `Total entries` = region_summary$total_entries,
+  `Restrictive share` = sprintf("%.1f%%", 100 * region_summary$restrictive_proportion),
+  `States represented` = vapply(region_summary$Region, function(r) length(unique(d$State[d$Region == r])), integer(1)),
+  check.names = FALSE
+)
+show_tbl(region_table, digits = 0)
+```
+
+The largest entry-weighted restrictive share was in the `r as.character(region_summary$Region[which.max(region_summary$restrictive_proportion)])` (`r fmt_pct(max(region_summary$restrictive_proportion))`); the smallest was in the `r as.character(region_summary$Region[which.min(region_summary$restrictive_proportion)])` (`r fmt_pct(min(region_summary$restrictive_proportion))`). The observed regional difference can reflect the selected classes and number of entries in this teaching file. The four-region table has Cramér's V = `r sprintf("%.3f", association$cramer_v)`; the ordinary Pearson statistic is chi-square(`r association$pearson_df`) = `r sprintf("%.2f", association$pearson_chisq)`, p = `r fmt_p(association$pearson_p)`. Because entry independence is not assured, that p-value is not treated as confirmatory evidence.
+
+```{r}
+#| label: fig-rand-region
+#| fig-cap: "Entry-weighted composition of eligible legislative records by region. Labels above bars show each regional record count."
+#| fig-width: 8
+#| fig-height: 5
+region_plot
+```
+
+### Temporal Variation
+
+```{r}
+#| label: tbl-rand-region-period
+#| tbl-cap: "Restrictive and permissive entries by region and five-year period. Asterisks mark cells with fewer than 20 records."
+region_period_table <- data.frame(
+  Region = as.character(region_period$Region),
+  Period = as.character(region_period$Period),
+  `Restrictive, n` = region_period$restrictive_entries,
+  `Permissive, n` = region_period$permissive_entries,
+  `Total, n` = region_period$total_entries,
+  `Restrictive share` = ifelse(region_period$total_entries > 0,
+    paste0(sprintf("%.1f%%", 100 * region_period$restrictive_proportion),
+           ifelse(region_period$total_entries < 20, "*", "")), "No records"),
+  check.names = FALSE
+)
+show_tbl(region_period_table, digits = 0)
+```
+
+All 20 region-by-period cells contain records. `r sum(region_period$total_entries < 20L)` cells have fewer than 20 entries and are marked with an asterisk. Restrictive-entry shares fell between 2000–04 and 2005–09 in the Midwest (`r fmt_pct(period_share("Midwest", "2000–2004"))` to `r fmt_pct(period_share("Midwest", "2005–2009"))`) and South (`r fmt_pct(period_share("South", "2000–2004"))` to `r fmt_pct(period_share("South", "2005–2009"))`). Northeast shares stayed high, ranging from `r fmt_pct(min(region_period$restrictive_proportion[region_period$Region == "Northeast"]))` to `r fmt_pct(max(region_period$restrictive_proportion[region_period$Region == "Northeast"]))`; West shares remained above 80% throughout 2010–24. The pattern is not a uniform monotonic trend across regions. The annual record count peaked in `r peak_year` with `r peak_entries` entries; `r nrow(zero_annual_combinations)` year-by-effect combination(s) had no entries (`r paste(paste(zero_annual_combinations$Effect, zero_annual_combinations$EffectiveYear), collapse = ", ")`) and are represented as zero in the annual plot. Counts reflect the selected file rather than all state legislative activity.
+
+```{r}
+#| label: fig-rand-annual
+#| fig-cap: "Annual counts of eligible legislative-entry records by RAND-coded effect direction. Counts represent entries in the selected dataset."
+#| fig-width: 9
+#| fig-height: 4.5
+annual_plot
+```
+
+```{r}
+#| label: fig-rand-heatmap-static
+#| fig-cap: "Static fallback: restrictive-entry percentage by region and five-year period. Cell labels show the record count; an asterisk denotes fewer than 20 records."
+#| fig-width: 9
+#| fig-height: 5
+heat_plot
+```
+
+```{r}
+#| label: fig-rand-heatmap-interactive
+#| fig-cap: "Interactive heatmap of restrictive-entry percentages by region and period. Hover over a cell for restrictive and permissive counts, the denominator, and the percentage; gray cells indicate no records, while zero percent is shown as a valid value. An asterisk identifies cells with fewer than 20 records."
+#| fig-width: 9
+#| fig-height: 5
+interactive_heat
+```
+
+### Law Class Composition
+
+Most records are restrictive-coded, but that overall composition is not uniform across law classes. In particular, some classes have only restrictive or only permissive records; those cells contribute to the separation described above and make the M4 coefficient estimates less stable. The table and plot display class-specific denominators so that small categories remain visible.
+
+```{r}
+#| label: fig-rand-class
+#| fig-cap: "Restrictive and permissive record composition within each law class. Class-specific denominators are reported in the adjacent table."
+#| fig-width: 10
+#| fig-height: 8
+class_plot
+```
+
+### Adjusted Regional Associations
+
+The Midwest is the reference in each model. Model 1 compares unadjusted regional odds; Model 2 adjusts for a linear year trend; Model 3 adjusts for period; Model 4 additionally adjusts for law class with mean bias reduction. All four models use the same entries.
+
+```{r}
+#| label: tbl-rand-models
+#| tbl-cap: "Regional logistic regression estimates. Models 1–3 use state-clustered HC1 inference with 49 degrees of freedom; Model 4 uses mean-bias-reduced estimates with model-based Wald inference."
+model_table <- data.frame(
+  Model = as.character(model_effects$Model), Region = model_effects$Region,
+  N = model_effects$N,
+  `Log odds coefficient` = sprintf("%.3f", model_effects$log_odds),
+  `Standard error` = sprintf("%.3f", model_effects$standard_error),
+  `95% CI, log odds` = sprintf("(%.3f, %.3f)", model_effects$log_ci_low, model_effects$log_ci_high),
+  `Odds ratio (95% CI)` = sprintf("%.2f (%.2f, %.2f)", model_effects$odds_ratio, model_effects$or_ci_low, model_effects$or_ci_high),
+  `P-value` = fmt_p(model_effects$p_value),
+  check.names = FALSE
+)
+show_tbl(model_table, digits = 3)
+```
+
+In Model 1, Northeast entries had `r sprintf("%.2f", model_or(names(forms)[1], "Northeast"))` times the restrictive-versus-permissive odds of Midwest entries (95% CI `r sprintf("%.2f–%.2f", model_effects$or_ci_low[model_effects$Model == names(forms)[1] & model_effects$Region == "Northeast"], model_effects$or_ci_high[model_effects$Model == names(forms)[1] & model_effects$Region == "Northeast"])`). The South estimate was close to the Midwest reference, whereas West entries had higher estimated odds. From Model 3 to Model 4, the Northeast odds ratio attenuated from `r sprintf("%.2f", model_or(names(forms)[3], "Northeast"))` to `r sprintf("%.2f", model_or(names(forms)[4], "Northeast"))`; the South estimate shifted from `r sprintf("%.2f", model_or(names(forms)[3], "South"))` to `r sprintf("%.2f", model_or(names(forms)[4], "South"))`, showing sensitivity to law-class adjustment; and the West estimate was nearly unchanged (`r sprintf("%.2f", model_or(names(forms)[3], "West"))` to `r sprintf("%.2f", model_or(names(forms)[4], "West"))`). These changes should not be attributed to confounding alone: odds ratios are non-collapsible, M4 uses a different estimation method, and its model-based inference is not state-clustered. These remain odds comparisons for database entries, not population risks or evaluations of firearm-policy outcomes.
+
+```{r}
+#| label: fig-rand-or
+#| fig-cap: "Regional odds ratios relative to the Midwest across the four logistic models. The vertical reference line denotes an odds ratio of 1. Model 4 intervals are model-based Wald intervals and are not state-clustered."
+#| fig-width: 10
+#| fig-height: 6
+model_plot
+```
+
+## Robustness: Weighting and State-level Influence
+
+### Entry-weighted versus State-weighted Estimates
+
+```{r}
+#| label: tbl-rand-weighting
+#| tbl-cap: "Regional restrictive shares under entry weighting and equal weighting of states."
+weight_table <- data.frame(
+  Region = as.character(weighted$Region),
+  `States with entries` = weighted$eligible_states,
+  `Entries` = weighted$total_entries,
+  `Entry-weighted share` = sprintf("%.1f%%", 100 * weighted$entry_weighted_proportion),
+  `State-weighted share` = sprintf("%.1f%%", 100 * weighted$state_weighted_proportion),
+  `State minus entry (percentage points)` = sprintf("%.1f", weighted$difference_pp),
+  check.names = FALSE
+)
+show_tbl(weight_table, digits = 1)
+```
+
+Equal state weighting reduced the restrictive share most in the West (by `r sprintf("%.1f", abs(weighted$difference_pp[weighted$Region == "West"]))` percentage points) and South (by `r sprintf("%.1f", abs(weighted$difference_pp[weighted$Region == "South"]))` points). This occurs because entry counts are unevenly distributed across states and state-specific shares vary. The state-weighted value answers the average of state-specific record proportions, whereas the entry-weighted value answers the proportion among all included records.
+
+```{r}
+#| label: fig-rand-weight
+#| fig-cap: "Entry-weighted and equally state-weighted restrictive shares by region."
+#| fig-width: 8
+#| fig-height: 5
+weight_plot
+```
+
+### Leave-one-state-out Analysis
+
+```{r}
+#| label: tbl-rand-loo
+#| tbl-cap: "Range of regional restrictive shares after omitting each state one at a time."
+loo_table <- data.frame(
+  Region = as.character(loo_summary$Region),
+  `Full entry-weighted share` = sprintf("%.1f%%", 100 * weighted$entry_weighted_proportion[match(loo_summary$Region, weighted$Region)]),
+  `LOO minimum` = sprintf("%.1f%%", 100 * loo_summary$loo_minimum),
+  `LOO maximum` = sprintf("%.1f%%", 100 * loo_summary$loo_maximum),
+  `Most influential state` = loo_summary$most_influential_state,
+  `Largest absolute change (percentage points)` = sprintf("%.1f", loo_summary$max_absolute_change_pp),
+  check.names = FALSE
+)
+show_tbl(loo_table, digits = 1)
+```
+
+The largest observed LOO shift was associated with `r loo_summary$most_influential_state[which.max(loo_summary$max_absolute_change_pp)]` in the `r as.character(loo_summary$Region[which.max(loo_summary$max_absolute_change_pp)])` (`r sprintf("%.1f", max(loo_summary$max_absolute_change_pp))` percentage points). The reported LOO ranges are sensitivity ranges, not confidence intervals. The broad regional ordering remained stable for the Northeast and West. South and Midwest switched ranks under exclusion of `r paste(unique(loo$State[loo$ranking_changed]), collapse = ", ")`; this indicates sensitivity of their close baseline percentages to state composition. Every state is retained in the reported estimates.
+
+```{r}
+#| label: fig-rand-loo-range
+#| fig-cap: "Full-sample regional shares (points) and leave-one-state-out ranges (segments)."
+#| fig-width: 8
+#| fig-height: 5
+loo_plot
+```
+
+```{r}
+#| label: fig-rand-loo-influence
+#| fig-cap: "Change in the regional restrictive share after excluding each state individually. The plot is a sensitivity diagnostic; no state is removed from the main analysis."
+#| fig-width: 8
+#| fig-height: 9
+loo_influence_plot
+```
+
+### Stability of Regional Rankings
+
+The entry-weighted baseline order from highest to lowest restrictive share is `r paste(as.character(region_summary$Region[order(-region_summary$restrictive_proportion)]), collapse = ", ")`. LOO analysis leaves the Northeast and West at the top in every one-state exclusion considered, while the South and Midwest can exchange positions. This comparison concerns descriptive proportions in a selected record set; it does not establish a stable policy ranking for all laws or current state law environments.
+
+## Discussion: Interpretation and Limitations
+
+### Principal Findings
+
+The teaching sample shows clear differences in the recorded mix of restrictive and permissive entries across regions, with the largest unadjusted contrasts involving the Northeast and West relative to the Midwest. Adjustment for time and law class changed coefficient magnitudes but did not reverse those two regional contrasts in this sample. Weighting each state equally lowered the West and South percentages, and LOO summaries showed that the South–Midwest ordering is sensitive to individual states. Together, these results illustrate that conclusions depend partly on the unit being weighted and on the selected collection of database entries.
+
+### Methodological Implications
+
+The analysis treats entries as grouped within states for Models 1–3 and uses a state-clustered covariance estimator because entries from the same state may share legal and administrative context [@cameronmiller2015]. Separation in the law-class-adjusted model required finite bias-reduced estimates rather than ordinary maximum likelihood [@kosmidisfirth2021]. M4's model-based uncertainty does not address within-state correlation, so its interval and p-value should be interpreted more cautiously than those from the clustered models. Difference between models should not be attributed solely to confounding: logistic odds ratios are non-collapsible, and covariate adjustment also changes the conditional estimand.
+
+### Study Limitations
+
+The exact RAND release represented by the local `.rda` file has not been confirmed. The file is a teaching snapshot with selected law classes; an entry may describe implementation, modification, or repeal and is not necessarily a unique enacted law. The analysis does not evaluate current legal status, policy strictness, implementation, or effects on firearm injury or mortality. Counts are not population denominators. Entries within a state may be dependent, and regional clustering, temporal dependence, or spillovers across states are not modeled. The state-clustered standard errors do not resolve all dependence structures, and Model 4 remains unclustered. Sparse law classes limit conventional likelihood-based inference. The findings are descriptive associations and do not support causal claims or political rankings.
+
+### Future Directions
+
+A future update could verify the precise source release and compare the teaching file with the corresponding RAND download, then examine whether broader release coverage or alternate entry definitions alter these descriptive patterns. Such work would require a separately specified design and validated data provenance. It is outside the scope of this report.
+
+## Conclusion: Key Findings and Takeaways
+
+Among the `r nrow(d)` eligible records in this RAND-derived teaching dataset, `r fmt_pct(mean(d$Restrictive))` were coded restrictive. The restrictive share varied by region and time: Midwest and South proportions declined in 2005–09, Northeast proportions stayed high, and West proportions exceeded 80% in every period from 2010 through 2024, without a uniform monotonic trend. Northeast and West associations relative to the Midwest remained positive across adjusted models, while South–Midwest ordering was more sensitive to state composition and weighting. These results describe selected legislative entries during 2000–2024; they do not measure all laws, current policy environments, or policy effects.
+
+## AI Use Disclosure {.unnumbered}
+
+ChatGPT (web) and OpenAI Codex were used for project planning, discussion of the approved methods, separation diagnosis, weighting and leave-one-state-out sensitivity analysis, R implementation and debugging, test execution, visualization, and report drafting and integration. Representative requests for this Study 2 reporting stage included preparing a report from the accepted analysis outputs, explaining the existing clustered and separation-aware models without adding models, and rendering and checking the interactive region-by-period heatmap. During final release preparation, AI assistance was also used for targeted temporal interpretation, mathematical typesetting, bibliography checks, README and homepage updates, repository review, and reproducibility and website validation. The student selected and approved the research scope and analysis plan, reviewed the accepted statistical calculations and interpretations, and remains responsible for reviewing and approving release changes and the submitted work. No Claude Code use is recorded for this stage.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

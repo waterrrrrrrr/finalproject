@@ -35,9 +35,9 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
+<li><a class="dropdown-item" href="../articles/nhanes-analysis.html">Physical Activity and Pulse Rate in Young Adults</a></li>
     <li><a class="dropdown-item" href="../articles/proposal.html">Proposal: Physical Activity, Pulse Rate, and Regional Patterns of Firearm Legislation</a></li>
-    <li><a class="dropdown-item" href="../articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+    <li><a class="dropdown-item" href="../articles/rand-analysis.html">Regional and Temporal Patterns of U.S. Firearm Legislative Changes, 2000–2024</a></li>
   </ul>
 </li>
       </ul>
@@ -76,7 +76,7 @@
 <section class="level3"><h3 id="research-question">Research question<a class="anchor" aria-label="anchor" href="#research-question"></a>
 </h3>
 <p><strong>How are participation in physical activity and weekly activity frequency associated with pulse rate among adults aged 19–40?</strong></p>
-<p>Previous research suggests that regular exercise can lower resting heart rate (Reimers et al., 2018). I am interested in whether a similar pattern can be observed among young adults in NHANES and whether more frequent activity is associated with a lower pulse rate.</p>
+<p>Previous research suggests that regular exercise can lower resting heart rate <span class="citation" data-cites="reimers2018">(<a href="#ref-reimers2018" role="doc-biblioref">Reimers et al. 2018</a>)</span>. I am interested in whether a similar pattern can be observed among young adults in NHANES and whether more frequent activity is associated with a lower pulse rate.</p>
 </section><section class="level3"><h3 id="data-and-variables">Data and variables<a class="anchor" aria-label="anchor" href="#data-and-variables"></a>
 </h3>
 <p>I will use the educational <code>NHANES</code> dataset from the R package of the same name, based on the 2009–2010 and 2011–2012 surveys conducted by the National Center for Health Statistics (NCHS). The package dataset was resampled from <code>NHANESraw</code> for teaching. The <strong>unit of analysis</strong> is a participant record, and the study population is adults aged 19–40, inclusive, represented in the dataset.</p>
@@ -130,7 +130,7 @@
 <p>Rather than counting how many laws each state has changed, I want to examine the direction of those changes and whether regional patterns have shifted over time.</p>
 </section><section class="level3"><h3 id="data-and-variables-1">Data and variables<a class="anchor" aria-label="anchor" href="#data-and-variables-1"></a>
 </h3>
-<p>I will use the <code>gunleg</code> dataset included in the course project package, derived from RAND’s State Firearm Law Database. The <strong>unit of analysis</strong> is a recorded law entry, including implementations, modifications, and repeals. The study population consists of entries for the 50 U.S. states with effective years 2000–2024; I will exclude 2025 because RAND’s current documentation describes coverage only through September 1 of that year.</p>
+<p>I will use the <code>gunleg</code> dataset included in the course project package, derived from RAND’s State Firearm Law Database <span class="citation" data-cites="hoch2026">(<a href="#ref-hoch2026" role="doc-biblioref">Hoch et al. 2026</a>)</span>. The <strong>unit of analysis</strong> is a recorded law entry, including implementations, modifications, and repeals. The study population consists of entries for the 50 U.S. states with effective years 2000–2024; I will exclude 2025 because RAND’s current documentation describes coverage only through September 1 of that year.</p>
 <table class="table caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -172,16 +172,23 @@
 <p>I will calculate the number and proportion of restrictive and permissive entries by region, using the total number of eligible entries in each group as the denominator. Stacked bar charts and a heatmap will show regional differences and changes across five-year periods. I will write a reusable function to summarize these proportions by region and period.</p>
 <p>I plan to account for effective year and law class in a simple logistic regression because the mix of policy categories and the timing of legislative activity may differ across regions. Since a state can contribute multiple records, I will also compare state-level proportions as a sensitivity analysis and interpret model estimates descriptively rather than rely on independent-entry p-values.</p>
 <p>These results will describe the direction of entries in RAND’s selected law classes, not all legislative activity or the overall strictness of current laws. The study will not estimate the effect of legislation on firearm mortality. A comparison with mortality data could be a later extension if recommended by the teaching team.</p>
-</section></section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</section></section><section class="level2"><h2 id="data-documentation">Data documentation<a class="anchor" aria-label="anchor" href="#data-documentation"></a>
 </h2>
 <ul>
 <li>National Center for Health Statistics. <a href="https://www.cdc.gov/nchs/nhanes/index.html" class="external-link">National Health and Nutrition Examination Survey (NHANES)</a>.</li>
 <li>
 <a href="https://cran.r-project.org/web/packages/NHANES/refman/NHANES.html" class="external-link">NHANES R package documentation</a>.</li>
-<li>Reimers, A. K., Knapp, G., &amp; Reimers, C. D. (2018). Effects of exercise on the resting heart rate: A systematic review and meta-analysis of interventional studies. <em>Journal of Clinical Medicine, 7</em>(12), 503. <a href="https://doi.org/10.3390/jcm7120503" class="external-link uri">https://doi.org/10.3390/jcm7120503</a>
-</li>
-<li>Hoch, E., Nabel, A., Fauerbach, G. W., Morral, A. R., Schell, T. L., &amp; Smucker, S. (2026). <a href="https://www.rand.org/pubs/tools/TLA243-2-v4.html" class="external-link">Development of the RAND State Firearm Law Database and Supporting Materials</a>. RAND Corporation.</li>
-</ul></section><section class="level2"><h2 id="ai-use-disclosure">AI Use Disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
+</ul></section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-hoch2026" class="csl-entry" role="listitem">
+Hoch, Emily, Amy Nabel, Gregory Weider Fauerbach, Andrew R. Morral, Terry L. Schell, and Sierra Smucker. 2026. <em>Development of the <span>RAND</span> State Firearm Law Database and Supporting Materials</em>. TL-A243-2-v4. RAND Corporation. <a href="https://doi.org/10.7249/TLA243-2-v4" class="external-link">https://doi.org/10.7249/TLA243-2-v4</a>.
+</div>
+<div id="ref-reimers2018" class="csl-entry" role="listitem">
+Reimers, Anne Kerstin, Guido Knapp, and Carl-Detlev Reimers. 2018. <span>“Effects of Exercise on the Resting Heart Rate: A Systematic Review and Meta-Analysis of Interventional Studies.”</span> <em>Journal of Clinical Medicine</em> 7 (12): 503. <a href="https://doi.org/10.3390/jcm7120503" class="external-link">https://doi.org/10.3390/jcm7120503</a>.
+</div>
+</div>
+</section><section class="level2"><h2 id="ai-use-disclosure">AI Use Disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
 </h2>
 <ul>
 <li>Model: OpenAI ChatGPT (GPT-6).</li>
@@ -193,7 +200,9 @@
 <li>“I am interested in the relationship between physical activity and resting heart rate in young adults. Is this a feasible research topic?”</li>
 <li>“How can I study regional differences in firearm legislative changes using regional grouping, heatmaps, and chi-square tests?”</li>
 <li>“Help me refine the wording, improve clarity and grammar, and adjust the Markdown formatting of the proposal for my two selected research topics, following the course instructions.”</li>
-</ol></section><script id="quarto-html-after-body" type="application/javascript">
+</ol>
+<p><strong>December 14 update:</strong> OpenAI ChatGPT (GPT-6.2) assisted with checking the repository against the course requirements and converting the two existing research references to BibTeX/citeproc. No data analysis results were generated for this update. The original research questions and analysis plan are retained.</p>
+</section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);

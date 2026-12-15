@@ -2,6 +2,12 @@
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^_pkgdown\.yml$
+^\.github$
 ^docs$
+^articles$
+^vignettes\.zip$
+^results$
+^\.Rprofile$
+^inst/scripts/chk\.py$
 ^vignettes/\.quarto($|/)
 ^vignettes/.*_files($|/)
