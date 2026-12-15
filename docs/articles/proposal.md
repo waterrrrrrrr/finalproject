@@ -11,7 +11,7 @@ project website.
 
 ## Study 1: Physical Activity and Pulse Rate in Young Adults
 
-### Research question
+### Research Question
 
 **How are participation in physical activity and weekly activity
 frequency associated with pulse rate among adults aged 19–40?**
@@ -22,7 +22,7 @@ whether a similar pattern can be observed among young adults in NHANES
 and whether more frequent activity is associated with a lower pulse
 rate.
 
-### Data and variables
+### Data and Variables
 
 I will use the educational `NHANES` dataset from the R package of the
 same name, based on the 2009–2010 and 2011–2012 surveys conducted by the
@@ -45,7 +45,7 @@ active participants with valid activity-day responses. I will inspect
 activity-day values for inactive participants separately; missing
 responses will not be treated as zero.
 
-### Planned analysis
+### Planned Analysis
 
 I will compare the distribution of pulse rate between active and
 inactive participants using descriptive statistics and boxplots. Among
@@ -67,7 +67,7 @@ statistical uncertainty cautiously.
 
 ## Study 2: Regional and Temporal Patterns of Firearm Legislation in the United States
 
-### Research question
+### Research Question
 
 **How does the proportion of restrictive versus permissive firearm
 legislative changes vary across U.S. regions and over time?**
@@ -76,7 +76,7 @@ Rather than counting how many laws each state has changed, I want to
 examine the direction of those changes and whether regional patterns
 have shifted over time.
 
-### Data and variables
+### Data and Variables
 
 I will use the `gunleg` dataset included in the course project package,
 derived from RAND’s State Firearm Law Database ([Hoch et al.
@@ -99,7 +99,7 @@ unclassifiable states, years, or effects from the main comparison. I
 will report the number excluded. The supplied data have no missing
 values in these core fields.
 
-### Planned analysis
+### Planned Analysis
 
 I will calculate the number and proportion of restrictive and permissive
 entries by region, using the total number of eligible entries in each
@@ -120,13 +120,30 @@ current laws. The study will not estimate the effect of legislation on
 firearm mortality. A comparison with mortality data could be a later
 extension if recommended by the teaching team.
 
-## Data documentation
+## Data Documentation
 
 - National Center for Health Statistics. [National Health and Nutrition
   Examination Survey
   (NHANES)](https://www.cdc.gov/nchs/nhanes/index.html).
 - [NHANES R package
   documentation](https://cran.r-project.org/web/packages/NHANES/refman/NHANES.html).
+- RAND Corporation. [Development of the RAND State Firearm Law Database
+  and Supporting
+  Materials](https://www.rand.org/pubs/tools/TLA243-2-v4.html).
+
+## Post-Proposal Update (December 14, 2026)
+
+This dated update records decisions made after the original proposal; it
+does not revise the November 18, 2026 prospective plan. The NHANES
+participation analysis uses unique participants following an audit of
+repeated IDs. The primary activity-frequency analysis is limited to
+2009–2010 because activity-day values differed substantially between the
+two teaching datasets in 2011–2012; this comparison does not establish
+which dataset contains the correct values. In the RAND analysis,
+ordinary maximum-likelihood estimation with law-class adjustment
+encountered formal separation. The final analysis therefore uses mean
+bias reduction for that model and labels its model-based uncertainty
+separately from the state-clustered inference used in the other models.
 
 ## References
 
@@ -142,7 +159,6 @@ Meta-Analysis of Interventional Studies.” *Journal of Clinical Medicine*
 
 ## AI Use Disclosure
 
-- Model: OpenAI ChatGPT (GPT-6).
 - Scope of use: I selected the two research topics based on my personal
   interests and made the final decisions about the research questions
   and project scope. I consulted ChatGPT to discuss the feasibility of
@@ -162,8 +178,13 @@ Meta-Analysis of Interventional Studies.” *Journal of Clinical Medicine*
     the Markdown formatting of the proposal for my two selected research
     topics, following the course instructions.”
 
-**December 14 update:** OpenAI ChatGPT (GPT-6.2) assisted with checking
-the repository against the course requirements and converting the two
-existing research references to BibTeX/citeproc. No data analysis
-results were generated for this update. The original research questions
-and analysis plan are retained.
+**December 14 update:** ChatGPT and OpenAI Codex assisted with checking
+the repository against course requirements, preserving the original
+proposal, adding the post-proposal methods note, and reviewing
+scientific and rendering consistency. Representative requests included
+“check the project against the course requirements,” “keep the original
+November proposal unchanged and label later analysis decisions as a
+dated update,” and “correct the report and figure presentation without
+changing the approved analyses.” The original research questions and
+prospective plan are retained. The student remains responsible for
+confirming understanding, accuracy, and course-policy compliance.

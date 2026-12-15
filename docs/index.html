@@ -58,68 +58,118 @@
 </h1></div>
 <p><strong>BST260 Final Project</strong></p>
 <p><strong>Author:</strong> Jialan Yang</p>
-<p>This repository contains two observational studies using NHANES teaching data and a bundled RAND-derived firearm-law dataset. The analyses describe associations and recorded legislative-entry patterns; they do not estimate causal effects.</p>
+<div class="section level2">
+<h2 id="project-overview">Project Overview<a class="anchor" aria-label="anchor" href="#project-overview"></a>
+</h2>
+<p>This project presents two observational studies using NHANES teaching data and a RAND-derived firearm-law dataset. The first investigates the association between physical activity and measured pulse in young adults, while the second examines geographic and temporal variation in recorded firearm legislative changes.</p>
+<p>Although the studies address different scientific questions, they share a methodological focus: defining observational units, assessing data reliability, choosing appropriate analytical methods, and evaluating robustness. Both combine descriptive statistics and regression modeling with sensitivity analyses, and communicate how these choices shape scientific conclusions in transparent, reproducible reports.</p>
+</div>
 <div class="section level2">
 <h2 id="studies">Studies<a class="anchor" aria-label="anchor" href="#studies"></a>
 </h2>
 <div class="section level3">
 <h3 id="study-1-physical-activity-and-pulse-rate">Study 1: Physical Activity and Pulse Rate<a class="anchor" aria-label="anchor" href="#study-1-physical-activity-and-pulse-rate"></a>
 </h3>
-<p>The NHANES study asks whether physical activity participation and weekly activity frequency are associated with measured pulse rate among adults aged 19–40. In the 1,870-person unique-ID analysis, active participants had an adjusted mean pulse 3.04 bpm lower than inactive participants (95% CI, −4.12 to −1.97). In the 571 active participants with valid frequency data from 2009–10, each additional reported activity day was associated with 0.63 bpm lower pulse (95% CI, −1.13 to −0.13). These are observational associations. Frequency results also include a separately labeled exploratory analysis using <code>NHANESraw</code>.</p>
-<div class="float">
-<img src="articles/nhanes-analysis_files/figure-html/fig-pulse-frequency-1.png" alt="Unadjusted measured pulse by weekly activity frequency; labels show group sample sizes and bars show 95% confidence intervals."><div class="figcaption">Unadjusted measured pulse by weekly activity frequency; labels show group sample sizes and bars show 95% confidence intervals.</div>
-</div>
+<p><strong>Research question.</strong> Is physical activity participation associated with lower measured pulse among adults aged 19–40, and is weekly activity frequency associated with pulse among physically active participants? Previous research suggests that regular exercise may reduce resting heart rate (<a href="https://doi.org/10.3390/jcm7120503" class="external-link">Reimers et al., 2018</a>), motivating an examination of these associations in the NHANES teaching datasets.</p>
+<p><strong>Analytical approach.</strong> An audit identified repeated participant IDs and inconsistencies in activity-day values between NHANES and NHANESraw. The primary participation analysis therefore used unique participants, while the primary frequency analysis was restricted to the 2009–2010 survey cycle. Linear regression models adjusted for age, sex, and race/ethnicity, with additional sensitivity analyses assessing BMI adjustment, resampling, and exploratory frequency values matched from NHANESraw.</p>
+<p><strong>Key results.</strong> Among 1,870 unique participants in the primary participation analysis, physically active participants had an adjusted mean measured pulse 3.04 bpm lower than inactive participants (95% CI, −4.12 to −1.97). Among 571 active participants in the primary frequency analysis, each additional reported activity day per week was associated with 0.63 bpm lower measured pulse (95% CI, −1.13 to −0.13).</p>
+<p><strong>Findings.</strong> The estimated participation association remained negative across the examined sensitivity analyses. These findings are consistent with an association between physical activity and lower measured pulse, while demonstrating how data reliability and the definition of observational units influence statistical analysis. The cross-sectional design does not establish a causal effect.</p>
+<figure><img src="reference/figures/homepage-nhanes-frequency.png" alt="Unadjusted mean measured pulse by reported activity days per week among active participants in the 2009–2010 survey cycle; error bars show 95% confidence intervals and x-axis labels show group sample sizes." style="display: block; max-width: 100%; height: auto;"><figcaption><em>Figure 1. Unadjusted mean pulse by reported activity days per week among active participants in the 2009–2010 survey cycle. Error bars show 95% confidence intervals; labels indicate group sample sizes.</em>
+</figcaption></figure><p><strong><a href="https://waterrrrrrrr.github.io/finalproject/articles/nhanes-analysis.html">Read the full NHANES study →</a></strong></p>
 </div>
 <div class="section level3">
 <h3 id="study-2-regional-and-temporal-firearm-legislation-patterns">Study 2: Regional and Temporal Firearm-Legislation Patterns<a class="anchor" aria-label="anchor" href="#study-2-regional-and-temporal-firearm-legislation-patterns"></a>
 </h3>
-<p>The RAND study asks how recorded restrictive and permissive entries varied by region and time from 2000 to 2024. Among 550 eligible entries, 71.6% were coded restrictive. The share was 90.5% in the Northeast and 82.2% in the West, compared with 56.9% in the South and 54.7% in the Midwest. In the period-adjusted model, the Northeast and West odds ratios relative to the Midwest were 7.08 and 3.31. These summarize selected database entries, not all laws or current policy.</p>
-<div class="float">
-<img src="articles/rand-analysis_files/figure-html/fig-rand-heatmap-static-1.png" alt="Restrictive-entry percentage by region and five-year period; cell labels show entry counts."><div class="figcaption">Restrictive-entry percentage by region and five-year period; cell labels show entry counts.</div>
-</div>
-<p>The local <code>gunleg.rda</code> file is a teaching snapshot whose exact upstream RAND release has not been confirmed. A database entry is not necessarily a unique law. Neither study measures causal effects; the RAND analysis does not measure current state policy, and measured pulse is not a complete measure of cardiovascular health.</p>
+<p><strong>Research question.</strong> How did restrictive and permissive firearm legislative entries vary across U.S. regions and over time from 2000 to 2024? Understanding geographic variation in recorded legislative changes requires attention to the composition of legal records and the units used for regional comparisons.</p>
+<p><strong>Analytical approach.</strong> The study examined eligible legislative entries from all 50 states using regional proportions, five-year period summaries, and logistic regression. State-clustered inference was used where applicable, and separation in the law-class-adjusted model was addressed through mean bias reduction. Entry-weighted, equally state-weighted, and leave-one-state-out analyses assessed the sensitivity of regional comparisons.</p>
+<p><strong>Key results.</strong> Among 550 eligible entries, 71.6% were coded restrictive. The restrictive share was highest in the Northeast (90.5%) and West (82.2%), compared with the South (56.9%) and Midwest (54.7%). After adjustment for five-year periods, the restrictive-versus-permissive odds were higher in the Northeast (OR = 7.08) and West (OR = 3.31) relative to the Midwest.</p>
+<p><strong>Findings.</strong> Legislative-entry composition varied substantially across regions without a uniform temporal trend. The restrictive shares in the Midwest and South were lower in 2005–2009 (26.7% and 31.6%, respectively) than in 2000–2004. The Northeast and West remained the two highest-ranked regions under both entry-weighted and equally state-weighted summaries. Equal state weighting reduced the West’s restrictive share by approximately 18.3 percentage points, from 82.2% to 63.9%, and the relative ordering of the South and Midwest was sensitive to weighting and individual state contributions. These findings describe recorded legislative entries, not current legal strictness or policy effectiveness.</p>
+<figure><img src="reference/figures/homepage-rand-heatmap.png" alt="Restrictive-entry percentages by U.S. region and five-year period; cell labels show percentages and eligible entry counts, and asterisks identify cells with fewer than 20 entries." style="display: block; max-width: 100%; height: auto;"><figcaption><em>Figure 2. Restrictive-entry percentages by region and five-year period. Cell labels show percentages and entry counts; asterisks indicate N &lt; 20.</em>
+</figcaption></figure><p><strong><a href="https://waterrrrrrrr.github.io/finalproject/articles/rand-analysis.html">Read the full RAND study →</a></strong></p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="reports-and-data-documentation">Reports and Data Documentation<a class="anchor" aria-label="anchor" href="#reports-and-data-documentation"></a>
+<h2 id="study-limitations">Study Limitations<a class="anchor" aria-label="anchor" href="#study-limitations"></a>
+</h2>
+<p>Both studies rely on educational datasets and observational analyses. The NHANES teaching sample is not treated as nationally representative, and measured pulse does not provide a comprehensive measure of cardiovascular health. The exact upstream RAND release corresponding to the bundled teaching dataset has not been confirmed, and legislative entries do not necessarily correspond to unique laws. The findings should therefore be interpreted within the scope of the analyzed samples and do not establish causal effects.</p>
+</div>
+<div class="section level2">
+<h2 id="reports">Reports<a class="anchor" aria-label="anchor" href="#reports"></a>
 </h2>
 <ul>
 <li>
-<a href="https://waterrrrrrrr.github.io/finalproject/articles/proposal.html">Research proposal</a> · <a href="https://github.com/waterrrrrrrr/finalproject/blob/project-cleanup-dec14/vignettes/proposal.qmd" class="external-link">source</a>
+<strong><a href="https://waterrrrrrrr.github.io/finalproject/articles/proposal.html">Research Proposal</a></strong> · <a href="https://github.com/waterrrrrrrr/finalproject/blob/main/vignettes/proposal.qmd" class="external-link">Quarto source</a>
 </li>
-<li>Study 1: <a href="https://waterrrrrrrr.github.io/finalproject/articles/nhanes-analysis.html">rendered report</a> · <a href="https://github.com/waterrrrrrrr/finalproject/blob/project-cleanup-dec14/vignettes/nhanes-analysis.qmd" class="external-link">Quarto source</a>
+<li>
+<strong><a href="https://waterrrrrrrr.github.io/finalproject/articles/nhanes-analysis.html">Physical Activity and Pulse Rate in Young Adults</a></strong> · <a href="https://github.com/waterrrrrrrr/finalproject/blob/main/vignettes/nhanes-analysis.qmd" class="external-link">Quarto source</a>
 </li>
-<li>Study 2: <a href="https://waterrrrrrrr.github.io/finalproject/articles/rand-analysis.html">rendered report</a> · <a href="https://github.com/waterrrrrrrr/finalproject/blob/project-cleanup-dec14/vignettes/rand-analysis.qmd" class="external-link">Quarto source</a>
+<li>
+<strong><a href="https://waterrrrrrrr.github.io/finalproject/articles/rand-analysis.html">Regional and Temporal Patterns of U.S. Firearm Legislative Changes, 2000–2024</a></strong> · <a href="https://github.com/waterrrrrrrr/finalproject/blob/main/vignettes/rand-analysis.qmd" class="external-link">Quarto source</a>
 </li>
-<li><a href="https://cran.r-project.org/package=NHANES" class="external-link">NHANES package documentation</a></li>
-<li><a href="https://doi.org/10.7249/TLA243-2-v4" class="external-link">RAND State Firearm Law Database methods report</a></li>
-<li><a href="https://doi.org/10.3390/jcm7120503" class="external-link">Exercise and resting heart rate systematic review</a></li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="data-sources">Data Sources<a class="anchor" aria-label="anchor" href="#data-sources"></a>
+</h2>
+<ul>
+<li><a href="https://www.cdc.gov/nchs/nhanes/index.html" class="external-link">CDC National Health and Nutrition Examination Survey (NHANES)</a></li>
+<li><a href="https://cran.r-project.org/package=NHANES" class="external-link">NHANES R package documentation</a></li>
+<li><a href="https://www.rand.org/pubs/tools/TLA243-2-v4.html" class="external-link">RAND State Firearm Law Database and methodology documentation</a></li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="selected-references">Selected References<a class="anchor" aria-label="anchor" href="#selected-references"></a>
+</h2>
+<ul>
+<li>Reimers, Anne Kerstin, Guido Knapp, and Carl-Detlev Reimers. (2018). <a href="https://doi.org/10.3390/jcm7120503" class="external-link">Effects of exercise on the resting heart rate: A systematic review and meta-analysis of interventional studies</a>.</li>
+<li>Siegel, Michael, Molly Pahn, Ziming Xuan, Craig S. Ross, Sandro Galea, Bindu Kalesan, Eric Fleegler, and Kristin A. Goss. (2017). <a href="https://doi.org/10.2105/AJPH.2017.303701" class="external-link">Firearm-related laws in all 50 US states, 1991–2016</a>.</li>
+<li>Kenter, Robert C., Martin K. Mayer, and John C. Morris. (2022). <a href="https://doi.org/10.1111/ssqu.13193" class="external-link">Explaining state differences in firearm legislation: A South/non-South analysis</a>.</li>
 </ul>
 </div>
 <div class="section level2">
 <h2 id="reproducibility">Reproducibility<a class="anchor" aria-label="anchor" href="#reproducibility"></a>
 </h2>
-<p>The package requires R 4.5 or later. Install the package dependencies, including the suggested packages used by the analyses and vignettes, then run the checks from the repository root:</p>
+<div class="section level3">
+<h3 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h3>
+<p>The package requires R 4.5 or later. Quarto is required to render the research reports and rebuild the pkgdown website. If <code>devtools</code> is not installed, install it first with <code>install.packages("devtools")</code>. Then install the package and its dependencies from GitHub:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span></span>
+<span>  <span class="st">"waterrrrrrrr/finalproject"</span>,</span>
+<span>  dependencies <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="reproduce-the-analyses">Reproduce the Analyses<a class="anchor" aria-label="anchor" href="#reproduce-the-analyses"></a>
+</h3>
+<p>Clone the repository, install the analysis dependencies from the repository root, and then run the scripts. The script paths require a source checkout; installing the package alone does not provide this working-directory layout. Generated analytical outputs are saved under <code>results/</code>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/waterrrrrrrr/finalproject.git</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="bu">cd</span> finalproject</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install_deps.html" class="external-link">install_deps</a></span><span class="op">(</span>dependencies <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>Then run:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/nhanes-phase1a.R</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/nhanes-phase1b.R</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/nhanes-phase1c.R</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/rand-phase2a.R</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/rand-phase2b.R</span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="build-and-validate-the-website">Build and Validate the Website<a class="anchor" aria-label="anchor" href="#build-and-validate-the-website"></a>
+</h3>
+<p>From the repository root, install dependencies, run the package tests and check, and rebuild the website:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install_deps.html" class="external-link">install_deps</a></span><span class="op">(</span>dependencies <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/test.html" class="external-link">test</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/check.html" class="external-link">check</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>The analysis scripts regenerate the phase-specific outputs under <code>results/</code>:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/nhanes-phase1a.R</span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/nhanes-phase1b.R</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/nhanes-phase1c.R</span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/rand-phase2a.R</span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="ex">Rscript</span> inst/scripts/rand-phase2b.R</span></code></pre></div>
-<p>Render either report with Quarto, or rebuild the local pkgdown site after the package check:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="ex">quarto</span> render vignettes/nhanes-analysis.qmd <span class="at">--to</span> html</span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="ex">quarto</span> render vignettes/rand-analysis.qmd <span class="at">--to</span> html</span></code></pre></div>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">pkgdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">build_site</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/check.html" class="external-link">check</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">pkgdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">build_site</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>The analytical reports and website are generated from the R package, Quarto source files, and bundled datasets.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="ai-use">AI Use<a class="anchor" aria-label="anchor" href="#ai-use"></a>
 </h2>
-<p>AI assistance is disclosed in the proposal and study reports. The student is responsible for reviewing the methods, calculations, interpretations, and submitted work under the course policy.</p>
+<p>ChatGPT (web) and OpenAI Codex assisted with project planning, data and methods discussions, coding and debugging, analysis implementation, testing, visualization, interpretation discussions, and drafting and integrating the proposal, reports, and website. The final audit used Codex to investigate the regional stacked-bar and Plotly heatmap defects, update related plots and reports, and run tests, package checks, and site validation. The <a href="https://waterrrrrrrr.github.io/finalproject/articles/proposal.html">proposal</a>, <a href="https://waterrrrrrrr.github.io/finalproject/articles/nhanes-analysis.html">NHANES report</a>, and <a href="https://waterrrrrrrr.github.io/finalproject/articles/rand-analysis.html">RAND report</a> provide detailed disclosures of tools, scope, and representative prompts. The student is responsible for confirming understanding, accuracy, and course-policy compliance before submission.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

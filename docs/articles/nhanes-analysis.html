@@ -84,6 +84,9 @@
 <span>  <span class="va">nhanes_physactive_days_conflicts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/get.html" class="external-link">get</a></span><span class="op">(</span><span class="st">"nhanes_physactive_days_conflicts"</span>, <span class="va">ns</span><span class="op">)</span></span>
 <span>  <span class="va">nhanes_grouped_numeric_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/get.html" class="external-link">get</a></span><span class="op">(</span><span class="st">"nhanes_grouped_numeric_summary"</span>, <span class="va">ns</span><span class="op">)</span></span>
 <span>  <span class="va">nhanes_grouped_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/get.html" class="external-link">get</a></span><span class="op">(</span><span class="st">"nhanes_grouped_counts"</span>, <span class="va">ns</span><span class="op">)</span></span>
+<span>  <span class="va">nhanes_plot_theme</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/get.html" class="external-link">get</a></span><span class="op">(</span><span class="st">"nhanes_plot_theme"</span>, <span class="va">ns</span><span class="op">)</span></span>
+<span>  <span class="va">nhanes_frequency_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/get.html" class="external-link">get</a></span><span class="op">(</span><span class="st">"nhanes_frequency_summary"</span>, <span class="va">ns</span><span class="op">)</span></span>
+<span>  <span class="va">nhanes_plot_frequency</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/get.html" class="external-link">get</a></span><span class="op">(</span><span class="st">"nhanes_plot_frequency"</span>, <span class="va">ns</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="va">nhanes</span> <span class="op">&lt;-</span> <span class="fu">NHANES</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/NHANES/man/NHANES.html" class="external-link">NHANES</a></span></span>
 <span><span class="va">nhanes_raw</span> <span class="op">&lt;-</span> <span class="fu">NHANES</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/NHANES/man/NHANES.html" class="external-link">NHANESraw</a></span></span>
@@ -91,7 +94,8 @@
 <span><span class="va">age_rows</span> <span class="op">&lt;-</span> <span class="va">prep</span><span class="op">$</span><span class="va">age_filtered</span></span>
 <span><span class="va">unique_rows</span> <span class="op">&lt;-</span> <span class="va">prep</span><span class="op">$</span><span class="va">unique_id</span></span>
 <span><span class="va">conflicts</span> <span class="op">&lt;-</span> <span class="fu">nhanes_physactive_days_conflicts</span><span class="op">(</span><span class="va">nhanes</span>, <span class="va">nhanes_raw</span><span class="op">)</span></span>
-<span><span class="va">main</span> <span class="op">&lt;-</span> <span class="va">unique_rows</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/stats/complete.cases.html" class="external-link">complete.cases</a></span><span class="op">(</span><span class="va">unique_rows</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Pulse"</span>, <span class="st">"PhysActive"</span>, <span class="st">"Age"</span>, <span class="st">"Sex"</span>, <span class="st">"Race1"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="va">main</span> <span class="op">&lt;-</span> <span class="va">unique_rows</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/stats/complete.cases.html" class="external-link">complete.cases</a></span><span class="op">(</span><span class="va">unique_rows</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Pulse"</span>, <span class="st">"PhysActive"</span>, <span class="st">"Age"</span>, <span class="st">"Sex"</span>, <span class="st">"Race1"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">main</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="cn">NULL</span></span>
 <span><span class="va">main</span><span class="op">$</span><span class="va">PhysActive</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html" class="external-link">relevel</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">main</span><span class="op">$</span><span class="va">PhysActive</span><span class="op">)</span>, <span class="st">"No"</span><span class="op">)</span></span>
 <span><span class="va">m_unadj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">Pulse</span> <span class="op">~</span> <span class="va">PhysActive</span>, <span class="va">main</span><span class="op">)</span></span>
 <span><span class="va">m_adj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">Pulse</span> <span class="op">~</span> <span class="va">PhysActive</span> <span class="op">+</span> <span class="va">Age</span> <span class="op">+</span> <span class="va">Sex</span> <span class="op">+</span> <span class="va">Race1</span>, <span class="va">main</span><span class="op">)</span></span>
@@ -153,17 +157,22 @@
 <span>  <span class="va">nms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="va">nms</span> <span class="op">==</span> <span class="st">"Analysis"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"Analysis"</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="va">nms</span> <span class="op">==</span> <span class="st">"Model"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"Model"</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="va">nms</span> <span class="op">==</span> <span class="st">"n"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"N"</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="va">nms</span> <span class="op">==</span> <span class="st">"n"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"N participants"</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="va">nms</span> <span class="op">==</span> <span class="st">"estimate"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Estimate ("</span>, <span class="va">estimate_unit</span>, <span class="st">")"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="va">nms</span> <span class="op">==</span> <span class="st">"se"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"Standard error"</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="va">nms</span> <span class="op">==</span> <span class="st">"conf_low"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"95% CI lower"</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="va">nms</span> <span class="op">==</span> <span class="st">"conf_high"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"95% CI upper"</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="va">nms</span> <span class="op">==</span> <span class="st">"p_value"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"P-value"</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="st">"P-value"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">)</span> <span class="va">out</span><span class="op">[[</span><span class="st">"P-value"</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/formatc.html" class="external-link">formatC</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">out</span><span class="op">[[</span><span class="st">"P-value"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, format <span class="op">=</span> <span class="st">"e"</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"conf_low"</span>, <span class="st">"conf_high"</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">out</span><span class="op">[[</span><span class="st">"95% CI"</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"[%.3f, %.3f]"</span>, <span class="va">out</span><span class="op">$</span><span class="va">conf_low</span>, <span class="va">out</span><span class="op">$</span><span class="va">conf_high</span><span class="op">)</span></span>
+<span>    <span class="va">out</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"conf_low"</span>, <span class="st">"conf_high"</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NULL</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span> <span class="op">==</span> <span class="st">"p_value"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"P-value"</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="st">"P-value"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">)</span> <span class="va">out</span><span class="op">[[</span><span class="st">"P-value"</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu">fmt_p</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">out</span><span class="op">[[</span><span class="st">"P-value"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="co"># Each table summarizes the same exposure contrast across its model rows;</span></span>
+<span>  <span class="co"># keep that contrast in the caption rather than repeating a wide column.</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">term_label</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="st">"term"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">)</span> <span class="va">out</span><span class="op">$</span><span class="va">term</span> <span class="op">&lt;-</span> <span class="va">term_label</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="st">"term"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span> <span class="op">==</span> <span class="st">"term"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"Predictor"</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="st">"term"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">)</span> <span class="va">out</span><span class="op">$</span><span class="va">term</span> <span class="op">&lt;-</span> <span class="cn">NULL</span></span>
 <span>  <span class="va">out</span></span>
 <span><span class="op">}</span></span>
+<span><span class="va">fmt_p</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&lt;</span> <span class="fl">.001</span>, <span class="fu"><a href="https://rdrr.io/r/base/formatc.html" class="external-link">formatC</a></span><span class="op">(</span><span class="va">x</span>, format <span class="op">=</span> <span class="st">"e"</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">freq_selection</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="va">supp_candidate</span>, <span class="va">supp_candidate</span><span class="op">$</span><span class="va">SurveyYr</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">raw_match</span> <span class="op">&lt;-</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">ID</span>, <span class="va">d</span><span class="op">$</span><span class="va">SurveyYr</span>, sep <span class="op">=</span> <span class="st">"::"</span><span class="op">)</span>, <span class="va">key_raw</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="va">matched_data</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">[</span><span class="va">raw_match</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
@@ -211,10 +220,25 @@
 <span><span class="va">resampling</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Unique-ID adjusted model"</span>, <span class="st">"Original resampled-record adjusted model"</span><span class="op">)</span>,</span>
 <span>                         Records <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">main</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">resampled</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>                         `Unique participant IDs` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">main</span><span class="op">$</span><span class="va">ID</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">resampled</span><span class="op">$</span><span class="va">ID</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>                         Estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m_adj</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">resampled_model</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span>                         Estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m_adj</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">resampled_model</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>                         check.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">characteristics</span> <span class="op">&lt;-</span> <span class="fu">nhanes_grouped_numeric_summary</span><span class="op">(</span><span class="va">unique_rows</span><span class="op">)</span></span>
 <span><span class="va">categorical_characteristics</span> <span class="op">&lt;-</span> <span class="fu">nhanes_grouped_counts</span><span class="op">(</span><span class="va">unique_rows</span><span class="op">)</span></span>
+<span><span class="va">academic_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>cream <span class="op">=</span> <span class="st">"#F4F1DE"</span>, terracotta <span class="op">=</span> <span class="st">"#DF7A5E"</span>, indigo <span class="op">=</span> <span class="st">"#3C405B"</span>,</span>
+<span>                     sage <span class="op">=</span> <span class="st">"#82B29A"</span>, gold <span class="op">=</span> <span class="st">"#F2CC8E"</span><span class="op">)</span></span>
+<span><span class="va">academic_theme</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">base_size</span> <span class="op">=</span> <span class="fl">11</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="va">base_size</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
+<span>      text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#252525"</span><span class="op">)</span>,</span>
+<span>      axis.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#252525"</span><span class="op">)</span>,</span>
+<span>      panel.background <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_rect</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"white"</span>, colour <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>,</span>
+<span>      plot.background <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_rect</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"white"</span>, colour <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>,</span>
+<span>      legend.background <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_rect</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"white"</span>, colour <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>,</span>
+<span>      panel.grid.major <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#E5E5E5"</span>, linewidth <span class="op">=</span> <span class="fl">.35</span><span class="op">)</span>,</span>
+<span>      panel.grid.minor <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#F0F0F0"</span>, linewidth <span class="op">=</span> <span class="fl">.25</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span><span class="op">}</span></span>
 <span><span class="va">fmt_mean_sd</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">digits</span> <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span> <span class="st">"—"</span> <span class="kw">else</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"%."</span>, <span class="va">digits</span>, <span class="st">"f (%."</span>, <span class="va">digits</span>, <span class="st">"f)"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fmt_n_pct</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">denom</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%d (%.1f%%)"</span>, <span class="va">n</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">n</span> <span class="op">/</span> <span class="va">denom</span><span class="op">)</span></span>
 <span><span class="va">make_characteristic_table</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">{</span></span>
@@ -224,24 +248,31 @@
 <span>    <span class="va">vals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"N = "</span>, <span class="va">N</span><span class="op">)</span>, <span class="fu">fmt_mean_sd</span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Age</span><span class="op">)</span>,</span>
 <span>      <span class="fu">fmt_n_pct</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Sex</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span>, <span class="va">N</span><span class="op">)</span>, <span class="fu">fmt_n_pct</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Sex</span> <span class="op">==</span> <span class="st">"male"</span><span class="op">)</span>, <span class="va">N</span><span class="op">)</span>,</span>
 <span>      <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Race1</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">z</span><span class="op">)</span> <span class="fu">fmt_n_pct</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Race1</span> <span class="op">==</span> <span class="va">z</span><span class="op">)</span>, <span class="va">N</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu">fmt_mean_sd</span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">BMI</span><span class="op">)</span>, <span class="st">"; available n = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">BMI</span><span class="op">)</span><span class="op">)</span>, <span class="st">"; missing = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">BMI</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu">fmt_mean_sd</span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Pulse</span><span class="op">)</span>, <span class="st">"; available n = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Pulse</span><span class="op">)</span><span class="op">)</span>, <span class="st">"; missing = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Pulse</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu">fmt_mean_sd</span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">BMI</span><span class="op">)</span>, <span class="st">"; available n = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">BMI</span><span class="op">)</span><span class="op">)</span>, <span class="st">"; missing n = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">BMI</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu">fmt_mean_sd</span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Pulse</span><span class="op">)</span>, <span class="st">"; available n = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Pulse</span><span class="op">)</span><span class="op">)</span>, <span class="st">"; missing n = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">Pulse</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span>    <span class="va">vals</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span>  <span class="va">labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Participants"</span>, <span class="st">"Age, mean (SD)"</span>, <span class="st">"Female, n (%)"</span>, <span class="st">"Male, n (%)"</span>,</span>
-<span>              <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Race/ethnicity: "</span>, <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Race1</span><span class="op">)</span><span class="op">)</span>, <span class="st">"BMI, mean (SD); available and missing"</span>,</span>
-<span>              <span class="st">"Pulse, mean (SD); available and missing"</span><span class="op">)</span></span>
+<span>              <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Race/ethnicity: "</span>, <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Race1</span><span class="op">)</span><span class="op">)</span>, <span class="st">"BMI, mean (SD); available and missing n"</span>,</span>
+<span>              <span class="st">"Measured pulse, mean (SD); available and missing n"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Characteristic <span class="op">=</span> <span class="va">labels</span>, Inactive <span class="op">=</span> <span class="va">col</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>, Active <span class="op">=</span> <span class="va">col</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>, check.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="va">table1</span> <span class="op">&lt;-</span> <span class="fu">make_characteristic_table</span><span class="op">(</span><span class="va">unique_rows</span><span class="op">)</span></span>
-<span><span class="va">hist_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">main</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">Pulse</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html" class="external-link">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">30</span>, fill <span class="op">=</span> <span class="st">"#4477AA"</span>, color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Pulse (beats per minute)"</span>, y <span class="op">=</span> <span class="st">"Participants"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">activity_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">main</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">PhysActive</span>, <span class="va">Pulse</span>, fill <span class="op">=</span> <span class="va">PhysActive</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html" class="external-link">geom_boxplot</a></span><span class="op">(</span>show.legend <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>No <span class="op">=</span> <span class="st">"#999999"</span>, Yes <span class="op">=</span> <span class="st">"#4477AA"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Physical activity participation"</span>, y <span class="op">=</span> <span class="st">"Pulse (beats per minute)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">freq_plot_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="va">freq_primary</span>, <span class="va">freq_primary</span><span class="op">$</span><span class="va">PhysActiveDays</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>; <span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Pulse</span><span class="op">)</span>; <span class="va">se</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Pulse</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>; <span class="va">crit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">qt</a></span><span class="op">(</span><span class="fl">.975</span>, <span class="va">n</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>days <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">PhysActiveDays</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, n <span class="op">=</span> <span class="va">n</span>, mean <span class="op">=</span> <span class="va">m</span>, low <span class="op">=</span> <span class="va">m</span> <span class="op">-</span> <span class="va">crit</span> <span class="op">*</span> <span class="va">se</span>, high <span class="op">=</span> <span class="va">m</span> <span class="op">+</span> <span class="va">crit</span> <span class="op">*</span> <span class="va">se</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">frequency_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">freq_plot_data</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">days</span>, <span class="va">mean</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#4477AA"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_errorbar</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">low</span>, ymax <span class="op">=</span> <span class="va">high</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">.12</span>, color <span class="op">=</span> <span class="st">"#4477AA"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#4477AA"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"n="</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span>, vjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.9</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">7</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Activity days per week"</span>, y <span class="op">=</span> <span class="st">"Unadjusted mean Pulse (beats per minute)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">11</span><span class="op">)</span></span>
-<span><span class="va">sex_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">sex_table</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">estimate</span>, <span class="va">Sex</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="fl">2</span>, color <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_errorbar</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xmin <span class="op">=</span> <span class="va">conf_low</span>, xmax <span class="op">=</span> <span class="va">conf_high</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">.18</span>, orientation <span class="op">=</span> <span class="st">"y"</span>, color <span class="op">=</span> <span class="st">"#4477AA"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#4477AA"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Adjusted activity association (Pulse bpm)"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">hist_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">main</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">Pulse</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html" class="external-link">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">30</span>, fill <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"sage"</span><span class="op">]</span><span class="op">]</span>, color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Measured pulse (beats per minute)"</span>, y <span class="op">=</span> <span class="st">"Participants"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">academic_theme</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">activity_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">main</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">PhysActive</span>, <span class="va">Pulse</span>, fill <span class="op">=</span> <span class="va">PhysActive</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html" class="external-link">geom_boxplot</a></span><span class="op">(</span>show.legend <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>No <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"gold"</span><span class="op">]</span><span class="op">]</span>, Yes <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"sage"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html" class="external-link">scale_x_discrete</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>No <span class="op">=</span> <span class="st">"Inactive"</span>, Yes <span class="op">=</span> <span class="st">"Active"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Physical activity participation"</span>, y <span class="op">=</span> <span class="st">"Measured pulse (beats per minute)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">academic_theme</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">freq_plot_data</span> <span class="op">&lt;-</span> <span class="fu">nhanes_frequency_summary</span><span class="op">(</span><span class="va">freq_primary</span><span class="op">)</span></span>
+<span><span class="va">frequency_plot</span> <span class="op">&lt;-</span> <span class="fu">nhanes_plot_frequency</span><span class="op">(</span><span class="va">freq_plot_data</span><span class="op">)</span></span>
+<span><span class="va">sex_table</span><span class="op">$</span><span class="va">Sex</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">sex_table</span><span class="op">$</span><span class="va">Sex</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"male"</span>, <span class="st">"female"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">sex_labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>male <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Male (N="</span>, <span class="va">sex_table</span><span class="op">$</span><span class="va">`Subgroup N`</span><span class="op">[</span><span class="va">sex_table</span><span class="op">$</span><span class="va">Sex</span> <span class="op">==</span> <span class="st">"male"</span><span class="op">]</span>, <span class="st">")"</span><span class="op">)</span>,</span>
+<span>                female <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Female (N="</span>, <span class="va">sex_table</span><span class="op">$</span><span class="va">`Subgroup N`</span><span class="op">[</span><span class="va">sex_table</span><span class="op">$</span><span class="va">Sex</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">]</span>, <span class="st">")"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">sex_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">sex_table</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">estimate</span>, <span class="va">Sex</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="fl">2</span>, color <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_errorbar</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xmin <span class="op">=</span> <span class="va">conf_low</span>, xmax <span class="op">=</span> <span class="va">conf_high</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">.18</span>,</span>
+<span>                         orientation <span class="op">=</span> <span class="st">"y"</span>, color <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"indigo"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span>, color <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"indigo"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html" class="external-link">scale_y_discrete</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="va">sex_labels</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Adjusted activity association (bpm)"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">academic_theme</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span>, panel.grid.major.y <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">comparison_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>model<span class="op">=</span><span class="st">"Unadjusted"</span>, estimate<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m_unadj</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span><span class="op">]</span>, conf_low<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">m_unadj</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span>,<span class="fl">1</span><span class="op">]</span>, conf_high<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">m_unadj</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span>,<span class="fl">2</span><span class="op">]</span>, n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/nobs.html" class="external-link">nobs</a></span><span class="op">(</span><span class="va">m_unadj</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>model<span class="op">=</span><span class="st">"Demographically adjusted"</span>, estimate<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m_adj</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span><span class="op">]</span>, conf_low<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">m_adj</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span>,<span class="fl">1</span><span class="op">]</span>, conf_high<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">m_adj</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span>,<span class="fl">2</span><span class="op">]</span>, n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/nobs.html" class="external-link">nobs</a></span><span class="op">(</span><span class="va">m_adj</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -249,30 +280,33 @@
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>model<span class="op">=</span><span class="st">"BMI-adjusted model"</span>, estimate<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">bmi_model</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span><span class="op">]</span>, conf_low<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">bmi_model</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span>,<span class="fl">1</span><span class="op">]</span>, conf_high<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">bmi_model</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span>,<span class="fl">2</span><span class="op">]</span>, n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/nobs.html" class="external-link">nobs</a></span><span class="op">(</span><span class="va">bmi_model</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>model<span class="op">=</span><span class="st">"Original resampled-record model"</span>, estimate<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">resampled_model</span><span class="op">)</span><span class="op">[</span><span class="st">"PhysActiveYes"</span><span class="op">]</span>, conf_low<span class="op">=</span><span class="cn">NA</span>, conf_high<span class="op">=</span><span class="cn">NA</span>, n<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/nobs.html" class="external-link">nobs</a></span><span class="op">(</span><span class="va">resampled_model</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">comparison_data</span><span class="op">$</span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">comparison_data</span><span class="op">$</span><span class="va">model</span>, levels<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Unadjusted"</span>, <span class="st">"Demographically adjusted"</span>, <span class="st">"BMI complete-case adjusted"</span>, <span class="st">"BMI-adjusted model"</span>, <span class="st">"Original resampled-record model"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">comparison_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">comparison_data</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">estimate</span>, <span class="va">model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="fl">2</span>, color <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_errorbar</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xmin <span class="op">=</span> <span class="va">conf_low</span>, xmax <span class="op">=</span> <span class="va">conf_high</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">.18</span>, orientation <span class="op">=</span> <span class="st">"y"</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span>, color <span class="op">=</span> <span class="st">"#4477AA"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#4477AA"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">model</span> <span class="op">==</span> <span class="st">"Original resampled-record model"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"records="</span>, <span class="va">n</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"N="</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, nudge_y <span class="op">=</span> <span class="fl">.22</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Active vs inactive coefficient (Pulse bpm)"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">comparison_data</span><span class="op">$</span><span class="va">category</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"BMI"</span>, <span class="va">comparison_data</span><span class="op">$</span><span class="va">model</span><span class="op">)</span>, <span class="st">"BMI sensitivity"</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"resampled"</span>, <span class="va">comparison_data</span><span class="op">$</span><span class="va">model</span><span class="op">)</span>, <span class="st">"Resampling sensitivity"</span>, <span class="st">"Participation models"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">comparison_data</span><span class="op">$</span><span class="va">inference</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">comparison_data</span><span class="op">$</span><span class="va">conf_low</span><span class="op">)</span>, <span class="st">"Point estimate only"</span>, <span class="st">"Estimate with 95% CI"</span><span class="op">)</span></span>
+<span><span class="va">comparison_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">comparison_data</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">estimate</span>, <span class="va">model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="fl">2</span>, color <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_errorbar</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xmin <span class="op">=</span> <span class="va">conf_low</span>, xmax <span class="op">=</span> <span class="va">conf_high</span>, color <span class="op">=</span> <span class="va">category</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">.18</span>, orientation <span class="op">=</span> <span class="st">"y"</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">category</span>, shape <span class="op">=</span> <span class="va">inference</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">model</span> <span class="op">==</span> <span class="st">"Original resampled-record model"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"records="</span>, <span class="va">n</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"N="</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, nudge_y <span class="op">=</span> <span class="fl">.22</span>, size <span class="op">=</span> <span class="fl">3</span>, color <span class="op">=</span> <span class="st">"#252525"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_color_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Participation models"</span> <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"indigo"</span><span class="op">]</span><span class="op">]</span>, <span class="st">"BMI sensitivity"</span> <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"terracotta"</span><span class="op">]</span><span class="op">]</span>, <span class="st">"Resampling sensitivity"</span> <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"gold"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_shape_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Estimate with 95% CI"</span> <span class="op">=</span> <span class="fl">16</span>, <span class="st">"Point estimate only"</span> <span class="op">=</span> <span class="fl">17</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Active vs inactive coefficient (measured pulse bpm)"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, color <span class="op">=</span> <span class="st">"Analysis"</span>, shape <span class="op">=</span> <span class="st">"Inference"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">academic_theme</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 <section class="level2 unnumbered"><h2 class="unnumbered" id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
 </h2>
-<p>Physical activity may be associated with cardiovascular fitness, including resting pulse rate. This study examined the cross-sectional association between activity participation, weekly activity frequency, and measured pulse among adults aged 19–40 in the NHANES teaching datasets for 2009–2010 and 2011–2012. After auditing repeated participant IDs, the primary participation analysis included 1870 unique participants. Activity participation was associated with a mean pulse difference of -3.045 bpm after demographic adjustment (95% CI -4.116 to -1.973). In the 2009–2010 frequency analysis, each additional reported activity day was associated with 0.627 bpm lower pulse (95% CI -1.129 to -0.125; n = 571). A broad discrepancy in 2011–2012 activity-day values between the teaching datasets led us to restrict the primary frequency analysis to 2009–2010. Associations were similar in direction across sensitivity analyses, but the cross-sectional design, self-report, data limitations, and possible residual confounding preclude causal conclusions.</p>
+<p>Physical activity may be associated with cardiovascular fitness, including resting pulse rate. This study examined cross-sectional associations between physical activity participation, weekly activity frequency, and measured pulse among adults aged 19–40 in NHANES teaching datasets for 2009–2010 and 2011–2012. The primary participation analysis included 1870 unique participants. Active participants had a demographically adjusted mean measured pulse 3.04 bpm lower than inactive participants (95% confidence interval [CI] [-4.12, -1.97]). Among 571 active participants in the 2009–2010 frequency analysis, each additional reported activity day was associated with 0.63 bpm lower measured pulse on average (95% CI [-1.13, -0.13]). A broad activity-day discrepancy in 2011–2012 led us to restrict the primary frequency analysis to 2009–2010. The cross-sectional design, self-report, data limitations, and possible residual confounding preclude causal conclusions.</p>
 </section><section class="level2" data-number="1"><h2 data-number="1" id="motivation-physical-activity-and-cardiovascular-health">
 <span class="header-section-number">1</span> Motivation: Physical Activity and Cardiovascular Health<a class="anchor" aria-label="anchor" href="#motivation-physical-activity-and-cardiovascular-health"></a>
 </h2>
 <section class="level3" data-number="1.1"><h3 data-number="1.1" id="scientific-background">
 <span class="header-section-number">1.1</span> Scientific Background<a class="anchor" aria-label="anchor" href="#scientific-background"></a>
 </h3>
-<p>Regular exercise can improve cardiorespiratory fitness, and a systematic review of intervention studies found that exercise training can reduce resting heart rate <span class="citation" data-cites="reimers2018">(<a href="#ref-reimers2018" role="doc-biblioref">Reimers et al. 2018</a>)</span>. Physical activity is also a central component of cardiovascular health guidance <span class="citation" data-cites="aha_activity">(<a href="#ref-aha_activity" role="doc-biblioref">American Heart Association, n.d.</a>)</span>. Pulse is not a complete measure of cardiovascular health, but it offers a simple physiological outcome for examining activity patterns in a population dataset.</p>
+<p>Regular exercise can improve cardiorespiratory fitness, and a systematic review of intervention studies found that exercise training can reduce resting heart rate <span class="citation" data-cites="reimers2018">(<a href="#ref-reimers2018" role="doc-biblioref">Reimers et al. 2018</a>)</span>. Physical activity is also a central component of cardiovascular health guidance <span class="citation" data-cites="aha_activity">(<a href="#ref-aha_activity" role="doc-biblioref">American Heart Association, n.d.</a>)</span>. Measured pulse is not a comprehensive measure of cardiovascular health, but it provides a physiological outcome for examining activity patterns in a population dataset.</p>
 </section><section class="level3" data-number="1.2"><h3 data-number="1.2" id="research-objectives">
 <span class="header-section-number">1.2</span> Research Objectives<a class="anchor" aria-label="anchor" href="#research-objectives"></a>
 </h3>
-<p>The primary question is whether self-reported participation in physical activity is associated with pulse among adults aged 19–40. Secondary questions examine whether the number of activity days per week is associated with pulse among active participants and whether the participation association differs by sex. BMI adjustment and use of the original resampled records are treated as sensitivity analyses rather than attempts to identify causal pathways.</p>
+<p>The primary question is whether self-reported participation in physical activity is associated with measured pulse among adults aged 19–40. Secondary questions examine whether the number of activity days per week is associated with measured pulse among active participants and whether the participation association differs by sex. BMI adjustment and use of the original resampled records are treated as sensitivity analyses rather than attempts to identify causal pathways.</p>
 </section></section><section class="level2" data-number="2"><h2 data-number="2" id="data-sources-and-study-population">
 <span class="header-section-number">2</span> Data: Sources and Study Population<a class="anchor" aria-label="anchor" href="#data-sources-and-study-population"></a>
 </h2>
 <section class="level3" data-number="2.1"><h3 data-number="2.1" id="data-provenance">
 <span class="header-section-number">2.1</span> Data Provenance<a class="anchor" aria-label="anchor" href="#data-provenance"></a>
 </h3>
-<p>The analysis uses the <code>NHANES</code> and <code>NHANESraw</code> datasets distributed with the educational R package <code>NHANES</code> (installed version 2.1.4) <span class="citation" data-cites="nhanes_package">(<a href="#ref-nhanes_package" role="doc-biblioref">Pruim 2026</a>)</span>. The teaching data cover the 2009–2010 and 2011–2012 National Health and Nutrition Examination Survey cycles. <code>NHANES</code> contains 10000 resampled teaching records, while <code>NHANESraw</code> contains 20293 records with unique IDs in the package. The package describes these data as derived from NHANES and adapted for educational use. The analysis is observational and does not independently validate the package files against the <a href="https://www.cdc.gov/nchs/nhanes/index.html" class="external-link">CDC NHANES source documentation</a>. The cleaned teaching sample is not treated as a nationally representative analytic sample.</p>
+<p>The analysis uses the <code>NHANES</code> and <code>NHANESraw</code> datasets distributed with the educational R package <code>NHANES</code> (installed version 2.1.4) <span class="citation" data-cites="nhanes_package">(<a href="#ref-nhanes_package" role="doc-biblioref">Pruim 2026</a>)</span>. The teaching data cover the 2009–2010 and 2011–2012 National Health and Nutrition Examination Survey cycles. <code>NHANES</code> contains 10000 resampled teaching records, while <code>NHANESraw</code> contains 20293 records with unique IDs in the package. The package describes these data as derived from NHANES and adapted for educational use. This observational analysis does not independently validate the package files against the <a href="https://www.cdc.gov/nchs/nhanes/index.html" class="external-link">CDC NHANES source documentation</a>. The cleaned teaching sample is not treated as a nationally representative analytic sample.</p>
 </section><section class="level3" data-number="2.2"><h3 data-number="2.2" id="population-selection">
 <span class="header-section-number">2.2</span> Population Selection<a class="anchor" aria-label="anchor" href="#population-selection"></a>
 </h3>
@@ -280,61 +314,93 @@
 </section><section class="level3" data-number="2.3"><h3 data-number="2.3" id="variable-definitions">
 <span class="header-section-number">2.3</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions"></a>
 </h3>
-<table class="table caption-top">
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">variable_definitions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  Role <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Exposure"</span>, <span class="st">"Exposure"</span>, <span class="st">"Outcome"</span>, <span class="st">"Covariates"</span>, <span class="st">"Sensitivity covariate"</span><span class="op">)</span>,</span>
+<span>  `Dataset field` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PhysActive"</span>, <span class="st">"PhysActiveDays"</span>, <span class="st">"Pulse"</span>, <span class="st">"Age, Sex, Race1"</span>, <span class="st">"BMI"</span><span class="op">)</span>,</span>
+<span>  Definition <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Self-reported participation in moderate- or vigorous-intensity activity (Yes/No)."</span>,</span>
+<span>    <span class="st">"Reported activity days per week; valid values are integers 1–7."</span>,</span>
+<span>    <span class="st">"Measured pulse rate in beats per minute."</span>,</span>
+<span>    <span class="st">"Age in years, sex, and race/ethnicity as recorded in the teaching data."</span>,</span>
+<span>    <span class="st">"Body mass index; added only in a complete-case sensitivity analysis."</span></span>
+<span>  <span class="op">)</span>, check.names <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">variable_definitions</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-definitions" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-definitions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: Study variables and operational definitions.
+</figcaption><div aria-describedby="tbl-nhanes-definitions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 68%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Role</th>
-<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Dataset field</th>
 <th style="text-align: left;">Definition</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Exposure</td>
-<td style="text-align: left;"><code>PhysActive</code></td>
-<td style="text-align: left;">Self-reported participation in moderate- or vigorous-intensity sports, fitness, or recreational activity (Yes/No).</td>
+<td style="text-align: left;">PhysActive</td>
+<td style="text-align: left;">Self-reported participation in moderate- or vigorous-intensity activity (Yes/No).</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Exposure</td>
-<td style="text-align: left;"><code>PhysActiveDays</code></td>
-<td style="text-align: left;">Reported number of activity days per week; valid values are integers 1–7.</td>
+<td style="text-align: left;">PhysActiveDays</td>
+<td style="text-align: left;">Reported activity days per week; valid values are integers 1–7.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Outcome</td>
-<td style="text-align: left;"><code>Pulse</code></td>
+<td style="text-align: left;">Pulse</td>
 <td style="text-align: left;">Measured pulse rate in beats per minute.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Covariates</td>
-<td style="text-align: left;">
-<code>Age</code>, <code>Sex</code>, <code>Race1</code>
-</td>
-<td style="text-align: left;">Age in years, sex, and race/ethnicity category as recorded in the teaching data.</td>
+<td style="text-align: left;">Age, Sex, Race1</td>
+<td style="text-align: left;">Age in years, sex, and race/ethnicity as recorded in the teaching data.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Sensitivity covariate</td>
-<td style="text-align: left;"><code>BMI</code></td>
+<td style="text-align: left;">BMI</td>
 <td style="text-align: left;">Body mass index; added only in a complete-case sensitivity analysis.</td>
 </tr>
 </tbody>
-</table></section></section><section class="level2" data-number="3"><h2 data-number="3" id="reliability-establishing-data-integrity">
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section class="level2" data-number="3"><h2 data-number="3" id="reliability-establishing-data-integrity">
 <span class="header-section-number">3</span> Reliability: Establishing Data Integrity<a class="anchor" aria-label="anchor" href="#reliability-establishing-data-integrity"></a>
 </h2>
 <section class="level3" data-number="3.1"><h3 data-number="3.1" id="duplicate-participant-ids">
 <span class="header-section-number">3.1</span> Duplicate Participant IDs<a class="anchor" aria-label="anchor" href="#duplicate-participant-ids"></a>
 </h3>
 <p>The source contains 10000 rows. Age restriction yields 2983 records representing 1968 unique IDs. Repeated records were checked before deduplication. Missingness was treated as a distinct value in consistency checks, and no inconsistencies were found in Age, Sex, Race1, SurveyYr, PhysActive, Pulse, or BMI. PhysActiveDays was not used to select the participation cohort because it has duplicate-ID disagreements.</p>
-<table class="table caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cohort_flow</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  `Selection stage` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Teaching records"</span>, <span class="st">"Age 19–40 records"</span>, <span class="st">"Unique IDs in age range"</span>, <span class="st">"Complete-case participation sample"</span>, <span class="st">"Active participants"</span>, <span class="st">"Inactive participants"</span><span class="op">)</span>,</span>
+<span>  `Records or participants` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">nhanes</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">age_rows</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">age_rows</span><span class="op">$</span><span class="va">ID</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">main</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">main</span><span class="op">$</span><span class="va">PhysActive</span> <span class="op">==</span> <span class="st">"Yes"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">main</span><span class="op">$</span><span class="va">PhysActive</span> <span class="op">==</span> <span class="st">"No"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  check.names <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">cohort_flow</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-cohort-flow" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-cohort-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 2: Participant counts from the teaching records to the primary participation sample.
+</figcaption><div aria-describedby="tbl-nhanes-cohort-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;">Cleaning stage</th>
-<th style="text-align: right;">Records or IDs</th>
+<th style="text-align: left;">Selection stage</th>
+<th style="text-align: right;">Records or participants</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -350,31 +416,40 @@
 <td style="text-align: right;">1968</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Main unique-ID participation sample with complete Pulse and demographic model fields</td>
+<td style="text-align: left;">Complete-case participation sample</td>
 <td style="text-align: right;">1870</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Pulse-complete active participants in the main sample</td>
+<td style="text-align: left;">Active participants</td>
 <td style="text-align: right;">1125</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Pulse-complete inactive participants in the main sample</td>
+<td style="text-align: left;">Inactive participants</td>
 <td style="text-align: right;">745</td>
 </tr>
 </tbody>
-</table></section><section class="level3" data-number="3.2"><h3 data-number="3.2" id="activity-frequency-discrepancies">
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="level3" data-number="3.2"><h3 data-number="3.2" id="activity-frequency-discrepancies">
 <span class="header-section-number">3.2</span> Activity Frequency Discrepancies<a class="anchor" aria-label="anchor" href="#activity-frequency-discrepancies"></a>
 </h3>
 <p>Among repeated IDs in the age-eligible NHANES records, 101 had multiple distinct nonmissing activity-day values within NHANES. Separately, 756 of 1968 unique age-eligible IDs (38.4%) had at least one matched record whose activity-day value did not agree with NHANESraw. These are different audit findings: within-NHANES duplicate conflicts are not equivalent to cross-dataset mismatches. The cycle-specific comparison below uses matched ID-cycle records. All 2983 records matched to NHANESraw; the activity-day disagreement rate was 0% in 2009–2010 and 77% in 2011–2012. The comparison documents discrepancies but does not identify their upstream cause.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cycle_display</span> <span class="op">&lt;-</span> <span class="va">audit_cycle</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">cycle_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Survey cycle"</span>, <span class="st">"Age-eligible records"</span>, <span class="st">"Matched records"</span>, <span class="st">"Unmatched records"</span>, <span class="st">"Disagreeing activity-day records"</span>, <span class="st">"Disagreement among matched records"</span><span class="op">)</span></span>
 <span><span class="va">cycle_display</span><span class="op">[[</span><span class="fl">6</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.1f%%"</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">cycle_display</span><span class="op">[[</span><span class="fl">6</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">cycle_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, caption <span class="op">=</span> <span class="st">"Matched age-eligible records and activity-day agreement by survey cycle"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top">
-<caption>Matched age-eligible records and activity-day agreement by survey cycle</caption>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">cycle_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-cycle-audit" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-cycle-audit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Matched age-eligible records and activity-day agreement by survey cycle.
+</figcaption><div aria-describedby="tbl-nhanes-cycle-audit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <colgroup>
 <col style="width: 9%">
 <col style="width: 15%">
@@ -412,16 +487,22 @@
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">group_display</span> <span class="op">&lt;-</span> <span class="va">audit_group</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">group_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Survey cycle"</span>, <span class="st">"Participation"</span>, <span class="st">"Records"</span>, <span class="st">"Missing activity days"</span>, <span class="st">"Disagreeing activity days"</span>, <span class="st">"Missing (%)"</span>, <span class="st">"Disagreeing (%)"</span><span class="op">)</span></span>
 <span><span class="va">group_display</span><span class="op">[[</span><span class="fl">6</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.1f%%"</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">group_display</span><span class="op">[[</span><span class="fl">6</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">group_display</span><span class="op">[[</span><span class="fl">7</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.1f%%"</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">group_display</span><span class="op">[[</span><span class="fl">7</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">group_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, caption <span class="op">=</span> <span class="st">"Activity-day missingness and disagreement by survey cycle and participation"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top" style="width:100%;">
-<caption>Activity-day missingness and disagreement by survey cycle and participation</caption>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">group_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-activity-audit" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-activity-audit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 4: Activity-day missingness and cross-dataset disagreement by survey cycle and participation status.
+</figcaption><div aria-describedby="tbl-nhanes-activity-audit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 11%">
 <col style="width: 12%">
@@ -481,28 +562,34 @@
 </table>
 </div>
 </div>
-<p>The participation analysis uses both cycles because <code>PhysActive</code>, Pulse, and demographic covariates were consistent across the repeated records. The primary frequency analysis is limited to 2009–2010, where activity-day values agree between the two teaching datasets. Matched NHANESraw values from both cycles are retained separately for an explicitly exploratory supplementary analysis.</p>
+</figure>
+</div>
+</div>
+<p>The participation analysis uses both survey cycles because participation, measured pulse, and demographic covariates were consistent across the repeated records. The primary frequency analysis is limited to 2009–2010, where activity-day values agree between the two teaching datasets. Matched NHANESraw values from both cycles are retained separately for an explicitly exploratory supplementary analysis.</p>
 </section><section class="level3" data-number="3.3"><h3 data-number="3.3" id="missingness-and-analytical-cohorts">
 <span class="header-section-number">3.3</span> Missingness and Analytical Cohorts<a class="anchor" aria-label="anchor" href="#missingness-and-analytical-cohorts"></a>
 </h3>
-<p>In the participation cohort, 98 unique participants had missing Pulse and were excluded from the regression sample; BMI was not required. The frequency cohorts additionally require a valid day count and complete model variables. Across cycles, 1180 active unique IDs matched to NHANESraw and 0 did not match. Among matched participants, 0 had missing days, 0 had invalid nonmissing values, and 55 had missing Pulse. The final complete-case sample was 1125. Cycle-specific counts are shown below.</p>
+<p>In the participation cohort, 98 unique participants had missing measured pulse and were excluded from the regression sample; BMI was not required. The frequency cohorts additionally require a valid day count and complete model variables. Across cycles, 1180 active unique IDs matched to NHANESraw and 0 did not match. Among matched participants, 0 had missing days, 0 had invalid nonmissing values, and 55 had missing measured pulse. The final complete-case sample was 1125. Cycle-specific counts are shown below.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">freq_selection_display</span> <span class="op">&lt;-</span> <span class="va">freq_selection</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">freq_selection_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Survey cycle"</span>, <span class="st">"Active unique IDs"</span>, <span class="st">"Matched to NHANESraw"</span>, <span class="st">"Unmatched"</span>, <span class="st">"Missing days among matched"</span>, <span class="st">"Invalid days among matched"</span>, <span class="st">"Valid days"</span>, <span class="st">"Missing Pulse among matched"</span>, <span class="st">"Final complete cases"</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">freq_selection_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, caption <span class="op">=</span> <span class="st">"Supplementary frequency sample selection by survey cycle"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top">
-<caption>Supplementary frequency sample selection by survey cycle</caption>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">freq_selection_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Survey cycle"</span>, <span class="st">"Active unique IDs"</span>, <span class="st">"Matched to NHANESraw"</span>, <span class="st">"Unmatched"</span>, <span class="st">"Missing days among matched"</span>, <span class="st">"Invalid days among matched"</span>, <span class="st">"Valid days"</span>, <span class="st">"Missing measured pulse among matched"</span>, <span class="st">"Final complete cases"</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">freq_selection_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-frequency-selection" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-frequency-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 5: Supplementary frequency sample selection by survey cycle.
+</figcaption><div aria-describedby="tbl-nhanes-frequency-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <colgroup>
 <col style="width: 7%">
-<col style="width: 10%">
+<col style="width: 9%">
 <col style="width: 11%">
 <col style="width: 5%">
-<col style="width: 15%">
-<col style="width: 15%">
-<col style="width: 6%">
-<col style="width: 15%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 5%">
+<col style="width: 20%">
 <col style="width: 11%">
 </colgroup>
 <thead><tr class="header">
@@ -513,7 +600,7 @@
 <th style="text-align: right;">Missing days among matched</th>
 <th style="text-align: right;">Invalid days among matched</th>
 <th style="text-align: right;">Valid days</th>
-<th style="text-align: right;">Missing Pulse among matched</th>
+<th style="text-align: right;">Missing measured pulse among matched</th>
 <th style="text-align: right;">Final complete cases</th>
 </tr></thead>
 <tbody>
@@ -543,14 +630,17 @@
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 </section></section><section class="level2" data-number="4"><h2 data-number="4" id="methodology-statistical-framework">
 <span class="header-section-number">4</span> Methodology: Statistical Framework<a class="anchor" aria-label="anchor" href="#methodology-statistical-framework"></a>
 </h2>
 <section class="level3" data-number="4.1"><h3 data-number="4.1" id="regression-models">
 <span class="header-section-number">4.1</span> Regression Models<a class="anchor" aria-label="anchor" href="#regression-models"></a>
 </h3>
-<p>For the participation analysis, unadjusted and demographically adjusted ordinary least squares models were fitted on the same 1870 unique-ID complete cases. No was the reference category for <code>PhysActive</code>. The adjusted coefficient estimates the mean pulse difference between active and inactive participants conditional on age, sex, and race/ethnicity.</p>
-<p>Among active participants, frequency models regress Pulse on reported activity days, with a second model adjusting for age, sex, and race/ethnicity. The primary analysis uses the 2009–2010 NHANES value; the supplementary analysis uses matched NHANESraw days, includes survey cycle as a covariate, and also reports cycle-specific adjusted slopes. A linear slope represents the mean pulse difference associated with one additional activity day per week.</p>
+<p>For the participation analysis, unadjusted and demographically adjusted ordinary least squares models were fitted on the same 1870 unique-ID complete cases. No was the reference category for <code>PhysActive</code>. The adjusted coefficient estimates the mean measured-pulse difference between active and inactive participants conditional on age, sex, and race/ethnicity.</p>
+<p>Among active participants, frequency models regress measured pulse on reported activity days, with a second model adjusting for age, sex, and race/ethnicity. The primary analysis uses the 2009–2010 NHANES value; the supplementary analysis uses matched NHANESraw days, includes survey cycle as a covariate, and also reports cycle-specific adjusted slopes. A linear slope represents the mean pulse difference associated with one additional activity day per week.</p>
 </section><section class="level3" data-number="4.2"><h3 data-number="4.2" id="covariate-selection">
 <span class="header-section-number">4.2</span> Covariate Selection<a class="anchor" aria-label="anchor" href="#covariate-selection"></a>
 </h3>
@@ -566,17 +656,20 @@
 <section class="level3" data-number="5.1"><h3 data-number="5.1" id="participant-characteristics">
 <span class="header-section-number">5.1</span> Participant Characteristics<a class="anchor" aria-label="anchor" href="#participant-characteristics"></a>
 </h3>
-<p>Table 1 summarizes the unique eligible participants by activity status. Sex and race/ethnicity percentages use the full activity-status group as the denominator. BMI and Pulse means use available observations, with their valid and missing counts shown explicitly.</p>
+<p>Table <a href="#tbl-nhanes-characteristics" class="quarto-xref">Table 6</a> summarizes the unique eligible participants by activity status. Sex and race/ethnicity percentages use each full activity-status group as the denominator. BMI and measured-pulse means use available observations, with valid and missing counts shown explicitly.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">table1</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, caption <span class="op">=</span> <span class="st">"Table 1. Participant characteristics by physical activity status"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top">
-<caption>Table 1. Participant characteristics by physical activity status</caption>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">table1</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-characteristics" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 6: Participant characteristics by physical activity status. Sex and race/ethnicity percentages use each group’s total N; continuous-variable means use available observations.
+</figcaption><div aria-describedby="tbl-nhanes-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <colgroup>
-<col style="width: 30%">
 <col style="width: 34%">
-<col style="width: 35%">
+<col style="width: 32%">
+<col style="width: 32%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Characteristic</th>
@@ -630,22 +723,25 @@
 <td style="text-align: left;">132 (11.2%)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">BMI, mean (SD); available and missing</td>
-<td style="text-align: left;">29.3 (8.0); available n = 782; missing = 6</td>
-<td style="text-align: left;">27.7 (6.5); available n = 1173; missing = 7</td>
+<td style="text-align: left;">BMI, mean (SD); available and missing n</td>
+<td style="text-align: left;">29.3 (8.0); available n = 782; missing n = 6</td>
+<td style="text-align: left;">27.7 (6.5); available n = 1173; missing n = 7</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Pulse, mean (SD); available and missing</td>
-<td style="text-align: left;">76.4 (12.2); available n = 745; missing = 43</td>
-<td style="text-align: left;">73.2 (11.3); available n = 1125; missing = 55</td>
+<td style="text-align: left;">Measured pulse, mean (SD); available and missing n</td>
+<td style="text-align: left;">76.4 (12.2); available n = 745; missing n = 43</td>
+<td style="text-align: left;">73.2 (11.3); available n = 1125; missing n = 55</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>The overall Pulse distribution and the activity-group distributions are shown below. The boxplot describes the unadjusted difference; the regression estimates provide the adjusted comparison.</p>
+</figure>
+</div>
+</div>
+<p>The overall measured-pulse distribution and activity-group distributions are shown below. The boxplot describes the unadjusted difference; the regression estimates provide the adjusted comparison.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hist_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-pulse-distribution" class="quarto-float quarto-figure quarto-figure-center">
@@ -653,13 +749,13 @@
 <img src="nhanes-analysis_files/figure-html/fig-pulse-distribution-1.png" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pulse-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 1: Distribution of measured Pulse rate in the unique-ID participation sample.
+Figure 1: Distribution of measured pulse rate in the unique-participant participation sample.
 </figcaption></figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">activity_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-pulse-by-activity" class="quarto-float quarto-figure quarto-figure-center">
@@ -675,32 +771,31 @@ Figure 2: Measured pulse by self-reported physical activity participation.
 </section><section class="level3" data-number="5.2"><h3 data-number="5.2" id="physical-activity-participation">
 <span class="header-section-number">5.2</span> Physical Activity Participation<a class="anchor" aria-label="anchor" href="#physical-activity-participation"></a>
 </h3>
-<p>In the unadjusted model, active participants had an estimated mean pulse 3.16 bpm lower than inactive participants. After demographic adjustment, the estimated difference was -3.045 bpm (95% CI -4.116 to -1.973; p = 2.86e-08). The adjustment modestly attenuated the association.</p>
+<p>In the unadjusted model, active participants had an estimated mean measured pulse 3.16 bpm lower than inactive participants. After demographic adjustment, the mean difference was -3.045 bpm (95% CI [-4.116, -1.973]; p-value = 2.86e-08). The adjustment modestly attenuated the association.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu">regression_display</span><span class="op">(</span><span class="va">main_regression</span><span class="op">)</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span>, caption <span class="op">=</span> <span class="st">"Participation regression estimates"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top">
-<caption>Participation regression estimates</caption>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu">regression_display</span><span class="op">(</span><span class="va">main_regression</span><span class="op">)</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-participation-models" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-participation-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 7: Unadjusted and demographically adjusted participation regression estimates. Both models use the same unique participants; No is the reference category.
+</figcaption><div aria-describedby="tbl-nhanes-participation-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <colgroup>
-<col style="width: 21%">
-<col style="width: 4%">
-<col style="width: 13%">
-<col style="width: 13%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 7%">
-<col style="width: 16%">
+<col style="width: 26%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 9%">
+<col style="width: 17%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Model</th>
-<th style="text-align: right;">N</th>
+<th style="text-align: right;">N participants</th>
 <th style="text-align: right;">Estimate (bpm)</th>
 <th style="text-align: right;">Standard error</th>
-<th style="text-align: right;">95% CI lower</th>
-<th style="text-align: right;">95% CI upper</th>
 <th style="text-align: left;">P-value</th>
-<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">95% CI</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -708,67 +803,67 @@ Figure 2: Measured pulse by self-reported physical activity participation.
 <td style="text-align: right;">1870</td>
 <td style="text-align: right;">-3.164</td>
 <td style="text-align: right;">0.549</td>
-<td style="text-align: right;">-4.242</td>
-<td style="text-align: right;">-2.087</td>
 <td style="text-align: left;">9.89e-09</td>
-<td style="text-align: left;">Active vs inactive</td>
+<td style="text-align: left;">[-4.242, -2.087]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Demographically adjusted</td>
 <td style="text-align: right;">1870</td>
 <td style="text-align: right;">-3.045</td>
 <td style="text-align: right;">0.546</td>
-<td style="text-align: right;">-4.116</td>
-<td style="text-align: right;">-1.973</td>
 <td style="text-align: left;">2.86e-08</td>
-<td style="text-align: left;">Active vs inactive</td>
+<td style="text-align: left;">[-4.116, -1.973]</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 </section><section class="level3" data-number="5.3"><h3 data-number="5.3" id="weekly-activity-frequency">
 <span class="header-section-number">5.3</span> Weekly Activity Frequency<a class="anchor" aria-label="anchor" href="#weekly-activity-frequency"></a>
 </h3>
-<p>Among active participants in 2009–2010, each additional reported activity day per week was associated with an estimated 0.627 bpm lower Pulse (95% CI -1.129 to -0.125; p = 0.0144). This is a fitted linear association, not evidence of a verified linear or causal dose-response.</p>
+<p>Among active participants in 2009–2010, each additional reported activity day per week was associated with 0.627 bpm lower measured pulse on average (95% CI [-1.129, -0.125]; p-value = 0.014). This is an average fitted linear association, not evidence of a verified linear or causal dose-response.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">frequency_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-pulse-frequency" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-pulse-frequency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="nhanes-analysis_files/figure-html/fig-pulse-frequency-1.png" width="768">
+<img src="nhanes-analysis_files/figure-html/fig-pulse-frequency-1.png" width="816">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pulse-frequency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 3: Unadjusted mean Pulse by reported activity days per week. Error bars show 95% t-based confidence intervals; labels show group sample sizes.
+Figure 3: Unadjusted mean measured pulse by reported activity days per week among active participants in the 2009–2010 survey cycle. Error bars show 95% t-based confidence intervals; x-axis labels show group sample sizes.
 </figcaption></figure>
 </div>
 </div>
 </div>
 <p>The plotted unadjusted group means are not strictly monotonic across activity days. The higher-frequency groups are smaller, particularly the 6-day group (n = 17), so those means are less precise. The regression slope summarizes an average linear association and does not establish a dose-response pattern.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu">regression_display</span><span class="op">(</span><span class="va">frequency_results</span>, <span class="st">"Activity days per week"</span>, <span class="st">"bpm per additional activity day per week"</span><span class="op">)</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span>, caption <span class="op">=</span> <span class="st">"Primary and supplementary activity-frequency regression estimates"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top" style="width:100%;">
-<caption>Primary and supplementary activity-frequency regression estimates</caption>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu">regression_display</span><span class="op">(</span><span class="va">frequency_results</span>, <span class="st">"Activity days per week"</span>, <span class="st">"bpm per additional activity day per week"</span><span class="op">)</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-frequency-models" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-frequency-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 8: Primary 2009–2010 and supplementary NHANESraw activity-frequency regression estimates. The supplementary analysis uses matched source values and adjusts for survey cycle.
+</figcaption><div aria-describedby="tbl-nhanes-frequency-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 22%">
-<col style="width: 3%">
+<col style="width: 10%">
 <col style="width: 37%">
 <col style="width: 10%">
-<col style="width: 9%">
-<col style="width: 9%">
-<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 12%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Analysis</th>
-<th style="text-align: right;">N</th>
+<th style="text-align: right;">N participants</th>
 <th style="text-align: right;">Estimate (bpm per additional activity day per week)</th>
 <th style="text-align: right;">Standard error</th>
-<th style="text-align: right;">95% CI lower</th>
-<th style="text-align: right;">95% CI upper</th>
 <th style="text-align: left;">P-value</th>
+<th style="text-align: left;">95% CI</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -776,181 +871,196 @@ Figure 3: Unadjusted mean Pulse by reported activity days per week. Error bars 
 <td style="text-align: right;">571</td>
 <td style="text-align: right;">-0.640</td>
 <td style="text-align: right;">0.261</td>
-<td style="text-align: right;">-1.153</td>
-<td style="text-align: right;">-0.128</td>
-<td style="text-align: left;">1.44e-02</td>
+<td style="text-align: left;">0.014</td>
+<td style="text-align: left;">[-1.153, -0.128]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Primary adjusted</td>
 <td style="text-align: right;">571</td>
 <td style="text-align: right;">-0.627</td>
 <td style="text-align: right;">0.256</td>
-<td style="text-align: right;">-1.129</td>
-<td style="text-align: right;">-0.125</td>
-<td style="text-align: left;">1.44e-02</td>
+<td style="text-align: left;">0.014</td>
+<td style="text-align: left;">[-1.129, -0.125]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NHANESraw exploratory adjusted</td>
 <td style="text-align: right;">1125</td>
 <td style="text-align: right;">-0.452</td>
 <td style="text-align: right;">0.185</td>
-<td style="text-align: right;">-0.815</td>
-<td style="text-align: right;">-0.089</td>
-<td style="text-align: left;">1.46e-02</td>
+<td style="text-align: left;">0.015</td>
+<td style="text-align: left;">[-0.815, -0.089]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Cycle-specific 2009_10</td>
 <td style="text-align: right;">571</td>
 <td style="text-align: right;">-0.627</td>
 <td style="text-align: right;">0.256</td>
-<td style="text-align: right;">-1.129</td>
-<td style="text-align: right;">-0.125</td>
-<td style="text-align: left;">1.44e-02</td>
+<td style="text-align: left;">0.014</td>
+<td style="text-align: left;">[-1.129, -0.125]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Cycle-specific 2011_12</td>
 <td style="text-align: right;">554</td>
 <td style="text-align: right;">-0.310</td>
 <td style="text-align: right;">0.270</td>
-<td style="text-align: right;">-0.841</td>
-<td style="text-align: right;">0.220</td>
-<td style="text-align: left;">2.51e-01</td>
+<td style="text-align: left;">0.251</td>
+<td style="text-align: left;">[-0.841, 0.220]</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 <p>The NHANESraw supplementary estimate is exploratory. The combined adjusted association was -0.452 bpm per additional day; cycle-specific estimates are reported in the table. Differences in cycle-specific P values do not establish that the slopes differ between cycles.</p>
 </section><section class="level3" data-number="5.4"><h3 data-number="5.4" id="sex-specific-associations">
 <span class="header-section-number">5.4</span> Sex-Specific Associations<a class="anchor" aria-label="anchor" href="#sex-specific-associations"></a>
 </h3>
-<p>The sex interaction model estimated associations of -3.221 bpm in males and -2.882 bpm in females. The interaction estimate was 0.34 bpm (95% CI -1.782 to 2.461; p = 0.753). There was no statistically significant evidence of effect modification by sex; this does not demonstrate identical associations.</p>
+<p>The sex interaction model estimated an activity-participation association of -3.221 bpm in males (95% CI [-4.760, -1.683]) and -2.882 bpm in females (95% CI [-4.360, -1.404]). The female-minus-male interaction coefficient was 0.340 bpm (95% CI [-1.782, 2.461]; p-value = 0.753). There was no statistically significant evidence of effect modification by sex; this does not demonstrate identical associations. Both subgroup contrasts were estimated from the full 1,870-participant interaction model.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sex_counts_display</span> <span class="op">&lt;-</span> <span class="va">sex_counts</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">sex_counts_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"Activity status"</span>, <span class="st">"Participants"</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">sex_counts_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, caption <span class="op">=</span> <span class="st">"Participants by sex and physical activity status"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top">
-<caption>Participants by sex and physical activity status</caption>
+<span><span class="va">sex_counts_display</span><span class="op">$</span><span class="va">Sex</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">sex_counts_display</span><span class="op">$</span><span class="va">Sex</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"male"</span>, <span class="st">"female"</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Male"</span>, <span class="st">"Female"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">sex_counts_display</span><span class="op">$</span><span class="va">PhysActive</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">sex_counts_display</span><span class="op">$</span><span class="va">PhysActive</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"No"</span>, <span class="st">"Yes"</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Inactive"</span>, <span class="st">"Active"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">sex_counts_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"Physical activity status"</span>, <span class="st">"Participants"</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">sex_counts_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-sex-group-counts" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-sex-group-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 9: Participants by sex and physical activity status in the interaction-model sample.
+</figcaption><div aria-describedby="tbl-nhanes-sex-group-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <thead><tr class="header">
 <th style="text-align: left;">Sex</th>
-<th style="text-align: left;">Activity status</th>
+<th style="text-align: left;">Physical activity status</th>
 <th style="text-align: right;">Participants</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">male</td>
-<td style="text-align: left;">No</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Inactive</td>
 <td style="text-align: right;">329</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">female</td>
-<td style="text-align: left;">No</td>
+<td style="text-align: left;">Female</td>
+<td style="text-align: left;">Inactive</td>
 <td style="text-align: right;">416</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">male</td>
-<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Active</td>
 <td style="text-align: right;">607</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">female</td>
-<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Female</td>
+<td style="text-align: left;">Active</td>
 <td style="text-align: right;">518</td>
 </tr>
 </tbody>
 </table>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sex_display</span> <span class="op">&lt;-</span> <span class="va">sex_table</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">sex_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"Estimate (bpm)"</span>, <span class="st">"Standard error"</span>, <span class="st">"95% CI lower"</span>, <span class="st">"95% CI upper"</span>, <span class="st">"P-value"</span>, <span class="st">"Subgroup N"</span>, <span class="st">"Interaction model N"</span><span class="op">)</span></span>
-<span><span class="va">sex_display</span><span class="op">$</span><span class="va">`P-value`</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/formatc.html" class="external-link">formatC</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">sex_display</span><span class="op">$</span><span class="va">`P-value`</span><span class="op">)</span>, format <span class="op">=</span> <span class="st">"e"</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">sex_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span>, caption <span class="op">=</span> <span class="st">"Sex-specific contrasts from the full interaction model"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top" style="width:100%;">
-<caption>Sex-specific contrasts from the full interaction model</caption>
+<span><span class="va">sex_display</span><span class="op">$</span><span class="va">`95% CI`</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"[%.3f, %.3f]"</span>, <span class="va">sex_display</span><span class="op">$</span><span class="va">conf_low</span>, <span class="va">sex_display</span><span class="op">$</span><span class="va">conf_high</span><span class="op">)</span></span>
+<span><span class="va">sex_display</span><span class="op">$</span><span class="va">`P-value`</span> <span class="op">&lt;-</span> <span class="fu">fmt_p</span><span class="op">(</span><span class="va">sex_display</span><span class="op">$</span><span class="va">p_value</span><span class="op">)</span></span>
+<span><span class="va">sex_display</span> <span class="op">&lt;-</span> <span class="va">sex_display</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"estimate"</span>, <span class="st">"se"</span>, <span class="st">"95% CI"</span>, <span class="st">"P-value"</span>, <span class="st">"Subgroup N"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">sex_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"Estimate (bpm)"</span>, <span class="st">"Standard error"</span>, <span class="st">"95% CI"</span>, <span class="st">"P-value"</span>, <span class="st">"Subgroup participants (N)"</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">sex_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-sex-contrasts" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-sex-contrasts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 10: Sex-specific activity contrasts from the full 1,870-participant interaction model. Estimates are linear combinations using the fitted covariance matrix.
+</figcaption><div aria-describedby="tbl-nhanes-sex-contrasts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <colgroup>
-<col style="width: 6%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 8%">
-<col style="width: 10%">
+<col style="width: 7%">
+<col style="width: 16%">
+<col style="width: 16%">
 <col style="width: 19%">
+<col style="width: 10%">
+<col style="width: 29%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Sex</th>
 <th style="text-align: right;">Estimate (bpm)</th>
 <th style="text-align: right;">Standard error</th>
-<th style="text-align: right;">95% CI lower</th>
-<th style="text-align: right;">95% CI upper</th>
+<th style="text-align: left;">95% CI</th>
 <th style="text-align: left;">P-value</th>
-<th style="text-align: right;">Subgroup N</th>
-<th style="text-align: right;">Interaction model N</th>
+<th style="text-align: right;">Subgroup participants (N)</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Male</td>
+<td style="text-align: left;">male</td>
 <td style="text-align: right;">-3.221</td>
 <td style="text-align: right;">0.784</td>
-<td style="text-align: right;">-4.76</td>
-<td style="text-align: right;">-1.683</td>
+<td style="text-align: left;">[-4.760, -1.683]</td>
 <td style="text-align: left;">4.18e-05</td>
 <td style="text-align: right;">936</td>
-<td style="text-align: right;">1870</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Female</td>
+<td style="text-align: left;">female</td>
 <td style="text-align: right;">-2.882</td>
 <td style="text-align: right;">0.754</td>
-<td style="text-align: right;">-4.36</td>
-<td style="text-align: right;">-1.404</td>
+<td style="text-align: left;">[-4.360, -1.404]</td>
 <td style="text-align: left;">1.36e-04</td>
 <td style="text-align: right;">934</td>
-<td style="text-align: right;">1870</td>
 </tr>
 </tbody>
 </table>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">interaction_display</span> <span class="op">&lt;-</span> <span class="va">interaction_result</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">interaction_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Interaction estimate (bpm)"</span>, <span class="st">"95% CI lower"</span>, <span class="st">"95% CI upper"</span>, <span class="st">"P-value"</span>, <span class="st">"Standard error"</span>, <span class="st">"Interaction model N"</span><span class="op">)</span></span>
-<span><span class="va">interaction_display</span><span class="op">$</span><span class="va">`P-value`</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/formatc.html" class="external-link">formatC</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">interaction_display</span><span class="op">$</span><span class="va">`P-value`</span><span class="op">)</span>, format <span class="op">=</span> <span class="st">"e"</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">interaction_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span>, caption <span class="op">=</span> <span class="st">"Sex interaction coefficient"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top">
-<caption>Sex interaction coefficient</caption>
+<span><span class="va">interaction_display</span><span class="op">$</span><span class="va">`95% CI`</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"[%.3f, %.3f]"</span>, <span class="va">interaction_display</span><span class="op">$</span><span class="va">conf_low</span>, <span class="va">interaction_display</span><span class="op">$</span><span class="va">conf_high</span><span class="op">)</span></span>
+<span><span class="va">interaction_display</span><span class="op">$</span><span class="va">`P-value`</span> <span class="op">&lt;-</span> <span class="fu">fmt_p</span><span class="op">(</span><span class="va">interaction_display</span><span class="op">$</span><span class="va">p_value</span><span class="op">)</span></span>
+<span><span class="va">interaction_display</span> <span class="op">&lt;-</span> <span class="va">interaction_display</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"estimate"</span>, <span class="st">"se"</span>, <span class="st">"95% CI"</span>, <span class="st">"P-value"</span>, <span class="st">"n"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">interaction_display</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Interaction coefficient (bpm)"</span>, <span class="st">"Standard error"</span>, <span class="st">"95% CI"</span>, <span class="st">"P-value"</span>, <span class="st">"Full interaction model participants (N)"</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">interaction_display</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-sex-interaction" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-sex-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 11: Female-minus-male interaction coefficient from the full participation model.
+</figcaption><div aria-describedby="tbl-nhanes-sex-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <colgroup>
 <col style="width: 27%">
 <col style="width: 13%">
-<col style="width: 13%">
-<col style="width: 9%">
-<col style="width: 15%">
-<col style="width: 20%">
+<col style="width: 14%">
+<col style="width: 7%">
+<col style="width: 36%">
 </colgroup>
 <thead><tr class="header">
-<th style="text-align: right;">Interaction estimate (bpm)</th>
-<th style="text-align: right;">95% CI lower</th>
-<th style="text-align: right;">95% CI upper</th>
-<th style="text-align: left;">P-value</th>
+<th style="text-align: right;">Interaction coefficient (bpm)</th>
 <th style="text-align: right;">Standard error</th>
-<th style="text-align: right;">Interaction model N</th>
+<th style="text-align: left;">95% CI</th>
+<th style="text-align: left;">P-value</th>
+<th style="text-align: right;">Full interaction model participants (N)</th>
 </tr></thead>
 <tbody><tr class="odd">
 <td style="text-align: right;">0.34</td>
-<td style="text-align: right;">-1.782</td>
-<td style="text-align: right;">2.461</td>
-<td style="text-align: left;">7.53e-01</td>
 <td style="text-align: right;">1.082</td>
+<td style="text-align: left;">[-1.782, 2.461]</td>
+<td style="text-align: left;">0.753</td>
 <td style="text-align: right;">1870</td>
 </tr></tbody>
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sex_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-sex-associations" class="quarto-float quarto-figure quarto-figure-center">
@@ -958,7 +1068,7 @@ Figure 3: Unadjusted mean Pulse by reported activity days per week. Error bars 
 <img src="nhanes-analysis_files/figure-html/fig-sex-associations-1.png" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sex-associations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 4: Adjusted activity-participation association with Pulse within sex; estimates and 95% confidence intervals are contrasts from the full interaction model.
+Figure 4: Adjusted activity-participation associations with measured pulse by sex. Points and 95% confidence intervals are contrasts from the full interaction model.
 </figcaption></figure>
 </div>
 </div>
@@ -966,11 +1076,16 @@ Figure 4: Adjusted activity-participation association with Pulse within sex; es
 </section><section class="level3" data-number="5.5"><h3 data-number="5.5" id="regression-diagnostics">
 <span class="header-section-number">5.5</span> Regression Diagnostics<a class="anchor" aria-label="anchor" href="#regression-diagnostics"></a>
 </h3>
-<p>The diagnostic panels assess residual patterns, distributional departures, scale changes, and influence for the adjusted participation model. They support cautious use of conventional OLS inference, while the observational design and extreme residual tails remain relevant limitations.</p>
+<p>The diagnostic panels assess residual patterns, distributional departures, scale changes, and influence for the adjusted participation model. Labeled observation numbers are row indices in the complete-case sample, not participant IDs. They do not constitute complete verification of the assumptions for the other models.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">oldpar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">m_adj</span>, which <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">oldpar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span>, oma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>,</span>
+<span>              cex <span class="op">=</span> <span class="fl">.82</span>, mgp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.1</span>, <span class="fl">.65</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">m_adj</span>, which <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span>, sub.caption <span class="op">=</span> <span class="st">""</span>, id.n <span class="op">=</span> <span class="fl">3</span>, cex.id <span class="op">=</span> <span class="fl">.42</span>,</span>
+<span>     col <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"indigo"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>     panel <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span><span class="op">)</span> <span class="fu">graphics</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/graphics/panel.smooth.html" class="external-link">panel.smooth</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>,</span>
+<span>       col <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"indigo"</span><span class="op">]</span><span class="op">]</span>, col.smooth <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"terracotta"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>     cook.col <span class="op">=</span> <span class="va">academic_colors</span><span class="op">[[</span><span class="st">"gold"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">oldpar</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-model-diagnostics" class="quarto-float quarto-figure quarto-figure-center">
@@ -978,7 +1093,7 @@ Figure 4: Adjusted activity-participation association with Pulse within sex; es
 <img src="nhanes-analysis_files/figure-html/fig-model-diagnostics-1.png" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-model-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 5: Diagnostic plots for the demographically adjusted participation model: residuals versus fitted, normal Q–Q, scale-location, and Cook’s distance.
+Figure 5: Diagnostic plots for the demographically adjusted participation model: residuals versus fitted, normal Q–Q, scale-location, and Cook’s distance. Labeled observations are complete-case row indices, not participant IDs.
 </figcaption></figure>
 </div>
 </div>
@@ -991,30 +1106,29 @@ Figure 5: Diagnostic plots for the demographically adjusted participation model
 </h3>
 <p>BMI was missing for 9 members of the demographic-model sample (1870 participants), leaving 1861 participants for both BMI sensitivity models. The adjusted activity coefficient changed from -3.034 to -2.624 bpm after adding BMI. This change does not establish a causal role for BMI.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu">regression_display</span><span class="op">(</span><span class="va">bmi_coefficients</span><span class="op">)</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span>, caption <span class="op">=</span> <span class="st">"BMI sensitivity models fit on the same complete-case sample"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top">
-<caption>BMI sensitivity models fit on the same complete-case sample</caption>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu">regression_display</span><span class="op">(</span><span class="va">bmi_coefficients</span><span class="op">)</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-bmi-sensitivity" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-bmi-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 12: Participation coefficients from both models fitted to the same BMI-complete participants.
+</figcaption><div aria-describedby="tbl-nhanes-bmi-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 4%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 7%">
-<col style="width: 15%">
+<col style="width: 30%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 8%">
+<col style="width: 16%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Model</th>
-<th style="text-align: right;">N</th>
+<th style="text-align: right;">N participants</th>
 <th style="text-align: right;">Estimate (bpm)</th>
 <th style="text-align: right;">Standard error</th>
-<th style="text-align: right;">95% CI lower</th>
-<th style="text-align: right;">95% CI upper</th>
 <th style="text-align: left;">P-value</th>
-<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">95% CI</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -1022,23 +1136,22 @@ Figure 5: Diagnostic plots for the demographically adjusted participation model
 <td style="text-align: right;">1861</td>
 <td style="text-align: right;">-3.034</td>
 <td style="text-align: right;">0.545</td>
-<td style="text-align: right;">-4.103</td>
-<td style="text-align: right;">-1.965</td>
 <td style="text-align: left;">2.99e-08</td>
-<td style="text-align: left;">Active vs inactive</td>
+<td style="text-align: left;">[-4.103, -1.965]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">BMI-adjusted model</td>
 <td style="text-align: right;">1861</td>
 <td style="text-align: right;">-2.624</td>
 <td style="text-align: right;">0.535</td>
-<td style="text-align: right;">-3.673</td>
-<td style="text-align: right;">-1.576</td>
 <td style="text-align: left;">9.98e-07</td>
-<td style="text-align: left;">Active vs inactive</td>
+<td style="text-align: left;">[-3.673, -1.576]</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </section><section class="level3" data-number="6.2"><h3 data-number="6.2" id="influence-of-resampling">
@@ -1046,11 +1159,15 @@ Figure 5: Diagnostic plots for the demographically adjusted participation model
 </h3>
 <p>The adjusted point estimate was -3.045 bpm in the unique-ID sample and -2.642 bpm when the original resampled records were retained. Direction was unchanged, but repeated participants violate the ordinary independent-observation assumption. We therefore provide no ordinary OLS interval or P value for the resampled-record estimate.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">resampling</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span>, caption <span class="op">=</span> <span class="st">"Resampling sensitivity: point estimates only; the resampled model N is a record count"</span><span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<table class="table caption-top">
-<caption>Resampling sensitivity: point estimates only; the resampled model N is a record count</caption>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">resampling</span><span class="op">$</span><span class="va">Estimate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">resampling</span><span class="op">$</span><span class="va">Estimate</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">resampling</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+</details><div id="tbl-nhanes-resampling" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nhanes-resampling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 13: Unique-participant and original resampled-record estimates. Record and unique-ID counts are shown; no independent-record confidence interval is reported for the resampled model.
+</figcaption><div aria-describedby="tbl-nhanes-resampling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top">
 <colgroup>
 <col style="width: 50%">
 <col style="width: 9%">
@@ -1060,24 +1177,27 @@ Figure 5: Diagnostic plots for the demographically adjusted participation model
 <thead><tr class="header">
 <th style="text-align: left;">Model</th>
 <th style="text-align: right;">Records</th>
-<th style="text-align: right;">Unique.participant.IDs</th>
-<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Unique participant IDs</th>
+<th style="text-align: left;">Estimate</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Unique-ID adjusted model</td>
 <td style="text-align: right;">1870</td>
 <td style="text-align: right;">1870</td>
-<td style="text-align: right;">-3.045</td>
+<td style="text-align: left;">-3.045</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Original resampled-record adjusted model</td>
 <td style="text-align: right;">2851</td>
 <td style="text-align: right;">1870</td>
-<td style="text-align: right;">-2.642</td>
+<td style="text-align: left;">-2.642</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </section><section class="level3" data-number="6.3"><h3 data-number="6.3" id="alternative-activity-frequency-data">
@@ -1089,7 +1209,7 @@ Figure 5: Diagnostic plots for the demographically adjusted participation model
 </h3>
 <p>Across the displayed specifications, the estimated association remained negative, ranging from -3.164 to -2.624 bpm. The estimates are reasonably consistent in direction, but they do not rule out residual confounding or selection effects.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comparison_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-coefficient-comparison" class="quarto-float quarto-figure quarto-figure-center">
@@ -1127,7 +1247,7 @@ Figure 6: Participation coefficients across model specifications. Error bars sh
 <p>Among adults aged 19–40 in this NHANES teaching sample, physical activity participation was associated with lower measured pulse after demographic adjustment. In the 2009–2010 primary frequency analysis, more reported activity days were also associated with lower measured pulse on average, although the observed group means were not strictly monotonic. The observed associations were directionally similar across the examined sensitivity analyses, but data discrepancies and the cross-sectional design limit interpretation. These results describe associations in the analyzed sample and do not establish that physical activity caused lower pulse.</p>
 </section><section class="level2 unnumbered"><h2 class="unnumbered" id="ai-use-disclosure">AI Use Disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
 </h2>
-<p>ChatGPT web was used during project development for research planning, discussion of statistical methods, explanations of R and NHANES data characteristics, data-quality investigation ideas, interpretation discussions, and report-structure planning. Codex was used for code implementation, debugging, data analysis, testing, visualization, and report integration. In this review phase, Codex was asked to “correct the Table 1 and regression table displays,” “verify the frequency sample counts and affected participant IDs,” “check figure labels and captions,” and “validate the vignette in package build and check.” The student should review the calculations, scientific interpretation, citations, and final submission for accuracy and course-policy compliance.</p>
+<p>ChatGPT web was used during project development for research planning, discussion of statistical methods, explanations of R and NHANES data characteristics, data-quality investigation ideas, interpretation discussions, and report-structure planning. OpenAI Codex was used for code implementation, debugging, analysis execution, tests, visualization, and report integration. In this final audit, Codex was asked to “correct the empty regional stacked bar chart,” “verify all interactive heatmap color values against the source proportions,” and “audit report tables, figures, citations, and website rendering without changing the approved analyses.” This disclosure records AI assistance; the student remains responsible for confirming understanding, accuracy, and course-policy compliance.</p>
 </section><section class="level2 unnumbered"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

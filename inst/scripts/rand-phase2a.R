@@ -1,6 +1,23 @@
 # Phase 2A: prepare and describe the bundled RAND gunleg teaching dataset.
 root <- if (file.exists("DESCRIPTION")) "." else file.path("..", "..")
 source(file.path(root, "R", "rand-analysis.R"))
+academic_colors <- c(cream = "#F4F1DE", terracotta = "#DF7A5E", indigo = "#3C405B",
+                     sage = "#82B29A", gold = "#F2CC8E")
+effect_colors <- c(Permissive = academic_colors[["terracotta"]], Restrictive = academic_colors[["sage"]])
+region_colors <- c(Northeast = academic_colors[["indigo"]], Midwest = academic_colors[["sage"]],
+                   South = academic_colors[["gold"]], West = academic_colors[["terracotta"]])
+academic_theme <- function(base_size = 11) {
+  ggplot2::theme_minimal(base_size = base_size) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid.major = ggplot2::element_line(color = "#E5E5E5", linewidth = .35),
+      panel.grid.minor = ggplot2::element_line(color = "#F0F0F0", linewidth = .25)
+    )
+}
 out_dir <- file.path(root, "results", "phase2a")
 fig_dir <- file.path(out_dir, "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
@@ -61,42 +78,22 @@ write.csv(law_class, file.path(out_dir, "law_class_summary.csv"), row.names = FA
 write.csv(state_summary, file.path(out_dir, "state_summary.csv"), row.names = FALSE)
 write.csv(law_region, file.path(out_dir, "law_class_by_region_summary.csv"), row.names = FALSE)
 
-region_plot_data <- merge(region, as.data.frame(as.table(table(d$Region, d$Effect))),
-                          by.x = "Region", by.y = "Var1", all.x = TRUE)
-names(region_plot_data)[names(region_plot_data) == "Var2"] <- "Effect"
-names(region_plot_data)[names(region_plot_data) == "Freq"] <- "entries"
-region_plot_data$Region <- factor(as.character(region_plot_data$Region), levels = rand_region_levels())
-region_plot_data$Effect <- factor(region_plot_data$Effect, levels = c("Permissive", "Restrictive"))
-region_plot_data$proportion <- ifelse(region_plot_data$total_entries > 0,
-                                      region_plot_data$entries / region_plot_data$total_entries, NA_real_)
-region_plot_data$total_label <- paste0("N=", region_plot_data$total_entries)
-region_colors <- c(Permissive = "#B18A62", Restrictive = "#547A95")
-ggplot2::ggsave(file.path(fig_dir, "regional-effect-proportions.png"),
-  ggplot2::ggplot(region_plot_data, ggplot2::aes(Region, proportion, fill = Effect)) +
-    ggplot2::geom_col(width = .72, color = "white") +
-    ggplot2::geom_text(data = region, ggplot2::aes(x = Region, y = 1.035,
-                    label = paste0("N=", total_entries)), inherit.aes = FALSE, size = 3) +
-    ggplot2::scale_fill_manual(values = region_colors) +
-    ggplot2::scale_y_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1.1)) +
-    ggplot2::labs(title = "Composition of legislative entries by region",
-                  x = NULL, y = "Share of eligible entries", fill = "Recorded effect") +
-    ggplot2::theme_minimal(base_size = 11), width = 8, height = 5, dpi = 160)
+region_plot <- rand_region_composition_plot(d)
+ggplot2::ggsave(file.path(fig_dir, "regional-effect-proportions.png"), region_plot,
+                width = 8, height = 5, dpi = 160)
 
 heat_data <- region_period
 heat_data$restrictive_percent <- 100 * heat_data$restrictive_proportion
 heat_data$cell_label <- ifelse(heat_data$total_entries == 0, "No records",
-                               paste0(round(heat_data$restrictive_percent), "%\nN=", heat_data$total_entries))
-ggplot2::ggsave(file.path(fig_dir, "region-period-restrictive-heatmap.png"),
-  ggplot2::ggplot(heat_data, ggplot2::aes(Period, Region, fill = restrictive_percent)) +
-    ggplot2::geom_tile(color = "white", linewidth = .4) +
-    ggplot2::geom_text(ggplot2::aes(label = cell_label), size = 3) +
-    ggplot2::scale_fill_gradient(low = "#E8EEF1", high = "#315B73", na.value = "#D6D6D6",
-                                 limits = c(0, 100), name = "Restrictive entries (%)") +
-    ggplot2::labs(title = "Restrictive-entry share by region and five-year period",
-                  x = "Effective year period", y = NULL) +
-    ggplot2::theme_minimal(base_size = 11) +
-    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 25, hjust = 1)),
-  width = 9, height = 5, dpi = 160)
+                               paste0(round(heat_data$restrictive_percent), "%\nN=", heat_data$total_entries,
+                                      ifelse(heat_data$total_entries < 20L, "*", "")))
+heat_plot <- rand_region_period_heatmap_plot(d)
+ggplot2::ggsave(file.path(fig_dir, "region-period-restrictive-heatmap.png"), heat_plot,
+                width = 9, height = 5, dpi = 160)
+site_image_dir <- file.path(root, "docs", "images")
+dir.create(site_image_dir, recursive = TRUE, showWarnings = FALSE)
+ggplot2::ggsave(file.path(site_image_dir, "homepage-rand-heatmap.png"), heat_plot,
+                width = 9, height = 5, dpi = 160)
 
 annual_effect <- expand.grid(EffectiveYear = 2000:2024,
                              Effect = c("Permissive", "Restrictive"),
@@ -110,11 +107,11 @@ annual_effect$entries[is.na(annual_effect$entries)] <- 0L
 ggplot2::ggsave(file.path(fig_dir, "annual-entry-counts-by-effect.png"),
   ggplot2::ggplot(annual_effect, ggplot2::aes(EffectiveYear, entries, color = Effect)) +
     ggplot2::geom_line(linewidth = .8) + ggplot2::geom_point(size = 1.5) +
-    ggplot2::scale_color_manual(values = region_colors) +
+    ggplot2::scale_color_manual(values = effect_colors) +
     ggplot2::scale_x_continuous(breaks = seq(2000, 2024, 4)) +
     ggplot2::labs(title = "Annual counts of eligible legislative entries",
                   x = "Effective year", y = "Entry records", color = "Recorded effect") +
-    ggplot2::theme_minimal(base_size = 11), width = 8, height = 5, dpi = 160)
+    academic_theme(), width = 8, height = 5, dpi = 160)
 
 class_long <- rbind(
   data.frame(LawClass = law_class$LawClass, Effect = "Restrictive", entries = law_class$restrictive_entries,
@@ -125,16 +122,24 @@ class_long <- rbind(
 class_long <- class_long[class_long$entries > 0, , drop = FALSE]
 class_long$Effect <- factor(class_long$Effect, levels = c("Permissive", "Restrictive"))
 class_long$proportion <- class_long$entries / class_long$total
+class_long$LawClass_display <- as.character(class_long$LawClass)
+substr(class_long$LawClass_display, 1, 1) <- toupper(substr(class_long$LawClass_display, 1, 1))
+class_long$LawClass_display <- gsub("\\(ccw\\)", "(CCW)", class_long$LawClass_display, ignore.case = TRUE)
+class_totals <- unique(class_long[c("LawClass_display", "total")])
+class_axis_labels <- stats::setNames(paste0(class_totals$LawClass_display, " (N=", class_totals$total, ")"),
+                                     class_totals$LawClass_display)
 ggplot2::ggsave(file.path(fig_dir, "law-class-effect-composition.png"),
-  ggplot2::ggplot(class_long, ggplot2::aes(LawClass, proportion, fill = Effect)) +
+  ggplot2::ggplot(class_long, ggplot2::aes(LawClass_display, proportion, fill = Effect)) +
     ggplot2::geom_col(width = .75) +
-    ggplot2::geom_text(data = unique(class_long[c("LawClass", "total")]),
-      ggplot2::aes(LawClass, 1.03, label = paste0("N=", total)), inherit.aes = FALSE, size = 2.8) +
-    ggplot2::coord_flip() + ggplot2::scale_fill_manual(values = region_colors, name = "Recorded effect") +
-    ggplot2::scale_y_continuous(labels = function(x) paste0(round(100*x), "%"), limits = c(0, 1.1)) +
+    ggplot2::scale_x_discrete(labels = class_axis_labels, drop = FALSE) +
+    ggplot2::scale_fill_manual(values = effect_colors, name = "Recorded effect") +
+    ggplot2::scale_y_continuous(labels = function(x) paste0(round(100*x), "%"), breaks = seq(0, 1, .25),
+                                expand = ggplot2::expansion(mult = c(0, .04))) +
+    ggplot2::coord_flip(ylim = c(0, 1.02), clip = "off") +
     ggplot2::labs(title = "Legislative entry composition by law class",
-                  x = NULL, y = "Share of entries within law class") + ggplot2::theme_minimal(base_size = 10),
-  width = 10, height = 8, dpi = 160)
+                  x = NULL, y = "Share of entries within law class") + academic_theme(10) +
+    ggplot2::theme(plot.margin = ggplot2::margin(8, 12, 8, 8)),
+  width = 11, height = 8, dpi = 160)
 
 state_plot_data <- state_summary[state_summary$total_entries > 0, , drop = FALSE]
 ggplot2::ggsave(file.path(fig_dir, "state-entry-counts-by-region.png"),
@@ -144,12 +149,11 @@ ggplot2::ggsave(file.path(fig_dir, "state-entry-counts-by-region.png"),
     ggplot2::geom_text(ggplot2::aes(label = total_entries), nudge_x = 1.5, size = 2.8,
                        show.legend = FALSE) +
     ggplot2::facet_grid(Region ~ ., scales = "free_y", space = "free_y") +
-    ggplot2::scale_color_manual(values = c(Northeast = "#547A95", Midwest = "#72958D",
-                                           South = "#B18A62", West = "#806B8A")) +
+    ggplot2::scale_color_manual(values = region_colors) +
     ggplot2::labs(title = "Eligible legislative-entry counts by state",
                   x = "Entry records (points labeled with N)", y = NULL, color = "Region") +
-    ggplot2::theme_minimal(base_size = 9) + ggplot2::theme(legend.position = "none"),
-  width = 8, height = 11, dpi = 160)
+    academic_theme(9) + ggplot2::theme(legend.position = "none"),
+  width = 8, height = 12.5, dpi = 160)
 
 region_ordered <- region[order(region$restrictive_proportion), , drop = FALSE]
 low_region <- region_ordered[1, ]

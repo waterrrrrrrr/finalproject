@@ -74,7 +74,7 @@
 
     <section class="level2 unnumbered"><h2 class="unnumbered" id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
 </h2>
-<p>This observational analysis describes 550 firearm legislative-entry records in the bundled RAND-derived <code>gunleg</code> teaching dataset, covering all 50 states and effective years 2000–2024. Overall, 71.6% of eligible entries were coded restrictive. We summarized regional and temporal composition and fit four logistic regression models comparing regional odds with the Midwest. Models 1–3 use state-clustered HC1 standard errors; the law-class-adjusted fourth model uses mean bias reduction after formal separation was detected. The entry-weighted restrictive share was highest in the Northeast (90.5%) and West (82.2%). From 2000–04 to 2005–09, the restrictive share fell in the Midwest (76.5% to 26.7%) and South (78.9% to 31.6%). Northeast shares remained high (85.2%–100.0% across periods), while West shares exceeded 80% in every period from 2010 through 2024. There was no uniform monotonic trend across regions. Findings describe classified entries, not unique laws, current policy stringency, or policy effects; the exact release represented by the local teaching file is unverified.</p>
+<p>This observational analysis describes 550 firearm legislative-entry records in the bundled RAND-derived <code>gunleg</code> teaching dataset, covering all 50 states and effective years 2000–2024. Overall, 71.6% of eligible entries were coded restrictive. We summarized regional and temporal composition and fit four logistic regression models comparing regional odds with the Midwest. Models 1–3 use state-clustered HC1 standard errors; the law-class-adjusted fourth model uses mean bias reduction after formal separation was detected. The entry-weighted restrictive share was highest in the Northeast (90.5%) and West (82.2%). The Northeast and West remained the highest-ranked regions under entry-weighted and equally state-weighted summaries, while South–Midwest ordering was sensitive to weighting and individual state contributions. From 2000–04 to 2005–09, the restrictive share fell in the Midwest (76.5% to 26.7%) and South (78.9% to 31.6%). Northeast shares remained high (85.2%–100.0% across periods), while West shares exceeded 80% in every period from 2010 through 2024. There was no uniform monotonic trend across regions. Findings describe classified entries, not unique laws, current policy stringency, or policy effects; the exact release represented by the local teaching file is unverified.</p>
 </section><section class="level2" data-number="1"><h2 data-number="1" id="motivation-geographic-variation-in-firearm-legislation">
 <span class="header-section-number">1</span> Motivation: Geographic Variation in Firearm Legislation<a class="anchor" aria-label="anchor" href="#motivation-geographic-variation-in-firearm-legislation"></a>
 </h2>
@@ -123,45 +123,45 @@ Table 1: Study variables and operational definitions.
 <div class="cell-output-display">
 <table class="table table table-sm cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Role</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Field</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Definition</th>
+<th data-quarto-table-cell-role="th">Role</th>
+<th data-quarto-table-cell-role="th">Field</th>
+<th data-quarto-table-cell-role="th">Definition</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Outcome</td>
-<td style="text-align: left;">Effect / Restrictive</td>
-<td style="text-align: left;">RAND-coded direction relative to the preceding legal regime; Restrictive = 1, Permissive = 0.</td>
+<td>Outcome</td>
+<td>Effect / Restrictive</td>
+<td>RAND-coded direction relative to the preceding legal regime; Restrictive = 1, Permissive = 0.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Geography</td>
-<td style="text-align: left;">State → Region</td>
-<td style="text-align: left;">State assigned to Northeast, Midwest, South, or West; North Central is labeled Midwest.</td>
+<td>Geography</td>
+<td>State → Region</td>
+<td>State assigned to Northeast, Midwest, South, or West; North Central is labeled Midwest.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Time</td>
-<td style="text-align: left;">Effective.Date.Year</td>
-<td style="text-align: left;">Effective year, restricted to 2000–2024; centered at 2012 in the linear-year model.</td>
+<td>Time</td>
+<td>Effective.Date.Year</td>
+<td>Effective year, restricted to 2000–2024; centered at 2012 in the linear-year model.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Time grouping</td>
-<td style="text-align: left;">Period</td>
-<td style="text-align: left;">Five-year groups: 2000–04, 2005–09, 2010–14, 2015–19, and 2020–24.</td>
+<td>Time grouping</td>
+<td>Period</td>
+<td>Five-year groups: 2000–04, 2005–09, 2010–14, 2015–19, and 2020–24.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Policy category</td>
-<td style="text-align: left;">Law.Class</td>
-<td style="text-align: left;">RAND-coded firearm-law class; included as a categorical covariate only in Model 4.</td>
+<td>Policy category</td>
+<td>Law.Class</td>
+<td>RAND-coded firearm-law class; included as a categorical covariate only in Model 4.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Entry type</td>
-<td style="text-align: left;">Type.of.Change</td>
-<td style="text-align: left;">Implementation, modification, or repeal as recorded in the teaching file.</td>
+<td>Entry type</td>
+<td>Type.of.Change</td>
+<td>Implementation, modification, or repeal as recorded in the teaching file.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Identifier</td>
-<td style="text-align: left;">Law.ID</td>
-<td style="text-align: left;">Database entry identifier used for duplicate-record checks.</td>
+<td>Identifier</td>
+<td>Law.ID</td>
+<td>Database entry identifier used for duplicate-record checks.</td>
 </tr>
 </tbody>
 </table>
@@ -196,30 +196,30 @@ Table 2: Sample selection from the bundled source file.
 <div class="cell-output-display">
 <table class="table table table-sm cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Selection stage</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Records retained</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Records excluded at stage</th>
+<th data-quarto-table-cell-role="th">Selection stage</th>
+<th data-quarto-table-cell-role="th">Records retained</th>
+<th data-quarto-table-cell-role="th">Records excluded at stage</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Source records</td>
-<td style="text-align: right;">1902</td>
-<td style="text-align: right;">0</td>
+<td>Source records</td>
+<td>1902</td>
+<td>0</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">After restricting to the 50 states</td>
-<td style="text-align: right;">1845</td>
-<td style="text-align: right;">57</td>
+<td>After restricting to the 50 states</td>
+<td>1845</td>
+<td>57</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">After restricting effective year to 2000–2024</td>
-<td style="text-align: right;">550</td>
-<td style="text-align: right;">1295</td>
+<td>After restricting effective year to 2000–2024</td>
+<td>550</td>
+<td>1295</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Final records with valid effect, class, and identifier</td>
-<td style="text-align: right;">550</td>
-<td style="text-align: right;">0</td>
+<td>Final records with valid effect, class, and identifier</td>
+<td>550</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
@@ -247,57 +247,57 @@ Table 3: Integrity and coverage checks for the eligible records.
 <div class="cell-output-display">
 <table class="table table table-sm cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Measure</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Result</th>
+<th data-quarto-table-cell-role="th">Measure</th>
+<th data-quarto-table-cell-role="th">Result</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Source records</td>
-<td style="text-align: left;">1902</td>
+<td>Source records</td>
+<td>1902</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Source year range</td>
-<td style="text-align: left;">1813–2025</td>
+<td>Source year range</td>
+<td>1813–2025</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Eligible records</td>
-<td style="text-align: left;">550</td>
+<td>Eligible records</td>
+<td>550</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">States represented / in scope</td>
-<td style="text-align: left;">50 / 50</td>
+<td>States represented / in scope</td>
+<td>50 / 50</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Eligible years</td>
-<td style="text-align: left;">2000–2024</td>
+<td>Eligible years</td>
+<td>2000–2024</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Effect categories</td>
-<td style="text-align: left;">2</td>
+<td>Effect categories</td>
+<td>2</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Law classes</td>
-<td style="text-align: left;">20</td>
+<td>Law classes</td>
+<td>20</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Exact duplicate rows</td>
-<td style="text-align: left;">0</td>
+<td>Exact duplicate rows</td>
+<td>0</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Repeated Law.ID rows</td>
-<td style="text-align: left;">0</td>
+<td>Repeated Law.ID rows</td>
+<td>0</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Repeated state–year–class keys</td>
-<td style="text-align: left;">359</td>
+<td>Repeated state–year–class keys</td>
+<td>359</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Entries in repeated keys</td>
-<td style="text-align: left;">889</td>
+<td>Entries in repeated keys</td>
+<td>889</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Missing core source fields</td>
-<td style="text-align: left;">0</td>
+<td>Missing core source fields</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
@@ -314,7 +314,7 @@ Table 3: Integrity and coverage checks for the eligible records.
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">class_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  `Law class` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">class_summary</span><span class="op">$</span><span class="va">LawClass</span><span class="op">)</span>,</span>
+<span>  `Law class` <span class="op">=</span> <span class="fu">display_law_class</span><span class="op">(</span><span class="va">class_summary</span><span class="op">$</span><span class="va">LawClass</span><span class="op">)</span>,</span>
 <span>  `Total entries` <span class="op">=</span> <span class="va">class_summary</span><span class="op">$</span><span class="va">total_entries</span>,</span>
 <span>  `Restrictive, n` <span class="op">=</span> <span class="va">class_summary</span><span class="op">$</span><span class="va">restrictive_entries</span>,</span>
 <span>  `Permissive, n` <span class="op">=</span> <span class="va">class_summary</span><span class="op">$</span><span class="va">permissive_entries</span>,</span>
@@ -330,173 +330,173 @@ Table 4: RAND-coded effect composition within each law class.
 <div class="cell-output-display">
 <table class="table table table-sm cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Law class</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Total entries</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Restrictive, n</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Permissive, n</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Restrictive, %</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Observed effects</th>
+<th data-quarto-table-cell-role="th">Law class</th>
+<th data-quarto-table-cell-role="th">Total entries</th>
+<th data-quarto-table-cell-role="th">Restrictive, n</th>
+<th data-quarto-table-cell-role="th">Permissive, n</th>
+<th data-quarto-table-cell-role="th">Restrictive, %</th>
+<th data-quarto-table-cell-role="th">Observed effects</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">background checks</td>
-<td style="text-align: right;">63</td>
-<td style="text-align: right;">56</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: left;">88.9%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Background checks</td>
+<td>63</td>
+<td>56</td>
+<td>7</td>
+<td>88.9%</td>
+<td>Both effects</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">carrying a concealed weapon (ccw)</td>
-<td style="text-align: right;">52</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: left;">3.8%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Carrying a concealed weapon (CCW)</td>
+<td>52</td>
+<td>2</td>
+<td>50</td>
+<td>3.8%</td>
+<td>Both effects</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">castle doctrine</td>
-<td style="text-align: right;">36</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">36</td>
-<td style="text-align: left;">0.0%</td>
-<td style="text-align: left;">Permissive only</td>
+<td>Castle doctrine</td>
+<td>36</td>
+<td>0</td>
+<td>36</td>
+<td>0.0%</td>
+<td>Permissive only</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">child access laws</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">100.0%</td>
-<td style="text-align: left;">Restrictive only</td>
+<td>Child access laws</td>
+<td>12</td>
+<td>12</td>
+<td>0</td>
+<td>100.0%</td>
+<td>Restrictive only</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">dealer license</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: left;">42.9%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Dealer license</td>
+<td>7</td>
+<td>3</td>
+<td>4</td>
+<td>42.9%</td>
+<td>Both effects</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">firearm removal at scene of domestic violence</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">100.0%</td>
-<td style="text-align: left;">Restrictive only</td>
+<td>Firearm removal at scene of domestic violence</td>
+<td>20</td>
+<td>20</td>
+<td>0</td>
+<td>100.0%</td>
+<td>Restrictive only</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">firearm sales restrictions</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">92.0%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Firearm sales restrictions</td>
+<td>25</td>
+<td>23</td>
+<td>2</td>
+<td>92.0%</td>
+<td>Both effects</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">firearms in college/university</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: left;">65.2%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Firearms in college/university</td>
+<td>23</td>
+<td>15</td>
+<td>8</td>
+<td>65.2%</td>
+<td>Both effects</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">firearms in K-12 educational settings</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: left;">0.0%</td>
-<td style="text-align: left;">Permissive only</td>
+<td>Firearms in K-12 educational settings</td>
+<td>11</td>
+<td>0</td>
+<td>11</td>
+<td>0.0%</td>
+<td>Permissive only</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">gun trafficking</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">100.0%</td>
-<td style="text-align: left;">Restrictive only</td>
+<td>Gun trafficking</td>
+<td>16</td>
+<td>16</td>
+<td>0</td>
+<td>100.0%</td>
+<td>Restrictive only</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">local laws preempted by state</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: left;">8.7%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Local laws preempted by state</td>
+<td>23</td>
+<td>2</td>
+<td>21</td>
+<td>8.7%</td>
+<td>Both effects</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">minimum age</td>
-<td style="text-align: right;">24</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">95.8%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Minimum age</td>
+<td>24</td>
+<td>23</td>
+<td>1</td>
+<td>95.8%</td>
+<td>Both effects</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">open carry</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: left;">57.1%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Open carry</td>
+<td>7</td>
+<td>4</td>
+<td>3</td>
+<td>57.1%</td>
+<td>Both effects</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">permit to purchase</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: left;">50.0%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Permit to purchase</td>
+<td>8</td>
+<td>4</td>
+<td>4</td>
+<td>50.0%</td>
+<td>Both effects</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">prohibited possessor</td>
-<td style="text-align: right;">145</td>
-<td style="text-align: right;">144</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">99.3%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Prohibited possessor</td>
+<td>145</td>
+<td>144</td>
+<td>1</td>
+<td>99.3%</td>
+<td>Both effects</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">registration</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">66.7%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Registration</td>
+<td>6</td>
+<td>4</td>
+<td>2</td>
+<td>66.7%</td>
+<td>Both effects</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">required reporting of lost or stolen firearms</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">100.0%</td>
-<td style="text-align: left;">Restrictive only</td>
+<td>Required reporting of lost or stolen firearms</td>
+<td>25</td>
+<td>25</td>
+<td>0</td>
+<td>100.0%</td>
+<td>Restrictive only</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">safety training required</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">100.0%</td>
-<td style="text-align: left;">Restrictive only</td>
+<td>Safety training required</td>
+<td>7</td>
+<td>7</td>
+<td>0</td>
+<td>100.0%</td>
+<td>Restrictive only</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">untraceable firearms</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">100.0%</td>
-<td style="text-align: left;">Restrictive only</td>
+<td>Untraceable firearms</td>
+<td>23</td>
+<td>23</td>
+<td>0</td>
+<td>100.0%</td>
+<td>Restrictive only</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">waiting period</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: left;">64.7%</td>
-<td style="text-align: left;">Both effects</td>
+<td>Waiting period</td>
+<td>17</td>
+<td>11</td>
+<td>6</td>
+<td>64.7%</td>
+<td>Both effects</td>
 </tr>
 </tbody>
 </table>
@@ -519,11 +519,11 @@ Table 4: RAND-coded effect composition within each law class.
 </section><section class="level3" data-number="4.2"><h3 data-number="4.2" id="logistic-regression-framework">
 <span class="header-section-number">4.2</span> Logistic Regression Framework<a class="anchor" aria-label="anchor" href="#logistic-regression-framework"></a>
 </h3>
-<p>We fit four prespecified logistic models to the same 550 records. The binary outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math> equals 1 for a restrictive entry. The Midwest is the reference region. Model 1 estimates regional differences without time or law-class adjustment; Model 2 adds centered year, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><msub><mtext mathvariant="normal">EffectiveYear</mtext><mi>i</mi></msub><mo>−</mo><mn>2012</mn></mrow><annotation encoding="application/x-tex">Y_i=\text{EffectiveYear}_i-2012</annotation></semantics></math>; Model 3 uses five-year period indicators, with 2000–04 as reference; Model 4 adds law-class indicators to Model 3 and uses mean bias reduction to address separation. A compact form of the model is</p>
+<p>We fit four logistic regression models to the same 550 records. The binary outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math> equals 1 for a restrictive entry. The Midwest is the reference region. Model 1 estimates regional differences without time or law-class adjustment; Model 2 adds centered year, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><msub><mtext mathvariant="normal">EffectiveYear</mtext><mi>i</mi></msub><mo>−</mo><mn>2012</mn></mrow><annotation encoding="application/x-tex">Y_i=\text{EffectiveYear}_i-2012</annotation></semantics></math>; Model 3 uses five-year period indicators, with 2000–04 as reference; Model 4 adds law-class indicators to Model 3 and uses mean bias reduction to address separation. The original proposal described logistic regression generally; the detailed specifications and separation-aware estimator were developed during the data audit and were not preregistered. A compact form of the model is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>∣</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mrow><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mo>+</mo><msup><mi>𝛄</mi><mi>𝖳</mi></msup><msub><mi>𝐓</mi><mi>i</mi></msub><mo>+</mo><msup><mi>𝛅</mi><mi>𝖳</mi></msup><msub><mi>𝐋</mi><mi>i</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
 \operatorname{logit}\{P(R_i=1\mid X_i)\}=\beta_0+\beta_{r[i]}+\boldsymbol{\gamma}^{\mathsf T}\mathbf{T}_i+\boldsymbol{\delta}^{\mathsf T}\mathbf{L}_i,
 </annotation></semantics></math></p>
-<p>where the time and law-class terms are omitted in models that do not include them. For each non-reference region, the exponentiated coefficient is an odds ratio relative to Midwest, conditional on the included covariates.</p>
+<p>where the time and law-class terms are omitted in models that do not include them. For each non-reference region, the exponentiated coefficient is an odds ratio (OR) relative to Midwest, conditional on the included covariates. We report 95% confidence intervals (CIs) for regression estimates.</p>
 </section><section class="level3" data-number="4.3"><h3 data-number="4.3" id="separation-and-statistical-inference">
 <span class="header-section-number">4.3</span> Separation and Statistical Inference<a class="anchor" aria-label="anchor" href="#separation-and-statistical-inference"></a>
 </h3>
@@ -561,45 +561,45 @@ Table 5: Eligible entries and restrictive shares by region.
 <div class="cell-output-display">
 <table class="table table table-sm cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Region</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Restrictive entries</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Permissive entries</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Total entries</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Restrictive share</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">States represented</th>
+<th data-quarto-table-cell-role="th">Region</th>
+<th data-quarto-table-cell-role="th">Restrictive entries</th>
+<th data-quarto-table-cell-role="th">Permissive entries</th>
+<th data-quarto-table-cell-role="th">Total entries</th>
+<th data-quarto-table-cell-role="th">Restrictive share</th>
+<th data-quarto-table-cell-role="th">States represented</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Northeast</td>
-<td style="text-align: right;">114</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">126</td>
-<td style="text-align: left;">90.5%</td>
-<td style="text-align: right;">9</td>
+<td>Northeast</td>
+<td>114</td>
+<td>12</td>
+<td>126</td>
+<td>90.5%</td>
+<td>9</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Midwest</td>
-<td style="text-align: right;">64</td>
-<td style="text-align: right;">53</td>
-<td style="text-align: right;">117</td>
-<td style="text-align: left;">54.7%</td>
-<td style="text-align: right;">12</td>
+<td>Midwest</td>
+<td>64</td>
+<td>53</td>
+<td>117</td>
+<td>54.7%</td>
+<td>12</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">South</td>
-<td style="text-align: right;">82</td>
-<td style="text-align: right;">62</td>
-<td style="text-align: right;">144</td>
-<td style="text-align: left;">56.9%</td>
-<td style="text-align: right;">16</td>
+<td>South</td>
+<td>82</td>
+<td>62</td>
+<td>144</td>
+<td>56.9%</td>
+<td>16</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">West</td>
-<td style="text-align: right;">134</td>
-<td style="text-align: right;">29</td>
-<td style="text-align: right;">163</td>
-<td style="text-align: left;">82.2%</td>
-<td style="text-align: right;">13</td>
+<td>West</td>
+<td>134</td>
+<td>29</td>
+<td>163</td>
+<td>82.2%</td>
+<td>13</td>
 </tr>
 </tbody>
 </table>
@@ -618,7 +618,7 @@ Table 5: Eligible entries and restrictive shares by region.
 <img src="rand-analysis_files/figure-html/fig-rand-region-1.png" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rand-region-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 1: Entry-weighted composition of eligible legislative records by region. Labels above bars show each regional record count.
+Figure 1: Entry-weighted restrictive and permissive composition of eligible legislative entries by region. Segment labels show within-region percentages; labels above bars show entry totals.
 </figcaption></figure>
 </div>
 </div>
@@ -647,173 +647,173 @@ Table 6: Restrictive and permissive entries by region and five-year period. Ast
 <div class="cell-output-display">
 <table class="table table table-sm cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Region</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Period</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Restrictive, n</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Permissive, n</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Total, n</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Restrictive share</th>
+<th data-quarto-table-cell-role="th">Region</th>
+<th data-quarto-table-cell-role="th">Period</th>
+<th data-quarto-table-cell-role="th">Restrictive, n</th>
+<th data-quarto-table-cell-role="th">Permissive, n</th>
+<th data-quarto-table-cell-role="th">Total, n</th>
+<th data-quarto-table-cell-role="th">Restrictive share</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Northeast</td>
-<td style="text-align: left;">2000–2004</td>
-<td style="text-align: right;">24</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: left;">96.0%</td>
+<td>Northeast</td>
+<td>2000–2004</td>
+<td>24</td>
+<td>1</td>
+<td>25</td>
+<td>96.0%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Midwest</td>
-<td style="text-align: left;">2000–2004</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: left;">76.5%*</td>
+<td>Midwest</td>
+<td>2000–2004</td>
+<td>13</td>
+<td>4</td>
+<td>17</td>
+<td>76.5%*</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">South</td>
-<td style="text-align: left;">2000–2004</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: left;">78.9%*</td>
+<td>South</td>
+<td>2000–2004</td>
+<td>15</td>
+<td>4</td>
+<td>19</td>
+<td>78.9%*</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">West</td>
-<td style="text-align: left;">2000–2004</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: left;">73.9%</td>
+<td>West</td>
+<td>2000–2004</td>
+<td>17</td>
+<td>6</td>
+<td>23</td>
+<td>73.9%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Northeast</td>
-<td style="text-align: left;">2005–2009</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: left;">100.0%*</td>
+<td>Northeast</td>
+<td>2005–2009</td>
+<td>14</td>
+<td>0</td>
+<td>14</td>
+<td>100.0%*</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Midwest</td>
-<td style="text-align: left;">2005–2009</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: left;">26.7%</td>
+<td>Midwest</td>
+<td>2005–2009</td>
+<td>8</td>
+<td>22</td>
+<td>30</td>
+<td>26.7%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">South</td>
-<td style="text-align: left;">2005–2009</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: left;">31.6%*</td>
+<td>South</td>
+<td>2005–2009</td>
+<td>6</td>
+<td>13</td>
+<td>19</td>
+<td>31.6%*</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">West</td>
-<td style="text-align: left;">2005–2009</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: left;">61.5%*</td>
+<td>West</td>
+<td>2005–2009</td>
+<td>8</td>
+<td>5</td>
+<td>13</td>
+<td>61.5%*</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Northeast</td>
-<td style="text-align: left;">2010–2014</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: left;">85.2%</td>
+<td>Northeast</td>
+<td>2010–2014</td>
+<td>23</td>
+<td>4</td>
+<td>27</td>
+<td>85.2%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Midwest</td>
-<td style="text-align: left;">2010–2014</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">26</td>
-<td style="text-align: left;">69.2%</td>
+<td>Midwest</td>
+<td>2010–2014</td>
+<td>18</td>
+<td>8</td>
+<td>26</td>
+<td>69.2%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">South</td>
-<td style="text-align: left;">2010–2014</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">31</td>
-<td style="text-align: left;">58.1%</td>
+<td>South</td>
+<td>2010–2014</td>
+<td>18</td>
+<td>13</td>
+<td>31</td>
+<td>58.1%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">West</td>
-<td style="text-align: left;">2010–2014</td>
-<td style="text-align: right;">34</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">39</td>
-<td style="text-align: left;">87.2%</td>
+<td>West</td>
+<td>2010–2014</td>
+<td>34</td>
+<td>5</td>
+<td>39</td>
+<td>87.2%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Northeast</td>
-<td style="text-align: left;">2015–2019</td>
-<td style="text-align: right;">28</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">31</td>
-<td style="text-align: left;">90.3%</td>
+<td>Northeast</td>
+<td>2015–2019</td>
+<td>28</td>
+<td>3</td>
+<td>31</td>
+<td>90.3%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Midwest</td>
-<td style="text-align: left;">2015–2019</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: left;">52.6%*</td>
+<td>Midwest</td>
+<td>2015–2019</td>
+<td>10</td>
+<td>9</td>
+<td>19</td>
+<td>52.6%*</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">South</td>
-<td style="text-align: left;">2015–2019</td>
-<td style="text-align: right;">28</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: left;">63.6%</td>
+<td>South</td>
+<td>2015–2019</td>
+<td>28</td>
+<td>16</td>
+<td>44</td>
+<td>63.6%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">West</td>
-<td style="text-align: left;">2015–2019</td>
-<td style="text-align: right;">36</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">43</td>
-<td style="text-align: left;">83.7%</td>
+<td>West</td>
+<td>2015–2019</td>
+<td>36</td>
+<td>7</td>
+<td>43</td>
+<td>83.7%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Northeast</td>
-<td style="text-align: left;">2020–2024</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">29</td>
-<td style="text-align: left;">86.2%</td>
+<td>Northeast</td>
+<td>2020–2024</td>
+<td>25</td>
+<td>4</td>
+<td>29</td>
+<td>86.2%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Midwest</td>
-<td style="text-align: left;">2020–2024</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: left;">60.0%</td>
+<td>Midwest</td>
+<td>2020–2024</td>
+<td>15</td>
+<td>10</td>
+<td>25</td>
+<td>60.0%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">South</td>
-<td style="text-align: left;">2020–2024</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">31</td>
-<td style="text-align: left;">48.4%</td>
+<td>South</td>
+<td>2020–2024</td>
+<td>15</td>
+<td>16</td>
+<td>31</td>
+<td>48.4%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">West</td>
-<td style="text-align: left;">2020–2024</td>
-<td style="text-align: right;">39</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">45</td>
-<td style="text-align: left;">86.7%</td>
+<td>West</td>
+<td>2020–2024</td>
+<td>39</td>
+<td>6</td>
+<td>45</td>
+<td>86.7%</td>
 </tr>
 </tbody>
 </table>
@@ -839,37 +839,24 @@ Figure 2: Annual counts of eligible legislative-entry records by RAND-coded eff
 </div>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">heat_plot</span></span></code></pre></div>
-</details><div class="cell-output-display">
-<div id="fig-rand-heatmap-static" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-rand-heatmap-static-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="rand-analysis_files/figure-html/fig-rand-heatmap-static-1.png" width="864">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rand-heatmap-static-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 3: Static fallback: restrictive-entry percentage by region and five-year period. Cell labels show the record count; an asterisk denotes fewer than 20 records.
-</figcaption></figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">interactive_heat</span></span></code></pre></div>
 </details><div id="fig-rand-heatmap-interactive" class="cell-output-display quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-rand-heatmap-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-259e6d4e1999d8d786fa" style="width:864px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-259e6d4e1999d8d786fa">{"x":{"data":[{"x":[1,2,3,4,5],"y":[1,2,3,4],"z":[[0.64426877470355715,0.47552447552447563,0.82517482517482521,0.77801268498942922,0.81818181818181823],[0.71291866028708128,0.066985645933014329,0.42815249266862176,0.50413223140495866,0.29618768328445755],[0.67914438502673791,0,0.58041958041958031,0.35406698564593297,0.45454545454545453],[0.94545454545454544,1,0.79797979797979801,0.86803519061583567,0.81191222570532906]],"text":[["Region: West<br>Period: 2000–2004<br>Restrictive entries: 17<br>Permissive entries: 6<br>Total eligible entries: 23<br>Restrictive percentage: 73.9%","Region: West<br>Period: 2005–2009<br>Restrictive entries: 8<br>Permissive entries: 5<br>Total eligible entries: 13<br>Restrictive percentage: 61.5%<br>Small denominator (N < 20)","Region: West<br>Period: 2010–2014<br>Restrictive entries: 34<br>Permissive entries: 5<br>Total eligible entries: 39<br>Restrictive percentage: 87.2%","Region: West<br>Period: 2015–2019<br>Restrictive entries: 36<br>Permissive entries: 7<br>Total eligible entries: 43<br>Restrictive percentage: 83.7%","Region: West<br>Period: 2020–2024<br>Restrictive entries: 39<br>Permissive entries: 6<br>Total eligible entries: 45<br>Restrictive percentage: 86.7%"],["Region: South<br>Period: 2000–2004<br>Restrictive entries: 15<br>Permissive entries: 4<br>Total eligible entries: 19<br>Restrictive percentage: 78.9%<br>Small denominator (N < 20)","Region: South<br>Period: 2005–2009<br>Restrictive entries: 6<br>Permissive entries: 13<br>Total eligible entries: 19<br>Restrictive percentage: 31.6%<br>Small denominator (N < 20)","Region: South<br>Period: 2010–2014<br>Restrictive entries: 18<br>Permissive entries: 13<br>Total eligible entries: 31<br>Restrictive percentage: 58.1%","Region: South<br>Period: 2015–2019<br>Restrictive entries: 28<br>Permissive entries: 16<br>Total eligible entries: 44<br>Restrictive percentage: 63.6%","Region: South<br>Period: 2020–2024<br>Restrictive entries: 15<br>Permissive entries: 16<br>Total eligible entries: 31<br>Restrictive percentage: 48.4%"],["Region: Midwest<br>Period: 2000–2004<br>Restrictive entries: 13<br>Permissive entries: 4<br>Total eligible entries: 17<br>Restrictive percentage: 76.5%<br>Small denominator (N < 20)","Region: Midwest<br>Period: 2005–2009<br>Restrictive entries: 8<br>Permissive entries: 22<br>Total eligible entries: 30<br>Restrictive percentage: 26.7%","Region: Midwest<br>Period: 2010–2014<br>Restrictive entries: 18<br>Permissive entries: 8<br>Total eligible entries: 26<br>Restrictive percentage: 69.2%","Region: Midwest<br>Period: 2015–2019<br>Restrictive entries: 10<br>Permissive entries: 9<br>Total eligible entries: 19<br>Restrictive percentage: 52.6%<br>Small denominator (N < 20)","Region: Midwest<br>Period: 2020–2024<br>Restrictive entries: 15<br>Permissive entries: 10<br>Total eligible entries: 25<br>Restrictive percentage: 60.0%"],["Region: Northeast<br>Period: 2000–2004<br>Restrictive entries: 24<br>Permissive entries: 1<br>Total eligible entries: 25<br>Restrictive percentage: 96.0%","Region: Northeast<br>Period: 2005–2009<br>Restrictive entries: 14<br>Permissive entries: 0<br>Total eligible entries: 14<br>Restrictive percentage: 100.0%<br>Small denominator (N < 20)","Region: Northeast<br>Period: 2010–2014<br>Restrictive entries: 23<br>Permissive entries: 4<br>Total eligible entries: 27<br>Restrictive percentage: 85.2%","Region: Northeast<br>Period: 2015–2019<br>Restrictive entries: 28<br>Permissive entries: 3<br>Total eligible entries: 31<br>Restrictive percentage: 90.3%","Region: Northeast<br>Period: 2020–2024<br>Restrictive entries: 25<br>Permissive entries: 4<br>Total eligible entries: 29<br>Restrictive percentage: 86.2%"]],"colorscale":[[0,"#B6C4CE"],[0.066985645933014329,"#ADBDC8"],[0.29618768328445755,"#8FA4B2"],[0.35406698564593297,"#879DAD"],[0.42815249266862176,"#7D96A6"],[0.45454545454545453,"#7A93A4"],[0.47552447552447563,"#7791A2"],[0.50413223140495866,"#738D9F"],[0.58041958041958031,"#698598"],[0.64426877470355715,"#617F92"],[0.67914438502673791,"#5D7B8F"],[0.71291866028708128,"#58788C"],[0.77801268498942922,"#507186"],[0.79797979797979801,"#4D6F85"],[0.81191222570532906,"#4B6E83"],[0.81818181818181823,"#4A6D83"],[0.82517482517482521,"#496C82"],[0.86803519061583567,"#43687E"],[0.94545454545454544,"#396078"],[1,"#315B73"]],"type":"heatmap","showscale":false,"autocolorscale":false,"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5],"y":[3,4,2,1,3,4,2,1,3,4,2,1,3,4,2,1,3,4,2,1],"text":["N=17*<br />76%","N=25<br />96%","N=19*<br />79%","N=23<br />74%","N=30<br />27%","N=14*<br />100%","N=19*<br />32%","N=13*<br />62%","N=26<br />69%","N=27<br />85%","N=31<br />58%","N=39<br />87%","N=19*<br />53%","N=31<br />90%","N=44<br />64%","N=43<br />84%","N=25<br />60%","N=29<br />86%","N=31<br />48%","N=45<br />87%"],"hovertext":["Region: Midwest<br>Period: 2000–2004<br>Restrictive entries: 13<br>Permissive entries: 4<br>Total eligible entries: 17<br>Restrictive percentage: 76.5%<br>Small denominator (N < 20)","Region: Northeast<br>Period: 2000–2004<br>Restrictive entries: 24<br>Permissive entries: 1<br>Total eligible entries: 25<br>Restrictive percentage: 96.0%","Region: South<br>Period: 2000–2004<br>Restrictive entries: 15<br>Permissive entries: 4<br>Total eligible entries: 19<br>Restrictive percentage: 78.9%<br>Small denominator (N < 20)","Region: West<br>Period: 2000–2004<br>Restrictive entries: 17<br>Permissive entries: 6<br>Total eligible entries: 23<br>Restrictive percentage: 73.9%","Region: Midwest<br>Period: 2005–2009<br>Restrictive entries: 8<br>Permissive entries: 22<br>Total eligible entries: 30<br>Restrictive percentage: 26.7%","Region: Northeast<br>Period: 2005–2009<br>Restrictive entries: 14<br>Permissive entries: 0<br>Total eligible entries: 14<br>Restrictive percentage: 100.0%<br>Small denominator (N < 20)","Region: South<br>Period: 2005–2009<br>Restrictive entries: 6<br>Permissive entries: 13<br>Total eligible entries: 19<br>Restrictive percentage: 31.6%<br>Small denominator (N < 20)","Region: West<br>Period: 2005–2009<br>Restrictive entries: 8<br>Permissive entries: 5<br>Total eligible entries: 13<br>Restrictive percentage: 61.5%<br>Small denominator (N < 20)","Region: Midwest<br>Period: 2010–2014<br>Restrictive entries: 18<br>Permissive entries: 8<br>Total eligible entries: 26<br>Restrictive percentage: 69.2%","Region: Northeast<br>Period: 2010–2014<br>Restrictive entries: 23<br>Permissive entries: 4<br>Total eligible entries: 27<br>Restrictive percentage: 85.2%","Region: South<br>Period: 2010–2014<br>Restrictive entries: 18<br>Permissive entries: 13<br>Total eligible entries: 31<br>Restrictive percentage: 58.1%","Region: West<br>Period: 2010–2014<br>Restrictive entries: 34<br>Permissive entries: 5<br>Total eligible entries: 39<br>Restrictive percentage: 87.2%","Region: Midwest<br>Period: 2015–2019<br>Restrictive entries: 10<br>Permissive entries: 9<br>Total eligible entries: 19<br>Restrictive percentage: 52.6%<br>Small denominator (N < 20)","Region: Northeast<br>Period: 2015–2019<br>Restrictive entries: 28<br>Permissive entries: 3<br>Total eligible entries: 31<br>Restrictive percentage: 90.3%","Region: South<br>Period: 2015–2019<br>Restrictive entries: 28<br>Permissive entries: 16<br>Total eligible entries: 44<br>Restrictive percentage: 63.6%","Region: West<br>Period: 2015–2019<br>Restrictive entries: 36<br>Permissive entries: 7<br>Total eligible entries: 43<br>Restrictive percentage: 83.7%","Region: Midwest<br>Period: 2020–2024<br>Restrictive entries: 15<br>Permissive entries: 10<br>Total eligible entries: 25<br>Restrictive percentage: 60.0%","Region: Northeast<br>Period: 2020–2024<br>Restrictive entries: 25<br>Permissive entries: 4<br>Total eligible entries: 29<br>Restrictive percentage: 86.2%","Region: South<br>Period: 2020–2024<br>Restrictive entries: 15<br>Permissive entries: 16<br>Total eligible entries: 31<br>Restrictive percentage: 48.4%","Region: West<br>Period: 2020–2024<br>Restrictive entries: 39<br>Permissive entries: 6<br>Total eligible entries: 45<br>Restrictive percentage: 86.7%"],"textfont":{"size":11.716535433070868,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1],"y":[1],"name":"e69cfa2522a78e4616e24a8125f05a88","type":"scatter","mode":"markers","opacity":0,"hoverinfo":"skip","showlegend":false,"marker":{"color":[0,1],"colorscale":[[0,"#E8EEF1"],[0.0033444816053511705,"#E7EDF1"],[0.006688963210702341,"#E7EDF0"],[0.010033444816053512,"#E6ECF0"],[0.013377926421404682,"#E5ECEF"],[0.016722408026755852,"#E5EBEF"],[0.020066889632107024,"#E4EBEE"],[0.023411371237458196,"#E4EAEE"],[0.026755852842809364,"#E3EAED"],[0.030100334448160532,"#E2E9ED"],[0.033444816053511704,"#E2E9ED"],[0.03678929765886288,"#E1E8EC"],[0.040133779264214048,"#E0E8EC"],[0.043478260869565216,"#E0E7EB"],[0.046822742474916391,"#DFE7EB"],[0.05016722408026756,"#DFE6EA"],[0.053511705685618728,"#DEE6EA"],[0.056856187290969896,"#DDE5E9"],[0.060200668896321065,"#DDE4E9"],[0.06354515050167224,"#DCE4E9"],[0.066889632107023408,"#DBE3E8"],[0.070234113712374577,"#DBE3E8"],[0.073578595317725759,"#DAE2E7"],[0.076923076923076927,"#D9E2E7"],[0.080267558528428096,"#D9E1E6"],[0.083612040133779264,"#D8E1E6"],[0.086956521739130432,"#D8E0E5"],[0.090301003344481601,"#D7E0E5"],[0.093645484949832783,"#D6DFE5"],[0.096989966555183937,"#D6DFE4"],[0.10033444816053512,"#D5DEE4"],[0.10367892976588627,"#D4DEE3"],[0.10702341137123746,"#D4DDE3"],[0.11036789297658864,"#D3DDE2"],[0.11371237458193979,"#D3DCE2"],[0.11705685618729098,"#D2DCE1"],[0.12040133779264213,"#D1DBE1"],[0.12374581939799331,"#D1DBE1"],[0.12709030100334448,"#D0DAE0"],[0.13043478260869565,"#CFD9E0"],[0.13377926421404682,"#CFD9DF"],[0.13712374581939801,"#CED8DF"],[0.14046822742474915,"#CED8DE"],[0.14381270903010035,"#CDD7DE"],[0.14715719063545152,"#CCD7DE"],[0.15050167224080269,"#CCD6DD"],[0.15384615384615385,"#CBD6DD"],[0.15719063545150502,"#CAD5DC"],[0.16053511705685619,"#CAD5DC"],[0.16387959866220736,"#C9D4DB"],[0.16722408026755853,"#C9D4DB"],[0.1705685618729097,"#C8D3DA"],[0.17391304347826086,"#C7D3DA"],[0.17725752508361203,"#C7D2DA"],[0.1806020066889632,"#C6D2D9"],[0.1839464882943144,"#C6D1D9"],[0.18729096989966557,"#C5D1D8"],[0.19063545150501671,"#C4D0D8"],[0.19397993311036787,"#C4D0D7"],[0.19732441471571907,"#C3CFD7"],[0.20066889632107024,"#C2CFD7"],[0.20401337792642141,"#C2CED6"],[0.20735785953177255,"#C1CED6"],[0.21070234113712374,"#C1CDD5"],[0.21404682274247491,"#C0CDD5"],[0.21739130434782608,"#BFCCD4"],[0.22073578595317728,"#BFCBD4"],[0.22408026755852842,"#BECBD3"],[0.22742474916387959,"#BDCAD3"],[0.23076923076923075,"#BDCAD3"],[0.23411371237458195,"#BCC9D2"],[0.23745819397993312,"#BCC9D2"],[0.24080267558528426,"#BBC8D1"],[0.24414715719063543,"#BAC8D1"],[0.24749163879598662,"#BAC7D0"],[0.25083612040133779,"#B9C7D0"],[0.25418060200668896,"#B9C6D0"],[0.25752508361204013,"#B8C6CF"],[0.2608695652173913,"#B7C5CF"],[0.26421404682274247,"#B7C5CE"],[0.26755852842809363,"#B6C4CE"],[0.2709030100334448,"#B5C4CD"],[0.27424749163879603,"#B5C3CD"],[0.27759197324414714,"#B4C3CD"],[0.28093645484949831,"#B4C2CC"],[0.28428093645484948,"#B3C2CC"],[0.2876254180602007,"#B2C1CB"],[0.29096989966555187,"#B2C1CB"],[0.29431438127090304,"#B1C0CA"],[0.29765886287625415,"#B1C0CA"],[0.30100334448160537,"#B0BFC9"],[0.30434782608695654,"#AFBFC9"],[0.30769230769230771,"#AFBEC9"],[0.31103678929765888,"#AEBEC8"],[0.31438127090301005,"#ADBDC8"],[0.31772575250836121,"#ADBDC7"],[0.32107023411371238,"#ACBCC7"],[0.32441471571906355,"#ACBCC6"],[0.32775919732441472,"#ABBBC6"],[0.33110367892976589,"#AABBC6"],[0.33444816053511706,"#AABAC5"],[0.33779264214046828,"#A9BAC5"],[0.34113712374581939,"#A9B9C4"],[0.34448160535117056,"#A8B9C4"],[0.34782608695652173,"#A7B8C3"],[0.3511705685618729,"#A7B8C3"],[0.35451505016722407,"#A6B7C3"],[0.35785953177257523,"#A6B7C2"],[0.3612040133779264,"#A5B6C2"],[0.36454849498327763,"#A4B6C1"],[0.3678929765886288,"#A4B5C1"],[0.37123745819397996,"#A3B5C0"],[0.37458193979933113,"#A3B4C0"],[0.37792642140468224,"#A2B4C0"],[0.38127090301003341,"#A1B3BF"],[0.38461538461538458,"#A1B3BF"],[0.38795986622073575,"#A0B2BE"],[0.39130434782608697,"#9FB2BE"],[0.39464882943143814,"#9FB1BD"],[0.39799331103678931,"#9EB1BD"],[0.40133779264214048,"#9EB0BD"],[0.40468227424749165,"#9DB0BC"],[0.40802675585284282,"#9CAFBC"],[0.41137123745819393,"#9CAFBB"],[0.4147157190635451,"#9BAEBB"],[0.41806020066889632,"#9BAEBA"],[0.42140468227424749,"#9AADBA"],[0.42474916387959866,"#99ADBA"],[0.42809364548494983,"#99ACB9"],[0.43143812709030099,"#98ACB9"],[0.43478260869565216,"#98ABB8"],[0.43812709030100339,"#97ABB8"],[0.44147157190635455,"#96AAB7"],[0.44481605351170572,"#96AAB7"],[0.44816053511705684,"#95A9B7"],[0.451505016722408,"#95A9B6"],[0.45484949832775917,"#94A8B6"],[0.45819397993311034,"#93A8B5"],[0.46153846153846151,"#93A7B5"],[0.46488294314381273,"#92A7B5"],[0.4682274247491639,"#92A6B4"],[0.47157190635451507,"#91A6B4"],[0.47491638795986624,"#90A5B3"],[0.47826086956521741,"#90A5B3"],[0.48160535117056852,"#8FA4B2"],[0.48494983277591969,"#8FA4B2"],[0.48829431438127086,"#8EA3B2"],[0.49163879598662208,"#8DA3B1"],[0.49498327759197325,"#8DA2B1"],[0.49832775919732442,"#8CA2B0"],[0.50167224080267558,"#8CA1B0"],[0.50501672240802675,"#8BA1AF"],[0.50836120401337792,"#8AA0AF"],[0.51170568561872909,"#8AA0AF"],[0.51505016722408026,"#899FAE"],[0.51839464882943143,"#899FAE"],[0.52173913043478259,"#889EAD"],[0.52508361204013376,"#879EAD"],[0.52842809364548493,"#879DAC"],[0.5317725752508361,"#869DAC"],[0.53511705685618727,"#869CAC"],[0.53846153846153844,"#859CAB"],[0.5418060200668896,"#849BAB"],[0.54515050167224077,"#849BAA"],[0.54849498327759205,"#839AAA"],[0.55183946488294322,"#839AAA"],[0.55518394648829428,"#8299A9"],[0.55852842809364545,"#8199A9"],[0.56187290969899661,"#8198A8"],[0.56521739130434778,"#8098A8"],[0.56856187290969895,"#8097A7"],[0.57190635451505012,"#7F97A7"],[0.5752508361204014,"#7E96A7"],[0.57859531772575257,"#7E96A6"],[0.58193979933110374,"#7D95A6"],[0.5852842809364549,"#7D95A5"],[0.58862876254180607,"#7C94A5"],[0.59197324414715713,"#7B94A5"],[0.5953177257525083,"#7B93A4"],[0.59866220735785947,"#7A93A4"],[0.60200668896321075,"#7A92A3"],[0.60535117056856191,"#7992A3"],[0.60869565217391308,"#7891A2"],[0.61204013377926425,"#7891A2"],[0.61538461538461542,"#7791A2"],[0.61872909698996659,"#7790A1"],[0.62207357859531776,"#7690A1"],[0.62541806020066881,"#758FA0"],[0.62876254180602009,"#758FA0"],[0.63210702341137126,"#748EA0"],[0.63545150501672243,"#748E9F"],[0.6387959866220736,"#738D9F"],[0.64214046822742477,"#728D9E"],[0.64548494983277593,"#728C9E"],[0.6488294314381271,"#718C9D"],[0.65217391304347827,"#718B9D"],[0.65551839464882944,"#708B9D"],[0.65886287625418061,"#6F8A9C"],[0.66220735785953178,"#6F8A9C"],[0.66555183946488294,"#6E899B"],[0.66889632107023411,"#6E899B"],[0.67224080267558539,"#6D889B"],[0.67558528428093656,"#6C889A"],[0.67892976588628751,"#6C879A"],[0.68227424749163879,"#6B8799"],[0.68561872909698995,"#6B8699"],[0.68896321070234112,"#6A8698"],[0.69230769230769229,"#698598"],[0.69565217391304346,"#698598"],[0.69899665551839463,"#688597"],[0.7023411371237458,"#688497"],[0.70568561872909696,"#678496"],[0.70903010033444813,"#678396"],[0.7123745819397993,"#668396"],[0.71571906354515047,"#658295"],[0.71906354515050164,"#658295"],[0.72240802675585281,"#648194"],[0.72575250836120409,"#648194"],[0.72909698996655525,"#638094"],[0.73244147157190642,"#628093"],[0.73578595317725759,"#627F93"],[0.73913043478260876,"#617F92"],[0.74247491638795993,"#617E92"],[0.7458193979933111,"#607E92"],[0.74916387959866226,"#5F7D91"],[0.75250836120401332,"#5F7D91"],[0.75585284280936449,"#5E7C90"],[0.75919732441471566,"#5E7C90"],[0.76254180602006683,"#5D7C8F"],[0.76588628762541799,"#5C7B8F"],[0.76923076923076916,"#5C7B8F"],[0.77257525083612033,"#5B7A8E"],[0.7759197324414715,"#5B7A8E"],[0.77926421404682278,"#5A798D"],[0.78260869565217395,"#59798D"],[0.78595317725752512,"#59788D"],[0.78929765886287628,"#58788C"],[0.79264214046822745,"#58778C"],[0.79598662207357862,"#57778B"],[0.79933110367892979,"#56768B"],[0.80267558528428096,"#56768B"],[0.80602006688963213,"#55758A"],[0.80936454849498329,"#55758A"],[0.81270903010033446,"#547589"],[0.81605351170568563,"#537489"],[0.81939799331103691,"#537489"],[0.82274247491638786,"#527388"],[0.82608695652173902,"#527388"],[0.82943143812709019,"#517287"],[0.83277591973244147,"#507287"],[0.83612040133779264,"#507187"],[0.83946488294314381,"#4F7186"],[0.84280936454849498,"#4F7086"],[0.84615384615384615,"#4E7085"],[0.84949832775919731,"#4D6F85"],[0.85284280936454848,"#4D6F85"],[0.85618729096989965,"#4C6E84"],[0.85953177257525082,"#4B6E84"],[0.86287625418060199,"#4B6E83"],[0.86622073578595316,"#4A6D83"],[0.86956521739130432,"#4A6D83"],[0.8729096989966556,"#496C82"],[0.87625418060200677,"#486C82"],[0.87959866220735794,"#486B81"],[0.88294314381270911,"#476B81"],[0.88628762541806028,"#476A81"],[0.88963210702341144,"#466A80"],[0.8929765886287625,"#456980"],[0.89632107023411367,"#45697F"],[0.89966555183946484,"#44697F"],[0.90301003344481601,"#44687F"],[0.90635451505016718,"#43687E"],[0.90969899665551834,"#42677E"],[0.91304347826086951,"#42677D"],[0.91638795986622068,"#41667D"],[0.91973244147157185,"#40667D"],[0.92307692307692302,"#40657C"],[0.9264214046822743,"#3F657C"],[0.92976588628762546,"#3F647B"],[0.93311036789297663,"#3E647B"],[0.9364548494983278,"#3D647B"],[0.93979933110367897,"#3D637A"],[0.94314381270903014,"#3C637A"],[0.94648829431438131,"#3B6279"],[0.94983277591973247,"#3B6279"],[0.95317725752508364,"#3A6179"],[0.95652173913043481,"#396178"],[0.95986622073578598,"#396078"],[0.96321070234113704,"#386077"],[0.96655518394648821,"#385F77"],[0.96989966555183937,"#375F77"],[0.97324414715719054,"#365F76"],[0.97658862876254171,"#365E76"],[0.97993311036789299,"#355E75"],[0.98327759197324416,"#345D75"],[0.98662207357859533,"#345D75"],[0.98996655518394649,"#335C74"],[0.99331103678929766,"#325C74"],[0.99665551839464883,"#325B73"],[1,"#315B73"]],"colorbar":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"thickness":23.039999999999996,"title":"Restrictive entries (%)","titlefont":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"tickmode":"array","ticktext":["0","25","50","75","100"],"tickvals":[0.0016666666666666668,0.2508333333333333,0.49999999999999994,0.74916666666666665,0.99833333333333329],"tickfont":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"ticklen":2,"len":0.5}},"xaxis":"x","yaxis":"y","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":59.697765397692478,"l":63.561643835616451},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,5.5999999999999996],"tickmode":"array","ticktext":["2000–2004","2005–2009","2010–2014","2015–2019","2020–2024"],"tickvals":[1,2,3,4,5],"categoryorder":"array","categoryarray":["2000–2004","2005–2009","2010–2014","2015–2019","2020–2024"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-20,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"Effective-year period","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,4.5999999999999996],"tickmode":"array","ticktext":["West","South","Midwest","Northeast"],"tickvals":[1,2,3,4],"categoryorder":"array","categoryarray":["West","South","Midwest","Northeast"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"Restrictive entries (%)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"180cc2df97dcd":{"x":{},"y":{},"fill":{},"text":{},"type":"heatmap"},"180cc56b2354f":{"x":{},"y":{},"fill":{},"text":{},"label":{}}},"cur_data":"180cc2df97dcd","visdat":{"180cc2df97dcd":["function (y) ","x"],"180cc56b2354f":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-d35b80849c012a176cb3" style="width:864px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-d35b80849c012a176cb3">{"x":{"visdat":{"147692514b84b":["function () ","plotlyVisDat"]},"cur_data":"147692514b84b","attrs":{"147692514b84b":{"x":["2000–2004","2005–2009","2010–2014","2015–2019","2020–2024"],"y":[1,2,3,4],"z":[[0.95999999999999996,1,0.85185185185185186,0.90322580645161288,0.86206896551724133],[0.76470588235294112,0.26666666666666666,0.69230769230769229,0.52631578947368418,0.59999999999999998],[0.78947368421052633,0.31578947368421051,0.58064516129032262,0.63636363636363635,0.4838709677419355],[0.73913043478260865,0.61538461538461542,0.87179487179487181,0.83720930232558144,0.8666666666666667]],"text":[["Region: Northeast<br>Period: 2000–2004<br>Restrictive entries: 24<br>Permissive entries: 1<br>Total eligible entries: 25<br>Restrictive percentage: 96.0%","Region: Northeast<br>Period: 2005–2009<br>Restrictive entries: 14<br>Permissive entries: 0<br>Total eligible entries: 14<br>Restrictive percentage: 100.0%<br>Small denominator (N < 20)","Region: Northeast<br>Period: 2010–2014<br>Restrictive entries: 23<br>Permissive entries: 4<br>Total eligible entries: 27<br>Restrictive percentage: 85.2%","Region: Northeast<br>Period: 2015–2019<br>Restrictive entries: 28<br>Permissive entries: 3<br>Total eligible entries: 31<br>Restrictive percentage: 90.3%","Region: Northeast<br>Period: 2020–2024<br>Restrictive entries: 25<br>Permissive entries: 4<br>Total eligible entries: 29<br>Restrictive percentage: 86.2%"],["Region: Midwest<br>Period: 2000–2004<br>Restrictive entries: 13<br>Permissive entries: 4<br>Total eligible entries: 17<br>Restrictive percentage: 76.5%<br>Small denominator (N < 20)","Region: Midwest<br>Period: 2005–2009<br>Restrictive entries: 8<br>Permissive entries: 22<br>Total eligible entries: 30<br>Restrictive percentage: 26.7%","Region: Midwest<br>Period: 2010–2014<br>Restrictive entries: 18<br>Permissive entries: 8<br>Total eligible entries: 26<br>Restrictive percentage: 69.2%","Region: Midwest<br>Period: 2015–2019<br>Restrictive entries: 10<br>Permissive entries: 9<br>Total eligible entries: 19<br>Restrictive percentage: 52.6%<br>Small denominator (N < 20)","Region: Midwest<br>Period: 2020–2024<br>Restrictive entries: 15<br>Permissive entries: 10<br>Total eligible entries: 25<br>Restrictive percentage: 60.0%"],["Region: South<br>Period: 2000–2004<br>Restrictive entries: 15<br>Permissive entries: 4<br>Total eligible entries: 19<br>Restrictive percentage: 78.9%<br>Small denominator (N < 20)","Region: South<br>Period: 2005–2009<br>Restrictive entries: 6<br>Permissive entries: 13<br>Total eligible entries: 19<br>Restrictive percentage: 31.6%<br>Small denominator (N < 20)","Region: South<br>Period: 2010–2014<br>Restrictive entries: 18<br>Permissive entries: 13<br>Total eligible entries: 31<br>Restrictive percentage: 58.1%","Region: South<br>Period: 2015–2019<br>Restrictive entries: 28<br>Permissive entries: 16<br>Total eligible entries: 44<br>Restrictive percentage: 63.6%","Region: South<br>Period: 2020–2024<br>Restrictive entries: 15<br>Permissive entries: 16<br>Total eligible entries: 31<br>Restrictive percentage: 48.4%"],["Region: West<br>Period: 2000–2004<br>Restrictive entries: 17<br>Permissive entries: 6<br>Total eligible entries: 23<br>Restrictive percentage: 73.9%","Region: West<br>Period: 2005–2009<br>Restrictive entries: 8<br>Permissive entries: 5<br>Total eligible entries: 13<br>Restrictive percentage: 61.5%<br>Small denominator (N < 20)","Region: West<br>Period: 2010–2014<br>Restrictive entries: 34<br>Permissive entries: 5<br>Total eligible entries: 39<br>Restrictive percentage: 87.2%","Region: West<br>Period: 2015–2019<br>Restrictive entries: 36<br>Permissive entries: 7<br>Total eligible entries: 43<br>Restrictive percentage: 83.7%","Region: West<br>Period: 2020–2024<br>Restrictive entries: 39<br>Permissive entries: 6<br>Total eligible entries: 45<br>Restrictive percentage: 86.7%"]],"colorscale":[[0,"#F4F1DE"],[0.25,"#DCE8D8"],[0.5,"#B7D5C2"],[0.75,"#82B29A"],[1,"#56866E"]],"zmin":0,"zmax":1,"hoverongaps":false,"hovertemplate":"%{text}<extra><\/extra>","colorbar":{"title":"Restrictive share","tickmode":"array","tickvals":[0,0.20000000000000001,0.40000000000000002,0.60000000000000009,0.80000000000000004,1],"ticktext":["0%","20%","40%","60%","80%","100%"]},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"heatmap"}},"layout":{"margin":{"b":85,"l":105,"t":20,"r":25},"xaxis":{"domain":[0,1],"automargin":true,"title":"Effective-year period","categoryorder":"array","categoryarray":["2000–2004","2005–2009","2010–2014","2015–2019","2020–2024"],"tickangle":-25,"showgrid":false,"zeroline":false},"yaxis":{"domain":[0,1],"automargin":true,"title":"","tickmode":"array","tickvals":[1,2,3,4],"ticktext":["Northeast","Midwest","South","West"],"autorange":"reversed","showgrid":false,"zeroline":false},"annotations":[{"x":"2000–2004","y":1,"text":"<b>96%<\/b><br><span style='font-size:10px'>N=25<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#FFFFFF"}},{"x":"2005–2009","y":1,"text":"<b>100%<\/b><br><span style='font-size:10px'>N=14*<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#FFFFFF"}},{"x":"2010–2014","y":1,"text":"<b>85%<\/b><br><span style='font-size:10px'>N=27<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2015–2019","y":1,"text":"<b>90%<\/b><br><span style='font-size:10px'>N=31<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2020–2024","y":1,"text":"<b>86%<\/b><br><span style='font-size:10px'>N=29<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2000–2004","y":2,"text":"<b>76%<\/b><br><span style='font-size:10px'>N=17*<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2005–2009","y":2,"text":"<b>27%<\/b><br><span style='font-size:10px'>N=30<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2010–2014","y":2,"text":"<b>69%<\/b><br><span style='font-size:10px'>N=26<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2015–2019","y":2,"text":"<b>53%<\/b><br><span style='font-size:10px'>N=19*<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2020–2024","y":2,"text":"<b>60%<\/b><br><span style='font-size:10px'>N=25<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2000–2004","y":3,"text":"<b>79%<\/b><br><span style='font-size:10px'>N=19*<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2005–2009","y":3,"text":"<b>32%<\/b><br><span style='font-size:10px'>N=19*<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2010–2014","y":3,"text":"<b>58%<\/b><br><span style='font-size:10px'>N=31<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2015–2019","y":3,"text":"<b>64%<\/b><br><span style='font-size:10px'>N=44<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2020–2024","y":3,"text":"<b>48%<\/b><br><span style='font-size:10px'>N=31<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2000–2004","y":4,"text":"<b>74%<\/b><br><span style='font-size:10px'>N=23<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2005–2009","y":4,"text":"<b>62%<\/b><br><span style='font-size:10px'>N=13*<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2010–2014","y":4,"text":"<b>87%<\/b><br><span style='font-size:10px'>N=39<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2015–2019","y":4,"text":"<b>84%<\/b><br><span style='font-size:10px'>N=43<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}},{"x":"2020–2024","y":4,"text":"<b>87%<\/b><br><span style='font-size:10px'>N=45<\/span>","showarrow":false,"xref":"x","yref":"y","captureevents":false,"font":{"size":13,"color":"#252525"}}],"hovermode":"closest","plot_bgcolor":"white","paper_bgcolor":"white","scene":{"zaxis":{"title":[]}},"showlegend":false,"legend":{"yanchor":"top","y":0.5}},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"colorbar":{"title":"Restrictive share","ticklen":2,"tickmode":"array","tickvals":[0,0.20000000000000001,0.40000000000000002,0.60000000000000009,0.80000000000000004,1],"ticktext":["0%","20%","40%","60%","80%","100%"],"len":0.5,"lenmode":"fraction","y":1,"yanchor":"top"},"colorscale":[[0,"#F4F1DE"],[0.25,"#DCE8D8"],[0.5,"#B7D5C2"],[0.75,"#82B29A"],[1,"#56866E"]],"showscale":true,"x":["2000–2004","2005–2009","2010–2014","2015–2019","2020–2024"],"y":[1,2,3,4],"z":[[0.95999999999999996,1,0.85185185185185186,0.90322580645161288,0.86206896551724133],[0.76470588235294112,0.26666666666666666,0.69230769230769229,0.52631578947368418,0.59999999999999998],[0.78947368421052633,0.31578947368421051,0.58064516129032262,0.63636363636363635,0.4838709677419355],[0.73913043478260865,0.61538461538461542,0.87179487179487181,0.83720930232558144,0.8666666666666667]],"text":[["Region: Northeast<br>Period: 2000–2004<br>Restrictive entries: 24<br>Permissive entries: 1<br>Total eligible entries: 25<br>Restrictive percentage: 96.0%","Region: Northeast<br>Period: 2005–2009<br>Restrictive entries: 14<br>Permissive entries: 0<br>Total eligible entries: 14<br>Restrictive percentage: 100.0%<br>Small denominator (N < 20)","Region: Northeast<br>Period: 2010–2014<br>Restrictive entries: 23<br>Permissive entries: 4<br>Total eligible entries: 27<br>Restrictive percentage: 85.2%","Region: Northeast<br>Period: 2015–2019<br>Restrictive entries: 28<br>Permissive entries: 3<br>Total eligible entries: 31<br>Restrictive percentage: 90.3%","Region: Northeast<br>Period: 2020–2024<br>Restrictive entries: 25<br>Permissive entries: 4<br>Total eligible entries: 29<br>Restrictive percentage: 86.2%"],["Region: Midwest<br>Period: 2000–2004<br>Restrictive entries: 13<br>Permissive entries: 4<br>Total eligible entries: 17<br>Restrictive percentage: 76.5%<br>Small denominator (N < 20)","Region: Midwest<br>Period: 2005–2009<br>Restrictive entries: 8<br>Permissive entries: 22<br>Total eligible entries: 30<br>Restrictive percentage: 26.7%","Region: Midwest<br>Period: 2010–2014<br>Restrictive entries: 18<br>Permissive entries: 8<br>Total eligible entries: 26<br>Restrictive percentage: 69.2%","Region: Midwest<br>Period: 2015–2019<br>Restrictive entries: 10<br>Permissive entries: 9<br>Total eligible entries: 19<br>Restrictive percentage: 52.6%<br>Small denominator (N < 20)","Region: Midwest<br>Period: 2020–2024<br>Restrictive entries: 15<br>Permissive entries: 10<br>Total eligible entries: 25<br>Restrictive percentage: 60.0%"],["Region: South<br>Period: 2000–2004<br>Restrictive entries: 15<br>Permissive entries: 4<br>Total eligible entries: 19<br>Restrictive percentage: 78.9%<br>Small denominator (N < 20)","Region: South<br>Period: 2005–2009<br>Restrictive entries: 6<br>Permissive entries: 13<br>Total eligible entries: 19<br>Restrictive percentage: 31.6%<br>Small denominator (N < 20)","Region: South<br>Period: 2010–2014<br>Restrictive entries: 18<br>Permissive entries: 13<br>Total eligible entries: 31<br>Restrictive percentage: 58.1%","Region: South<br>Period: 2015–2019<br>Restrictive entries: 28<br>Permissive entries: 16<br>Total eligible entries: 44<br>Restrictive percentage: 63.6%","Region: South<br>Period: 2020–2024<br>Restrictive entries: 15<br>Permissive entries: 16<br>Total eligible entries: 31<br>Restrictive percentage: 48.4%"],["Region: West<br>Period: 2000–2004<br>Restrictive entries: 17<br>Permissive entries: 6<br>Total eligible entries: 23<br>Restrictive percentage: 73.9%","Region: West<br>Period: 2005–2009<br>Restrictive entries: 8<br>Permissive entries: 5<br>Total eligible entries: 13<br>Restrictive percentage: 61.5%<br>Small denominator (N < 20)","Region: West<br>Period: 2010–2014<br>Restrictive entries: 34<br>Permissive entries: 5<br>Total eligible entries: 39<br>Restrictive percentage: 87.2%","Region: West<br>Period: 2015–2019<br>Restrictive entries: 36<br>Permissive entries: 7<br>Total eligible entries: 43<br>Restrictive percentage: 83.7%","Region: West<br>Period: 2020–2024<br>Restrictive entries: 39<br>Permissive entries: 6<br>Total eligible entries: 45<br>Restrictive percentage: 86.7%"]],"zmin":0,"zmax":1,"hoverongaps":false,"hovertemplate":"%{text}<extra><\/extra>","type":"heatmap","xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rand-heatmap-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 4: Interactive heatmap of restrictive-entry percentages by region and period. Hover over a cell for restrictive and permissive counts, the denominator, and the percentage; gray cells indicate no records, while zero percent is shown as a valid value. An asterisk identifies cells with fewer than 20 records.
+Figure 3: Interactive heatmap of restrictive-entry percentages by region and period. Labels show the percentage and entry count; hover for both effect counts and the denominator. Gray denotes no records, and an asterisk marks N &lt; 20.
 </figcaption></figure>
 </div>
 </div>
+<p><a href="https://waterrrrrrrr.github.io/finalproject/reference/figures/homepage-rand-heatmap.png">View the static heatmap fallback used on the project homepage</a>.</p>
 </section><section class="level3" data-number="5.3"><h3 data-number="5.3" id="law-class-composition">
 <span class="header-section-number">5.3</span> Law Class Composition<a class="anchor" aria-label="anchor" href="#law-class-composition"></a>
 </h3>
 <p>Most records are restrictive-coded, but that overall composition is not uniform across law classes. In particular, some classes have only restrictive or only permissive records; those cells contribute to the separation described above and make the M4 coefficient estimates less stable. The table and plot display class-specific denominators so that small categories remain visible.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">class_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-rand-class" class="quarto-float quarto-figure quarto-figure-center">
@@ -877,7 +864,7 @@ Figure 4: Interactive heatmap of restrictive-entry percentages by region and pe
 <img src="rand-analysis_files/figure-html/fig-rand-class-1.png" width="960">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rand-class-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 5: Restrictive and permissive record composition within each law class. Class-specific denominators are reported in the adjacent table.
+Figure 4: Restrictive and permissive entry composition within each law class; class denominators are reported in <a href="#tbl-rand-law-classes" class="quarto-xref">Table 4</a>.
 </figcaption></figure>
 </div>
 </div>
@@ -887,154 +874,140 @@ Figure 5: Restrictive and permissive record composition within each law class. 
 </h3>
 <p>The Midwest is the reference in each model. Model 1 compares unadjusted regional odds; Model 2 adjusts for a linear year trend; Model 3 adjusts for period; Model 4 additionally adjusts for law class with mean bias reduction. All four models use the same entries.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  Model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">model_effects</span><span class="op">$</span><span class="va">Model</span><span class="op">)</span>, Region <span class="op">=</span> <span class="va">model_effects</span><span class="op">$</span><span class="va">Region</span>,</span>
-<span>  N <span class="op">=</span> <span class="va">model_effects</span><span class="op">$</span><span class="va">N</span>,</span>
-<span>  `Log odds coefficient` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">log_odds</span><span class="op">)</span>,</span>
-<span>  `Standard error` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">standard_error</span><span class="op">)</span>,</span>
-<span>  `95% CI, log odds` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"(%.3f, %.3f)"</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">log_ci_low</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">log_ci_high</span><span class="op">)</span>,</span>
-<span>  `Odds ratio (95% CI)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.2f (%.2f, %.2f)"</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">odds_ratio</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">or_ci_low</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">or_ci_high</span><span class="op">)</span>,</span>
+<span>  Model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"M"</span>, <span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">model_effects</span><span class="op">$</span><span class="va">Model</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">forms</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, Region <span class="op">=</span> <span class="va">model_effects</span><span class="op">$</span><span class="va">Region</span>,</span>
+<span>  `Eligible entries` <span class="op">=</span> <span class="va">model_effects</span><span class="op">$</span><span class="va">N</span>,</span>
+<span>  `Log OR` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">log_odds</span><span class="op">)</span>,</span>
+<span>  `SE` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">standard_error</span><span class="op">)</span>,</span>
+<span>  `Odds ratio (95% CI)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.2f [%.2f, %.2f]"</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">odds_ratio</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">or_ci_low</span>, <span class="va">model_effects</span><span class="op">$</span><span class="va">or_ci_high</span><span class="op">)</span>,</span>
 <span>  `P-value` <span class="op">=</span> <span class="fu">fmt_p</span><span class="op">(</span><span class="va">model_effects</span><span class="op">$</span><span class="va">p_value</span><span class="op">)</span>,</span>
 <span>  check.names <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu">show_tbl</span><span class="op">(</span><span class="va">model_table</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">show_tbl</span><span class="op">(</span><span class="va">model_table</span>, digits <span class="op">=</span> <span class="fl">3</span>, align <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"l"</span>, <span class="st">"l"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"l"</span>, <span class="st">"r"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </details><div id="tbl-rand-models" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rand-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 7: Regional logistic regression estimates. Models 1–3 use state-clustered HC1 inference with 49 degrees of freedom; Model 4 uses mean-bias-reduced estimates with model-based Wald inference.
+Table 7: Regional logistic regression estimates. M1–M3 use state-clustered HC1 inference with 49 degrees of freedom; M4 uses mean-bias-reduced estimates with model-based Wald inference.
 </figcaption><div aria-describedby="tbl-rand-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table table-sm cell caption-top">
 <thead><tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Model</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Region</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">N</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Log odds coefficient</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Standard error</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">95% CI, log odds</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Eligible entries</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Log OR</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">SE</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Odds ratio (95% CI)</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">P-value</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">P-value</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">M1: Region only</td>
+<td style="text-align: left;">M1</td>
 <td style="text-align: left;">Northeast</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">2.063</td>
-<td style="text-align: left;">0.537</td>
-<td style="text-align: left;">(0.984, 3.141)</td>
-<td style="text-align: left;">7.87 (2.67, 23.14)</td>
-<td style="text-align: left;">3.51e-04</td>
+<td style="text-align: right;">2.063</td>
+<td style="text-align: right;">0.537</td>
+<td style="text-align: left;">7.87 [2.67, 23.14]</td>
+<td style="text-align: right;">3.51e-04</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">M1: Region only</td>
+<td style="text-align: left;">M1</td>
 <td style="text-align: left;">South</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">0.091</td>
-<td style="text-align: left;">0.528</td>
-<td style="text-align: left;">(-0.969, 1.151)</td>
-<td style="text-align: left;">1.10 (0.38, 3.16)</td>
-<td style="text-align: left;">0.864</td>
+<td style="text-align: right;">0.091</td>
+<td style="text-align: right;">0.528</td>
+<td style="text-align: left;">1.10 [0.38, 3.16]</td>
+<td style="text-align: right;">0.864</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">M1: Region only</td>
+<td style="text-align: left;">M1</td>
 <td style="text-align: left;">West</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">1.342</td>
-<td style="text-align: left;">0.558</td>
-<td style="text-align: left;">(0.221, 2.463)</td>
-<td style="text-align: left;">3.83 (1.25, 11.74)</td>
-<td style="text-align: left;">0.020</td>
+<td style="text-align: right;">1.342</td>
+<td style="text-align: right;">0.558</td>
+<td style="text-align: left;">3.83 [1.25, 11.74]</td>
+<td style="text-align: right;">0.020</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">M2: Region + linear year</td>
+<td style="text-align: left;">M2</td>
 <td style="text-align: left;">Northeast</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">2.059</td>
-<td style="text-align: left;">0.536</td>
-<td style="text-align: left;">(0.982, 3.135)</td>
-<td style="text-align: left;">7.84 (2.67, 22.99)</td>
-<td style="text-align: left;">3.49e-04</td>
+<td style="text-align: right;">2.059</td>
+<td style="text-align: right;">0.536</td>
+<td style="text-align: left;">7.84 [2.67, 22.99]</td>
+<td style="text-align: right;">3.49e-04</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">M2: Region + linear year</td>
+<td style="text-align: left;">M2</td>
 <td style="text-align: left;">South</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">0.082</td>
-<td style="text-align: left;">0.525</td>
-<td style="text-align: left;">(-0.973, 1.137)</td>
-<td style="text-align: left;">1.09 (0.38, 3.12)</td>
-<td style="text-align: left;">0.876</td>
+<td style="text-align: right;">0.082</td>
+<td style="text-align: right;">0.525</td>
+<td style="text-align: left;">1.09 [0.38, 3.12]</td>
+<td style="text-align: right;">0.876</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">M2: Region + linear year</td>
+<td style="text-align: left;">M2</td>
 <td style="text-align: left;">West</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">1.329</td>
-<td style="text-align: left;">0.557</td>
-<td style="text-align: left;">(0.209, 2.449)</td>
-<td style="text-align: left;">3.78 (1.23, 11.57)</td>
-<td style="text-align: left;">0.021</td>
+<td style="text-align: right;">1.329</td>
+<td style="text-align: right;">0.557</td>
+<td style="text-align: left;">3.78 [1.23, 11.57]</td>
+<td style="text-align: right;">0.021</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">M3: Region + five-year period</td>
+<td style="text-align: left;">M3</td>
 <td style="text-align: left;">Northeast</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">1.957</td>
-<td style="text-align: left;">0.521</td>
-<td style="text-align: left;">(0.910, 3.005)</td>
-<td style="text-align: left;">7.08 (2.48, 20.18)</td>
-<td style="text-align: left;">4.60e-04</td>
+<td style="text-align: right;">1.957</td>
+<td style="text-align: right;">0.521</td>
+<td style="text-align: left;">7.08 [2.48, 20.18]</td>
+<td style="text-align: right;">4.60e-04</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">M3: Region + five-year period</td>
+<td style="text-align: left;">M3</td>
 <td style="text-align: left;">South</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">-0.036</td>
-<td style="text-align: left;">0.503</td>
-<td style="text-align: left;">(-1.046, 0.974)</td>
-<td style="text-align: left;">0.96 (0.35, 2.65)</td>
-<td style="text-align: left;">0.943</td>
+<td style="text-align: right;">-0.036</td>
+<td style="text-align: right;">0.503</td>
+<td style="text-align: left;">0.96 [0.35, 2.65]</td>
+<td style="text-align: right;">0.943</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">M3: Region + five-year period</td>
+<td style="text-align: left;">M3</td>
 <td style="text-align: left;">West</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">1.198</td>
-<td style="text-align: left;">0.521</td>
-<td style="text-align: left;">(0.152, 2.245)</td>
-<td style="text-align: left;">3.31 (1.16, 9.44)</td>
-<td style="text-align: left;">0.026</td>
+<td style="text-align: right;">1.198</td>
+<td style="text-align: right;">0.521</td>
+<td style="text-align: left;">3.31 [1.16, 9.44]</td>
+<td style="text-align: right;">0.026</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">M4: Region + period + law class (bias-reduced)</td>
+<td style="text-align: left;">M4</td>
 <td style="text-align: left;">Northeast</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">1.588</td>
-<td style="text-align: left;">0.626</td>
-<td style="text-align: left;">(0.362, 2.814)</td>
-<td style="text-align: left;">4.89 (1.44, 16.67)</td>
-<td style="text-align: left;">0.011</td>
+<td style="text-align: right;">1.588</td>
+<td style="text-align: right;">0.626</td>
+<td style="text-align: left;">4.89 [1.44, 16.67]</td>
+<td style="text-align: right;">0.011</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">M4: Region + period + law class (bias-reduced)</td>
+<td style="text-align: left;">M4</td>
 <td style="text-align: left;">South</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">-0.818</td>
-<td style="text-align: left;">0.495</td>
-<td style="text-align: left;">(-1.788, 0.152)</td>
-<td style="text-align: left;">0.44 (0.17, 1.16)</td>
-<td style="text-align: left;">0.099</td>
+<td style="text-align: right;">-0.818</td>
+<td style="text-align: right;">0.495</td>
+<td style="text-align: left;">0.44 [0.17, 1.16]</td>
+<td style="text-align: right;">0.099</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">M4: Region + period + law class (bias-reduced)</td>
+<td style="text-align: left;">M4</td>
 <td style="text-align: left;">West</td>
 <td style="text-align: right;">550</td>
-<td style="text-align: left;">1.195</td>
-<td style="text-align: left;">0.600</td>
-<td style="text-align: left;">(0.019, 2.370)</td>
-<td style="text-align: left;">3.30 (1.02, 10.70)</td>
-<td style="text-align: left;">0.046</td>
+<td style="text-align: right;">1.195</td>
+<td style="text-align: right;">0.600</td>
+<td style="text-align: left;">3.30 [1.02, 10.70]</td>
+<td style="text-align: right;">0.046</td>
 </tr>
 </tbody>
 </table>
@@ -1045,7 +1018,7 @@ Table 7: Regional logistic regression estimates. Models 1–3 use state-cluster
 </div>
 <p>In Model 1, Northeast entries had 7.87 times the restrictive-versus-permissive odds of Midwest entries (95% CI 2.67–23.14). The South estimate was close to the Midwest reference, whereas West entries had higher estimated odds. From Model 3 to Model 4, the Northeast odds ratio attenuated from 7.08 to 4.89; the South estimate shifted from 0.96 to 0.44, showing sensitivity to law-class adjustment; and the West estimate was nearly unchanged (3.31 to 3.30). These changes should not be attributed to confounding alone: odds ratios are non-collapsible, M4 uses a different estimation method, and its model-based inference is not state-clustered. These remain odds comparisons for database entries, not population risks or evaluations of firearm-policy outcomes.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-rand-or" class="quarto-float quarto-figure quarto-figure-center">
@@ -1053,7 +1026,7 @@ Table 7: Regional logistic regression estimates. Models 1–3 use state-cluster
 <img src="rand-analysis_files/figure-html/fig-rand-or-1.png" width="960">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rand-or-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 6: Regional odds ratios relative to the Midwest across the four logistic models. The vertical reference line denotes an odds ratio of 1. Model 4 intervals are model-based Wald intervals and are not state-clustered.
+Figure 5: Regional odds ratios relative to the Midwest across the four logistic models. The vertical reference line denotes an odds ratio of 1. Model 4 intervals are model-based Wald intervals and are not state-clustered.
 </figcaption></figure>
 </div>
 </div>
@@ -1065,63 +1038,63 @@ Figure 6: Regional odds ratios relative to the Midwest across the four logistic
 <span class="header-section-number">6.1</span> Entry-weighted versus State-weighted Estimates<a class="anchor" aria-label="anchor" href="#entry-weighted-versus-state-weighted-estimates"></a>
 </h3>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">weight_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  Region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">weighted</span><span class="op">$</span><span class="va">Region</span><span class="op">)</span>,</span>
 <span>  `States with entries` <span class="op">=</span> <span class="va">weighted</span><span class="op">$</span><span class="va">eligible_states</span>,</span>
 <span>  `Entries` <span class="op">=</span> <span class="va">weighted</span><span class="op">$</span><span class="va">total_entries</span>,</span>
 <span>  `Entry-weighted share` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.1f%%"</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">weighted</span><span class="op">$</span><span class="va">entry_weighted_proportion</span><span class="op">)</span>,</span>
-<span>  `State-weighted share` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.1f%%"</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">weighted</span><span class="op">$</span><span class="va">state_weighted_proportion</span><span class="op">)</span>,</span>
+<span>  `Equally state-weighted share` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.1f%%"</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">weighted</span><span class="op">$</span><span class="va">state_weighted_proportion</span><span class="op">)</span>,</span>
 <span>  `State minus entry (percentage points)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.1f"</span>, <span class="va">weighted</span><span class="op">$</span><span class="va">difference_pp</span><span class="op">)</span>,</span>
 <span>  check.names <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">show_tbl</span><span class="op">(</span><span class="va">weight_table</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 </details><div id="tbl-rand-weighting" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rand-weighting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 8: Regional restrictive shares under entry weighting and equal weighting of states.
+Table 8: Regional restrictive shares under entry weighting and equal weighting of states with eligible entries.
 </figcaption><div aria-describedby="tbl-rand-weighting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table table-sm cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Region</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">States with entries</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Entries</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Entry-weighted share</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">State-weighted share</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">State minus entry (percentage points)</th>
+<th data-quarto-table-cell-role="th">Region</th>
+<th data-quarto-table-cell-role="th">States with entries</th>
+<th data-quarto-table-cell-role="th">Entries</th>
+<th data-quarto-table-cell-role="th">Entry-weighted share</th>
+<th data-quarto-table-cell-role="th">Equally state-weighted share</th>
+<th data-quarto-table-cell-role="th">State minus entry (percentage points)</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Northeast</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">126</td>
-<td style="text-align: left;">90.5%</td>
-<td style="text-align: left;">86.7%</td>
-<td style="text-align: left;">-3.7</td>
+<td>Northeast</td>
+<td>9</td>
+<td>126</td>
+<td>90.5%</td>
+<td>86.7%</td>
+<td>-3.7</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Midwest</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">117</td>
-<td style="text-align: left;">54.7%</td>
-<td style="text-align: left;">47.7%</td>
-<td style="text-align: left;">-7.0</td>
+<td>Midwest</td>
+<td>12</td>
+<td>117</td>
+<td>54.7%</td>
+<td>47.7%</td>
+<td>-7.0</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">South</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">144</td>
-<td style="text-align: left;">56.9%</td>
-<td style="text-align: left;">43.8%</td>
-<td style="text-align: left;">-13.2</td>
+<td>South</td>
+<td>16</td>
+<td>144</td>
+<td>56.9%</td>
+<td>43.8%</td>
+<td>-13.2</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">West</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">163</td>
-<td style="text-align: left;">82.2%</td>
-<td style="text-align: left;">63.9%</td>
-<td style="text-align: left;">-18.3</td>
+<td>West</td>
+<td>13</td>
+<td>163</td>
+<td>82.2%</td>
+<td>63.9%</td>
+<td>-18.3</td>
 </tr>
 </tbody>
 </table>
@@ -1132,7 +1105,7 @@ Table 8: Regional restrictive shares under entry weighting and equal weighting 
 </div>
 <p>Equal state weighting reduced the restrictive share most in the West (by 18.3 percentage points) and South (by 13.2 points). This occurs because entry counts are unevenly distributed across states and state-specific shares vary. The state-weighted value answers the average of state-specific record proportions, whereas the entry-weighted value answers the proportion among all included records.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">weight_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-rand-weight" class="quarto-float quarto-figure quarto-figure-center">
@@ -1140,7 +1113,7 @@ Table 8: Regional restrictive shares under entry weighting and equal weighting 
 <img src="rand-analysis_files/figure-html/fig-rand-weight-1.png" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rand-weight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 7: Entry-weighted and equally state-weighted restrictive shares by region.
+Figure 6: Entry-weighted and equally state-weighted restrictive shares by region.
 </figcaption></figure>
 </div>
 </div>
@@ -1149,7 +1122,7 @@ Figure 7: Entry-weighted and equally state-weighted restrictive shares by regio
 <span class="header-section-number">6.2</span> Leave-one-state-out Analysis<a class="anchor" aria-label="anchor" href="#leave-one-state-out-analysis"></a>
 </h3>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">loo_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  Region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">loo_summary</span><span class="op">$</span><span class="va">Region</span><span class="op">)</span>,</span>
 <span>  `Full entry-weighted share` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.1f%%"</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">weighted</span><span class="op">$</span><span class="va">entry_weighted_proportion</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">loo_summary</span><span class="op">$</span><span class="va">Region</span>, <span class="va">weighted</span><span class="op">$</span><span class="va">Region</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
@@ -1167,45 +1140,45 @@ Table 9: Range of regional restrictive shares after omitting each state one at 
 <div class="cell-output-display">
 <table class="table table table-sm cell caption-top">
 <thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Region</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Full entry-weighted share</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">LOO minimum</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">LOO maximum</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Most influential state</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Largest absolute change (percentage points)</th>
+<th data-quarto-table-cell-role="th">Region</th>
+<th data-quarto-table-cell-role="th">Full entry-weighted share</th>
+<th data-quarto-table-cell-role="th">LOO minimum</th>
+<th data-quarto-table-cell-role="th">LOO maximum</th>
+<th data-quarto-table-cell-role="th">Most influential state</th>
+<th data-quarto-table-cell-role="th">Largest absolute change (percentage points)</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Northeast</td>
-<td style="text-align: left;">90.5%</td>
-<td style="text-align: left;">88.3%</td>
-<td style="text-align: left;">92.4%</td>
-<td style="text-align: left;">New York</td>
-<td style="text-align: left;">2.2</td>
+<td>Northeast</td>
+<td>90.5%</td>
+<td>88.3%</td>
+<td>92.4%</td>
+<td>New York</td>
+<td>2.2</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Midwest</td>
-<td style="text-align: left;">54.7%</td>
-<td style="text-align: left;">45.8%</td>
-<td style="text-align: left;">59.8%</td>
-<td style="text-align: left;">Illinois</td>
-<td style="text-align: left;">8.9</td>
+<td>Midwest</td>
+<td>54.7%</td>
+<td>45.8%</td>
+<td>59.8%</td>
+<td>Illinois</td>
+<td>8.9</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">South</td>
-<td style="text-align: left;">56.9%</td>
-<td style="text-align: left;">51.6%</td>
-<td style="text-align: left;">59.4%</td>
-<td style="text-align: left;">Maryland</td>
-<td style="text-align: left;">5.4</td>
+<td>South</td>
+<td>56.9%</td>
+<td>51.6%</td>
+<td>59.4%</td>
+<td>Maryland</td>
+<td>5.4</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">West</td>
-<td style="text-align: left;">82.2%</td>
-<td style="text-align: left;">78.5%</td>
-<td style="text-align: left;">84.8%</td>
-<td style="text-align: left;">California</td>
-<td style="text-align: left;">3.7</td>
+<td>West</td>
+<td>82.2%</td>
+<td>78.5%</td>
+<td>84.8%</td>
+<td>California</td>
+<td>3.7</td>
 </tr>
 </tbody>
 </table>
@@ -1216,7 +1189,7 @@ Table 9: Range of regional restrictive shares after omitting each state one at 
 </div>
 <p>The largest observed LOO shift was associated with Illinois in the Midwest (8.9 percentage points). The reported LOO ranges are sensitivity ranges, not confidence intervals. The broad regional ordering remained stable for the Northeast and West. South and Midwest switched ranks under exclusion of Delaware, Maryland, Missouri, Virginia; this indicates sensitivity of their close baseline percentages to state composition. Every state is retained in the reported estimates.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">loo_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-rand-loo-range" class="quarto-float quarto-figure quarto-figure-center">
@@ -1224,13 +1197,13 @@ Table 9: Range of regional restrictive shares after omitting each state one at 
 <img src="rand-analysis_files/figure-html/fig-rand-loo-range-1.png" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rand-loo-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 8: Full-sample regional shares (points) and leave-one-state-out ranges (segments).
+Figure 7: Full-sample restrictive shares (points) and leave-one-state-out minimum-to-maximum ranges (segments); segments are sensitivity ranges, not confidence intervals.
 </figcaption></figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">loo_influence_plot</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div id="fig-rand-loo-influence" class="quarto-float quarto-figure quarto-figure-center">
@@ -1238,7 +1211,7 @@ Figure 8: Full-sample regional shares (points) and leave-one-state-out ranges (
 <img src="rand-analysis_files/figure-html/fig-rand-loo-influence-1.png" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rand-loo-influence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 9: Change in the regional restrictive share after excluding each state individually. The plot is a sensitivity diagnostic; no state is removed from the main analysis.
+Figure 8: Change in the regional restrictive share after excluding each state individually. The plot is a sensitivity diagnostic; no state is removed from the main analysis.
 </figcaption></figure>
 </div>
 </div>
@@ -1272,7 +1245,7 @@ Figure 9: Change in the regional restrictive share after excluding each state i
 <p>Among the 550 eligible records in this RAND-derived teaching dataset, 71.6% were coded restrictive. The restrictive share varied by region and time: Midwest and South proportions declined in 2005–09, Northeast proportions stayed high, and West proportions exceeded 80% in every period from 2010 through 2024, without a uniform monotonic trend. Northeast and West associations relative to the Midwest remained positive across adjusted models, while South–Midwest ordering was more sensitive to state composition and weighting. These results describe selected legislative entries during 2000–2024; they do not measure all laws, current policy environments, or policy effects.</p>
 </section><section class="level2 unnumbered"><h2 class="unnumbered" id="ai-use-disclosure">AI Use Disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
 </h2>
-<p>ChatGPT (web) and OpenAI Codex were used for project planning, discussion of the approved methods, separation diagnosis, weighting and leave-one-state-out sensitivity analysis, R implementation and debugging, test execution, visualization, and report drafting and integration. Representative requests for this Study 2 reporting stage included preparing a report from the accepted analysis outputs, explaining the existing clustered and separation-aware models without adding models, and rendering and checking the interactive region-by-period heatmap. During final release preparation, AI assistance was also used for targeted temporal interpretation, mathematical typesetting, bibliography checks, README and homepage updates, repository review, and reproducibility and website validation. The student selected and approved the research scope and analysis plan, reviewed the accepted statistical calculations and interpretations, and remains responsible for reviewing and approving release changes and the submitted work. No Claude Code use is recorded for this stage.</p>
+<p>ChatGPT and OpenAI Codex were used during project planning, discussion of methods, data-audit interpretation, R implementation and debugging, test execution, visualization, and report drafting and integration. Representative requests included “explain the existing clustered and separation-aware models without adding models,” “fix the empty regional stacked bar chart,” “verify that all interactive heatmap color values match the underlying proportions,” and “check the figures, tables, citations, and rendered website.” The final targeted review also used Codex to fix these visual defects and validate the reports and site. This disclosure describes AI assistance; the student remains responsible for confirming understanding, accuracy, and course-policy compliance. No Claude Code use is recorded in the project materials reviewed for this report.</p>
 </section><section class="level2 unnumbered"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

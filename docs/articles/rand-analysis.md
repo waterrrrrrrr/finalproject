@@ -10,13 +10,16 @@ composition and fit four logistic regression models comparing regional
 odds with the Midwest. Models 1–3 use state-clustered HC1 standard
 errors; the law-class-adjusted fourth model uses mean bias reduction
 after formal separation was detected. The entry-weighted restrictive
-share was highest in the Northeast (90.5%) and West (82.2%). From
-2000–04 to 2005–09, the restrictive share fell in the Midwest (76.5% to
-26.7%) and South (78.9% to 31.6%). Northeast shares remained high
-(85.2%–100.0% across periods), while West shares exceeded 80% in every
-period from 2010 through 2024. There was no uniform monotonic trend
-across regions. Findings describe classified entries, not unique laws,
-current policy stringency, or policy effects; the exact release
+share was highest in the Northeast (90.5%) and West (82.2%). The
+Northeast and West remained the highest-ranked regions under
+entry-weighted and equally state-weighted summaries, while South–Midwest
+ordering was sensitive to weighting and individual state contributions.
+From 2000–04 to 2005–09, the restrictive share fell in the Midwest
+(76.5% to 26.7%) and South (78.9% to 31.6%). Northeast shares remained
+high (85.2%–100.0% across periods), while West shares exceeded 80% in
+every period from 2010 through 2024. There was no uniform monotonic
+trend across regions. Findings describe classified entries, not unique
+laws, current policy stringency, or policy effects; the exact release
 represented by the local teaching file is unverified.
 
 ## 1 Motivation: Geographic Variation in Firearm Legislation
@@ -96,7 +99,7 @@ show_tbl(variables)
 ```
 
 | Role | Field | Definition |
-|:---|:---|:---|
+|----|----|----|
 | Outcome | Effect / Restrictive | RAND-coded direction relative to the preceding legal regime; Restrictive = 1, Permissive = 0. |
 | Geography | State → Region | State assigned to Northeast, Midwest, South, or West; North Central is labeled Midwest. |
 | Time | Effective.Date.Year | Effective year, restricted to 2000–2024; centered at 2012 in the linear-year model. |
@@ -135,7 +138,7 @@ show_tbl(flow_display, digits = 0)
 ```
 
 | Selection stage | Records retained | Records excluded at stage |
-|:---|---:|---:|
+|----|----|----|
 | Source records | 1902 | 0 |
 | After restricting to the 50 states | 1845 | 57 |
 | After restricting effective year to 2000–2024 | 550 | 1295 |
@@ -159,7 +162,7 @@ show_tbl(coverage)
 ```
 
 | Measure                        | Result    |
-|:-------------------------------|:----------|
+|--------------------------------|-----------|
 | Source records                 | 1902      |
 | Source year range              | 1813–2025 |
 | Eligible records               | 550       |
@@ -197,7 +200,7 @@ Code
 
 ``` r
 class_table <- data.frame(
-  `Law class` = as.character(class_summary$LawClass),
+  `Law class` = display_law_class(class_summary$LawClass),
   `Total entries` = class_summary$total_entries,
   `Restrictive, n` = class_summary$restrictive_entries,
   `Permissive, n` = class_summary$permissive_entries,
@@ -209,27 +212,27 @@ show_tbl(class_table, digits = 0)
 ```
 
 | Law class | Total entries | Restrictive, n | Permissive, n | Restrictive, % | Observed effects |
-|:---|---:|---:|---:|:---|:---|
-| background checks | 63 | 56 | 7 | 88.9% | Both effects |
-| carrying a concealed weapon (ccw) | 52 | 2 | 50 | 3.8% | Both effects |
-| castle doctrine | 36 | 0 | 36 | 0.0% | Permissive only |
-| child access laws | 12 | 12 | 0 | 100.0% | Restrictive only |
-| dealer license | 7 | 3 | 4 | 42.9% | Both effects |
-| firearm removal at scene of domestic violence | 20 | 20 | 0 | 100.0% | Restrictive only |
-| firearm sales restrictions | 25 | 23 | 2 | 92.0% | Both effects |
-| firearms in college/university | 23 | 15 | 8 | 65.2% | Both effects |
-| firearms in K-12 educational settings | 11 | 0 | 11 | 0.0% | Permissive only |
-| gun trafficking | 16 | 16 | 0 | 100.0% | Restrictive only |
-| local laws preempted by state | 23 | 2 | 21 | 8.7% | Both effects |
-| minimum age | 24 | 23 | 1 | 95.8% | Both effects |
-| open carry | 7 | 4 | 3 | 57.1% | Both effects |
-| permit to purchase | 8 | 4 | 4 | 50.0% | Both effects |
-| prohibited possessor | 145 | 144 | 1 | 99.3% | Both effects |
-| registration | 6 | 4 | 2 | 66.7% | Both effects |
-| required reporting of lost or stolen firearms | 25 | 25 | 0 | 100.0% | Restrictive only |
-| safety training required | 7 | 7 | 0 | 100.0% | Restrictive only |
-| untraceable firearms | 23 | 23 | 0 | 100.0% | Restrictive only |
-| waiting period | 17 | 11 | 6 | 64.7% | Both effects |
+|----|----|----|----|----|----|
+| Background checks | 63 | 56 | 7 | 88.9% | Both effects |
+| Carrying a concealed weapon (CCW) | 52 | 2 | 50 | 3.8% | Both effects |
+| Castle doctrine | 36 | 0 | 36 | 0.0% | Permissive only |
+| Child access laws | 12 | 12 | 0 | 100.0% | Restrictive only |
+| Dealer license | 7 | 3 | 4 | 42.9% | Both effects |
+| Firearm removal at scene of domestic violence | 20 | 20 | 0 | 100.0% | Restrictive only |
+| Firearm sales restrictions | 25 | 23 | 2 | 92.0% | Both effects |
+| Firearms in college/university | 23 | 15 | 8 | 65.2% | Both effects |
+| Firearms in K-12 educational settings | 11 | 0 | 11 | 0.0% | Permissive only |
+| Gun trafficking | 16 | 16 | 0 | 100.0% | Restrictive only |
+| Local laws preempted by state | 23 | 2 | 21 | 8.7% | Both effects |
+| Minimum age | 24 | 23 | 1 | 95.8% | Both effects |
+| Open carry | 7 | 4 | 3 | 57.1% | Both effects |
+| Permit to purchase | 8 | 4 | 4 | 50.0% | Both effects |
+| Prohibited possessor | 145 | 144 | 1 | 99.3% | Both effects |
+| Registration | 6 | 4 | 2 | 66.7% | Both effects |
+| Required reporting of lost or stolen firearms | 25 | 25 | 0 | 100.0% | Restrictive only |
+| Safety training required | 7 | 7 | 0 | 100.0% | Restrictive only |
+| Untraceable firearms | 23 | 23 | 0 | 100.0% | Restrictive only |
+| Waiting period | 17 | 11 | 6 | 64.7% | Both effects |
 
 Table 4: RAND-coded effect composition within each law class.
 
@@ -256,14 +259,16 @@ restrictive share is
 
 ### 4.2 Logistic Regression Framework
 
-We fit four prespecified logistic models to the same 550 records. The
+We fit four logistic regression models to the same 550 records. The
 binary outcome $`R_i`$ equals 1 for a restrictive entry. The Midwest is
 the reference region. Model 1 estimates regional differences without
 time or law-class adjustment; Model 2 adds centered year,
 $`Y_i=\text{EffectiveYear}_i-2012`$; Model 3 uses five-year period
 indicators, with 2000–04 as reference; Model 4 adds law-class indicators
-to Model 3 and uses mean bias reduction to address separation. A compact
-form of the model is
+to Model 3 and uses mean bias reduction to address separation. The
+original proposal described logistic regression generally; the detailed
+specifications and separation-aware estimator were developed during the
+data audit and were not preregistered. A compact form of the model is
 
 ``` math
 
@@ -272,8 +277,9 @@ form of the model is
 
 where the time and law-class terms are omitted in models that do not
 include them. For each non-reference region, the exponentiated
-coefficient is an odds ratio relative to Midwest, conditional on the
-included covariates.
+coefficient is an odds ratio (OR) relative to Midwest, conditional on
+the included covariates. We report 95% confidence intervals (CIs) for
+regression estimates.
 
 ### 4.3 Separation and Statistical Inference
 
@@ -330,7 +336,7 @@ show_tbl(region_table, digits = 0)
 ```
 
 | Region | Restrictive entries | Permissive entries | Total entries | Restrictive share | States represented |
-|:---|---:|---:|---:|:---|---:|
+|----|----|----|----|----|----|
 | Northeast | 114 | 12 | 126 | 90.5% | 9 |
 | Midwest | 64 | 53 | 117 | 54.7% | 12 |
 | South | 82 | 62 | 144 | 56.9% | 16 |
@@ -354,8 +360,9 @@ region_plot
 
 ![](rand-analysis_files/figure-html/fig-rand-region-1.png)
 
-Figure 1: Entry-weighted composition of eligible legislative records by
-region. Labels above bars show each regional record count.
+Figure 1: Entry-weighted restrictive and permissive composition of
+eligible legislative entries by region. Segment labels show
+within-region percentages; labels above bars show entry totals.
 
 ### 5.2 Temporal Variation
 
@@ -377,27 +384,27 @@ show_tbl(region_period_table, digits = 0)
 ```
 
 | Region    | Period    | Restrictive, n | Permissive, n | Total, n | Restrictive share |
-|:----------|:----------|---------------:|--------------:|---------:|:------------------|
-| Northeast | 2000–2004 |             24 |             1 |       25 | 96.0%             |
-| Midwest   | 2000–2004 |             13 |             4 |       17 | 76.5%\*           |
-| South     | 2000–2004 |             15 |             4 |       19 | 78.9%\*           |
-| West      | 2000–2004 |             17 |             6 |       23 | 73.9%             |
-| Northeast | 2005–2009 |             14 |             0 |       14 | 100.0%\*          |
-| Midwest   | 2005–2009 |              8 |            22 |       30 | 26.7%             |
-| South     | 2005–2009 |              6 |            13 |       19 | 31.6%\*           |
-| West      | 2005–2009 |              8 |             5 |       13 | 61.5%\*           |
-| Northeast | 2010–2014 |             23 |             4 |       27 | 85.2%             |
-| Midwest   | 2010–2014 |             18 |             8 |       26 | 69.2%             |
-| South     | 2010–2014 |             18 |            13 |       31 | 58.1%             |
-| West      | 2010–2014 |             34 |             5 |       39 | 87.2%             |
-| Northeast | 2015–2019 |             28 |             3 |       31 | 90.3%             |
-| Midwest   | 2015–2019 |             10 |             9 |       19 | 52.6%\*           |
-| South     | 2015–2019 |             28 |            16 |       44 | 63.6%             |
-| West      | 2015–2019 |             36 |             7 |       43 | 83.7%             |
-| Northeast | 2020–2024 |             25 |             4 |       29 | 86.2%             |
-| Midwest   | 2020–2024 |             15 |            10 |       25 | 60.0%             |
-| South     | 2020–2024 |             15 |            16 |       31 | 48.4%             |
-| West      | 2020–2024 |             39 |             6 |       45 | 86.7%             |
+|-----------|-----------|----------------|---------------|----------|-------------------|
+| Northeast | 2000–2004 | 24             | 1             | 25       | 96.0%             |
+| Midwest   | 2000–2004 | 13             | 4             | 17       | 76.5%\*           |
+| South     | 2000–2004 | 15             | 4             | 19       | 78.9%\*           |
+| West      | 2000–2004 | 17             | 6             | 23       | 73.9%             |
+| Northeast | 2005–2009 | 14             | 0             | 14       | 100.0%\*          |
+| Midwest   | 2005–2009 | 8              | 22            | 30       | 26.7%             |
+| South     | 2005–2009 | 6              | 13            | 19       | 31.6%\*           |
+| West      | 2005–2009 | 8              | 5             | 13       | 61.5%\*           |
+| Northeast | 2010–2014 | 23             | 4             | 27       | 85.2%             |
+| Midwest   | 2010–2014 | 18             | 8             | 26       | 69.2%             |
+| South     | 2010–2014 | 18             | 13            | 31       | 58.1%             |
+| West      | 2010–2014 | 34             | 5             | 39       | 87.2%             |
+| Northeast | 2015–2019 | 28             | 3             | 31       | 90.3%             |
+| Midwest   | 2015–2019 | 10             | 9             | 19       | 52.6%\*           |
+| South     | 2015–2019 | 28             | 16            | 44       | 63.6%             |
+| West      | 2015–2019 | 36             | 7             | 43       | 83.7%             |
+| Northeast | 2020–2024 | 25             | 4             | 29       | 86.2%             |
+| Midwest   | 2020–2024 | 15             | 10            | 25       | 60.0%             |
+| South     | 2020–2024 | 15             | 16            | 31       | 48.4%             |
+| West      | 2020–2024 | 39             | 6             | 45       | 86.7%             |
 
 Table 6: Restrictive and permissive entries by region and five-year
 period. Asterisks mark cells with fewer than 20 records.
@@ -428,26 +435,16 @@ dataset.
 Code
 
 ``` r
-heat_plot
-```
-
-![](rand-analysis_files/figure-html/fig-rand-heatmap-static-1.png)
-
-Figure 3: Static fallback: restrictive-entry percentage by region and
-five-year period. Cell labels show the record count; an asterisk denotes
-fewer than 20 records.
-
-Code
-
-``` r
 interactive_heat
 ```
 
-Figure 4: Interactive heatmap of restrictive-entry percentages by region
-and period. Hover over a cell for restrictive and permissive counts, the
-denominator, and the percentage; gray cells indicate no records, while
-zero percent is shown as a valid value. An asterisk identifies cells
-with fewer than 20 records.
+Figure 3: Interactive heatmap of restrictive-entry percentages by region
+and period. Labels show the percentage and entry count; hover for both
+effect counts and the denominator. Gray denotes no records, and an
+asterisk marks N \< 20.
+
+[View the static heatmap fallback used on the project
+homepage](https://waterrrrrrrr.github.io/finalproject/reference/figures/homepage-rand-heatmap.png).
 
 ### 5.3 Law Class Composition
 
@@ -466,8 +463,9 @@ class_plot
 
 ![](rand-analysis_files/figure-html/fig-rand-class-1.png)
 
-Figure 5: Restrictive and permissive record composition within each law
-class. Class-specific denominators are reported in the adjacent table.
+Figure 4: Restrictive and permissive entry composition within each law
+class; class denominators are reported in
+[Table 4](#tbl-rand-law-classes).
 
 ### 5.4 Adjusted Regional Associations
 
@@ -480,35 +478,34 @@ Code
 
 ``` r
 model_table <- data.frame(
-  Model = as.character(model_effects$Model), Region = model_effects$Region,
-  N = model_effects$N,
-  `Log odds coefficient` = sprintf("%.3f", model_effects$log_odds),
-  `Standard error` = sprintf("%.3f", model_effects$standard_error),
-  `95% CI, log odds` = sprintf("(%.3f, %.3f)", model_effects$log_ci_low, model_effects$log_ci_high),
-  `Odds ratio (95% CI)` = sprintf("%.2f (%.2f, %.2f)", model_effects$odds_ratio, model_effects$or_ci_low, model_effects$or_ci_high),
+  Model = paste0("M", match(model_effects$Model, names(forms))), Region = model_effects$Region,
+  `Eligible entries` = model_effects$N,
+  `Log OR` = sprintf("%.3f", model_effects$log_odds),
+  `SE` = sprintf("%.3f", model_effects$standard_error),
+  `Odds ratio (95% CI)` = sprintf("%.2f [%.2f, %.2f]", model_effects$odds_ratio, model_effects$or_ci_low, model_effects$or_ci_high),
   `P-value` = fmt_p(model_effects$p_value),
   check.names = FALSE
 )
-show_tbl(model_table, digits = 3)
+show_tbl(model_table, digits = 3, align = c("l", "l", "r", "r", "r", "l", "r"))
 ```
 
-| Model | Region | N | Log odds coefficient | Standard error | 95% CI, log odds | Odds ratio (95% CI) | P-value |
-|:---|:---|---:|:---|:---|:---|:---|:---|
-| M1: Region only | Northeast | 550 | 2.063 | 0.537 | (0.984, 3.141) | 7.87 (2.67, 23.14) | 3.51e-04 |
-| M1: Region only | South | 550 | 0.091 | 0.528 | (-0.969, 1.151) | 1.10 (0.38, 3.16) | 0.864 |
-| M1: Region only | West | 550 | 1.342 | 0.558 | (0.221, 2.463) | 3.83 (1.25, 11.74) | 0.020 |
-| M2: Region + linear year | Northeast | 550 | 2.059 | 0.536 | (0.982, 3.135) | 7.84 (2.67, 22.99) | 3.49e-04 |
-| M2: Region + linear year | South | 550 | 0.082 | 0.525 | (-0.973, 1.137) | 1.09 (0.38, 3.12) | 0.876 |
-| M2: Region + linear year | West | 550 | 1.329 | 0.557 | (0.209, 2.449) | 3.78 (1.23, 11.57) | 0.021 |
-| M3: Region + five-year period | Northeast | 550 | 1.957 | 0.521 | (0.910, 3.005) | 7.08 (2.48, 20.18) | 4.60e-04 |
-| M3: Region + five-year period | South | 550 | -0.036 | 0.503 | (-1.046, 0.974) | 0.96 (0.35, 2.65) | 0.943 |
-| M3: Region + five-year period | West | 550 | 1.198 | 0.521 | (0.152, 2.245) | 3.31 (1.16, 9.44) | 0.026 |
-| M4: Region + period + law class (bias-reduced) | Northeast | 550 | 1.588 | 0.626 | (0.362, 2.814) | 4.89 (1.44, 16.67) | 0.011 |
-| M4: Region + period + law class (bias-reduced) | South | 550 | -0.818 | 0.495 | (-1.788, 0.152) | 0.44 (0.17, 1.16) | 0.099 |
-| M4: Region + period + law class (bias-reduced) | West | 550 | 1.195 | 0.600 | (0.019, 2.370) | 3.30 (1.02, 10.70) | 0.046 |
+| Model | Region    | Eligible entries | Log OR |    SE | Odds ratio (95% CI)  |  P-value |
+|:------|:----------|-----------------:|-------:|------:|:---------------------|---------:|
+| M1    | Northeast |              550 |  2.063 | 0.537 | 7.87 \[2.67, 23.14\] | 3.51e-04 |
+| M1    | South     |              550 |  0.091 | 0.528 | 1.10 \[0.38, 3.16\]  |    0.864 |
+| M1    | West      |              550 |  1.342 | 0.558 | 3.83 \[1.25, 11.74\] |    0.020 |
+| M2    | Northeast |              550 |  2.059 | 0.536 | 7.84 \[2.67, 22.99\] | 3.49e-04 |
+| M2    | South     |              550 |  0.082 | 0.525 | 1.09 \[0.38, 3.12\]  |    0.876 |
+| M2    | West      |              550 |  1.329 | 0.557 | 3.78 \[1.23, 11.57\] |    0.021 |
+| M3    | Northeast |              550 |  1.957 | 0.521 | 7.08 \[2.48, 20.18\] | 4.60e-04 |
+| M3    | South     |              550 | -0.036 | 0.503 | 0.96 \[0.35, 2.65\]  |    0.943 |
+| M3    | West      |              550 |  1.198 | 0.521 | 3.31 \[1.16, 9.44\]  |    0.026 |
+| M4    | Northeast |              550 |  1.588 | 0.626 | 4.89 \[1.44, 16.67\] |    0.011 |
+| M4    | South     |              550 | -0.818 | 0.495 | 0.44 \[0.17, 1.16\]  |    0.099 |
+| M4    | West      |              550 |  1.195 | 0.600 | 3.30 \[1.02, 10.70\] |    0.046 |
 
-Table 7: Regional logistic regression estimates. Models 1–3 use
-state-clustered HC1 inference with 49 degrees of freedom; Model 4 uses
+Table 7: Regional logistic regression estimates. M1–M3 use
+state-clustered HC1 inference with 49 degrees of freedom; M4 uses
 mean-bias-reduced estimates with model-based Wald inference.
 
 In Model 1, Northeast entries had 7.87 times the
@@ -532,7 +529,7 @@ model_plot
 
 ![](rand-analysis_files/figure-html/fig-rand-or-1.png)
 
-Figure 6: Regional odds ratios relative to the Midwest across the four
+Figure 5: Regional odds ratios relative to the Midwest across the four
 logistic models. The vertical reference line denotes an odds ratio of 1.
 Model 4 intervals are model-based Wald intervals and are not
 state-clustered.
@@ -549,22 +546,22 @@ weight_table <- data.frame(
   `States with entries` = weighted$eligible_states,
   `Entries` = weighted$total_entries,
   `Entry-weighted share` = sprintf("%.1f%%", 100 * weighted$entry_weighted_proportion),
-  `State-weighted share` = sprintf("%.1f%%", 100 * weighted$state_weighted_proportion),
+  `Equally state-weighted share` = sprintf("%.1f%%", 100 * weighted$state_weighted_proportion),
   `State minus entry (percentage points)` = sprintf("%.1f", weighted$difference_pp),
   check.names = FALSE
 )
 show_tbl(weight_table, digits = 1)
 ```
 
-| Region | States with entries | Entries | Entry-weighted share | State-weighted share | State minus entry (percentage points) |
-|:---|---:|---:|:---|:---|:---|
+| Region | States with entries | Entries | Entry-weighted share | Equally state-weighted share | State minus entry (percentage points) |
+|----|----|----|----|----|----|
 | Northeast | 9 | 126 | 90.5% | 86.7% | -3.7 |
 | Midwest | 12 | 117 | 54.7% | 47.7% | -7.0 |
 | South | 16 | 144 | 56.9% | 43.8% | -13.2 |
 | West | 13 | 163 | 82.2% | 63.9% | -18.3 |
 
 Table 8: Regional restrictive shares under entry weighting and equal
-weighting of states.
+weighting of states with eligible entries.
 
 Equal state weighting reduced the restrictive share most in the West (by
 18.3 percentage points) and South (by 13.2 points). This occurs because
@@ -581,7 +578,7 @@ weight_plot
 
 ![](rand-analysis_files/figure-html/fig-rand-weight-1.png)
 
-Figure 7: Entry-weighted and equally state-weighted restrictive shares
+Figure 6: Entry-weighted and equally state-weighted restrictive shares
 by region.
 
 ### 6.2 Leave-one-state-out Analysis
@@ -602,7 +599,7 @@ show_tbl(loo_table, digits = 1)
 ```
 
 | Region | Full entry-weighted share | LOO minimum | LOO maximum | Most influential state | Largest absolute change (percentage points) |
-|:---|:---|:---|:---|:---|:---|
+|----|----|----|----|----|----|
 | Northeast | 90.5% | 88.3% | 92.4% | New York | 2.2 |
 | Midwest | 54.7% | 45.8% | 59.8% | Illinois | 8.9 |
 | South | 56.9% | 51.6% | 59.4% | Maryland | 5.4 |
@@ -627,8 +624,9 @@ loo_plot
 
 ![](rand-analysis_files/figure-html/fig-rand-loo-range-1.png)
 
-Figure 8: Full-sample regional shares (points) and leave-one-state-out
-ranges (segments).
+Figure 7: Full-sample restrictive shares (points) and
+leave-one-state-out minimum-to-maximum ranges (segments); segments are
+sensitivity ranges, not confidence intervals.
 
 Code
 
@@ -638,7 +636,7 @@ loo_influence_plot
 
 ![](rand-analysis_files/figure-html/fig-rand-loo-influence-1.png)
 
-Figure 9: Change in the regional restrictive share after excluding each
+Figure 8: Change in the regional restrictive share after excluding each
 state individually. The plot is a sensitivity diagnostic; no state is
 removed from the main analysis.
 
@@ -721,22 +719,19 @@ laws, current policy environments, or policy effects.
 
 ## AI Use Disclosure
 
-ChatGPT (web) and OpenAI Codex were used for project planning,
-discussion of the approved methods, separation diagnosis, weighting and
-leave-one-state-out sensitivity analysis, R implementation and
-debugging, test execution, visualization, and report drafting and
-integration. Representative requests for this Study 2 reporting stage
-included preparing a report from the accepted analysis outputs,
-explaining the existing clustered and separation-aware models without
-adding models, and rendering and checking the interactive
-region-by-period heatmap. During final release preparation, AI
-assistance was also used for targeted temporal interpretation,
-mathematical typesetting, bibliography checks, README and homepage
-updates, repository review, and reproducibility and website validation.
-The student selected and approved the research scope and analysis plan,
-reviewed the accepted statistical calculations and interpretations, and
-remains responsible for reviewing and approving release changes and the
-submitted work. No Claude Code use is recorded for this stage.
+ChatGPT and OpenAI Codex were used during project planning, discussion
+of methods, data-audit interpretation, R implementation and debugging,
+test execution, visualization, and report drafting and integration.
+Representative requests included “explain the existing clustered and
+separation-aware models without adding models,” “fix the empty regional
+stacked bar chart,” “verify that all interactive heatmap color values
+match the underlying proportions,” and “check the figures, tables,
+citations, and rendered website.” The final targeted review also used
+Codex to fix these visual defects and validate the reports and site.
+This disclosure describes AI assistance; the student remains responsible
+for confirming understanding, accuracy, and course-policy compliance. No
+Claude Code use is recorded in the project materials reviewed for this
+report.
 
 ## References
 

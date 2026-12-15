@@ -16,6 +16,9 @@ if (file.exists("R/nhanes-analysis.R")) {
   nhanes_physactive_days_conflicts <- get("nhanes_physactive_days_conflicts", ns)
   nhanes_grouped_numeric_summary <- get("nhanes_grouped_numeric_summary", ns)
   nhanes_grouped_counts <- get("nhanes_grouped_counts", ns)
+  nhanes_plot_theme <- get("nhanes_plot_theme", ns)
+  nhanes_frequency_summary <- get("nhanes_frequency_summary", ns)
+  nhanes_plot_frequency <- get("nhanes_plot_frequency", ns)
 }
 nhanes <- NHANES::NHANES
 nhanes_raw <- NHANES::NHANESraw
@@ -23,7 +26,8 @@ prep <- nhanes_prepare_participation(nhanes)
 age_rows <- prep$age_filtered
 unique_rows <- prep$unique_id
 conflicts <- nhanes_physactive_days_conflicts(nhanes, nhanes_raw)
-main <- unique_rows[complete.cases(unique_rows[c("Pulse", "PhysActive", "Age", "Sex", "Race1")]), ]
+main <- unique_rows[complete.cases(unique_rows[c("Pulse", "PhysActive", "Age", "Sex", "Race1")]), , drop = FALSE]
+rownames(main) <- NULL
 main$PhysActive <- relevel(factor(main$PhysActive), "No")
 m_unadj <- lm(Pulse ~ PhysActive, main)
 m_adj <- lm(Pulse ~ PhysActive + Age + Sex + Race1, main)
@@ -85,17 +89,22 @@ regression_display <- function(x, term_label = NULL, estimate_unit = "bpm") {
   nms <- names(out)
   names(out)[nms == "Analysis"] <- "Analysis"
   names(out)[nms == "Model"] <- "Model"
-  names(out)[nms == "n"] <- "N"
+  names(out)[nms == "n"] <- "N participants"
   names(out)[nms == "estimate"] <- paste0("Estimate (", estimate_unit, ")")
   names(out)[nms == "se"] <- "Standard error"
-  names(out)[nms == "conf_low"] <- "95% CI lower"
-  names(out)[nms == "conf_high"] <- "95% CI upper"
-  names(out)[nms == "p_value"] <- "P-value"
-  if ("P-value" %in% names(out)) out[["P-value"]] <- formatC(as.numeric(out[["P-value"]]), format = "e", digits = 2)
+  if (all(c("conf_low", "conf_high") %in% names(out))) {
+    out[["95% CI"]] <- sprintf("[%.3f, %.3f]", out$conf_low, out$conf_high)
+    out[c("conf_low", "conf_high")] <- NULL
+  }
+  names(out)[names(out) == "p_value"] <- "P-value"
+  if ("P-value" %in% names(out)) out[["P-value"]] <- fmt_p(as.numeric(out[["P-value"]]))
+  # Each table summarizes the same exposure contrast across its model rows;
+  # keep that contrast in the caption rather than repeating a wide column.
   if (!is.null(term_label) && "term" %in% names(out)) out$term <- term_label
-  if ("term" %in% names(out)) names(out)[names(out) == "term"] <- "Predictor"
+  if ("term" %in% names(out)) out$term <- NULL
   out
 }
+fmt_p <- function(x) ifelse(x < .001, formatC(x, format = "e", digits = 2), sprintf("%.3f", x))
 freq_selection <- do.call(rbind, lapply(split(supp_candidate, supp_candidate$SurveyYr), function(d) {
   raw_match <- !is.na(match(paste(d$ID, d$SurveyYr, sep = "::"), key_raw))
   matched_data <- d[raw_match, , drop = FALSE]
@@ -143,10 +152,25 @@ resampled_model <- lm(Pulse ~ PhysActive + Age + Sex + Race1, resampled)
 resampling <- data.frame(Model = c("Unique-ID adjusted model", "Original resampled-record adjusted model"),
                          Records = c(nrow(main), nrow(resampled)),
                          `Unique participant IDs` = c(length(unique(main$ID)), length(unique(resampled$ID))),
-                         Estimate = c(coef(m_adj)["PhysActiveYes"], coef(resampled_model)["PhysActiveYes"]))
+                         Estimate = c(coef(m_adj)["PhysActiveYes"], coef(resampled_model)["PhysActiveYes"]),
+                         check.names = FALSE)
 
 characteristics <- nhanes_grouped_numeric_summary(unique_rows)
 categorical_characteristics <- nhanes_grouped_counts(unique_rows)
+academic_colors <- c(cream = "#F4F1DE", terracotta = "#DF7A5E", indigo = "#3C405B",
+                     sage = "#82B29A", gold = "#F2CC8E")
+academic_theme <- function(base_size = 11) {
+  ggplot2::theme_minimal(base_size = base_size) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid.major = ggplot2::element_line(color = "#E5E5E5", linewidth = .35),
+      panel.grid.minor = ggplot2::element_line(color = "#F0F0F0", linewidth = .25)
+    )
+}
 fmt_mean_sd <- function(x, digits = 1) if (!length(x)) "—" else sprintf(paste0("%.", digits, "f (%.", digits, "f)"), mean(x, na.rm = TRUE), sd(x, na.rm = TRUE))
 fmt_n_pct <- function(n, denom) sprintf("%d (%.1f%%)", n, 100 * n / denom)
 make_characteristic_table <- function(d) {
@@ -156,24 +180,31 @@ make_characteristic_table <- function(d) {
     vals <- c(paste0("N = ", N), fmt_mean_sd(x$Age),
       fmt_n_pct(sum(x$Sex == "female"), N), fmt_n_pct(sum(x$Sex == "male"), N),
       vapply(levels(d$Race1), function(z) fmt_n_pct(sum(x$Race1 == z), N), character(1)),
-      paste0(fmt_mean_sd(x$BMI), "; available n = ", sum(!is.na(x$BMI)), "; missing = ", sum(is.na(x$BMI))),
-      paste0(fmt_mean_sd(x$Pulse), "; available n = ", sum(!is.na(x$Pulse)), "; missing = ", sum(is.na(x$Pulse))))
+      paste0(fmt_mean_sd(x$BMI), "; available n = ", sum(!is.na(x$BMI)), "; missing n = ", sum(is.na(x$BMI))),
+      paste0(fmt_mean_sd(x$Pulse), "; available n = ", sum(!is.na(x$Pulse)), "; missing n = ", sum(is.na(x$Pulse))))
     vals
   })
   labels <- c("Participants", "Age, mean (SD)", "Female, n (%)", "Male, n (%)",
-              paste0("Race/ethnicity: ", levels(d$Race1)), "BMI, mean (SD); available and missing",
-              "Pulse, mean (SD); available and missing")
+              paste0("Race/ethnicity: ", levels(d$Race1)), "BMI, mean (SD); available and missing n",
+              "Measured pulse, mean (SD); available and missing n")
   data.frame(Characteristic = labels, Inactive = col[[1]], Active = col[[2]], check.names = FALSE)
 }
 table1 <- make_characteristic_table(unique_rows)
-hist_plot <- ggplot2::ggplot(main, ggplot2::aes(Pulse)) + ggplot2::geom_histogram(bins = 30, fill = "#4477AA", color = "white") + ggplot2::labs(x = "Pulse (beats per minute)", y = "Participants") + ggplot2::theme_minimal()
-activity_plot <- ggplot2::ggplot(main, ggplot2::aes(PhysActive, Pulse, fill = PhysActive)) + ggplot2::geom_boxplot(show.legend = FALSE) + ggplot2::scale_fill_manual(values = c(No = "#999999", Yes = "#4477AA")) + ggplot2::labs(x = "Physical activity participation", y = "Pulse (beats per minute)") + ggplot2::theme_minimal()
-freq_plot_data <- do.call(rbind, lapply(split(freq_primary, freq_primary$PhysActiveDays), function(d) {
-  n <- nrow(d); m <- mean(d$Pulse); se <- sd(d$Pulse) / sqrt(n); crit <- qt(.975, n - 1)
-  data.frame(days = d$PhysActiveDays[1], n = n, mean = m, low = m - crit * se, high = m + crit * se)
-}))
-frequency_plot <- ggplot2::ggplot(freq_plot_data, ggplot2::aes(days, mean)) + ggplot2::geom_line(color = "#4477AA") + ggplot2::geom_errorbar(ggplot2::aes(ymin = low, ymax = high), width = .12, color = "#4477AA") + ggplot2::geom_point(color = "#4477AA") + ggplot2::geom_text(ggplot2::aes(label = paste0("n=", n)), vjust = -0.9, size = 3) + ggplot2::scale_x_continuous(breaks = 1:7) + ggplot2::labs(x = "Activity days per week", y = "Unadjusted mean Pulse (beats per minute)") + ggplot2::theme_minimal(base_size = 11)
-sex_plot <- ggplot2::ggplot(sex_table, ggplot2::aes(estimate, Sex)) + ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") + ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high), width = .18, orientation = "y", color = "#4477AA") + ggplot2::geom_point(color = "#4477AA") + ggplot2::labs(x = "Adjusted activity association (Pulse bpm)", y = NULL) + ggplot2::theme_minimal()
+hist_plot <- ggplot2::ggplot(main, ggplot2::aes(Pulse)) + ggplot2::geom_histogram(bins = 30, fill = academic_colors[["sage"]], color = "white") + ggplot2::labs(x = "Measured pulse (beats per minute)", y = "Participants") + academic_theme()
+activity_plot <- ggplot2::ggplot(main, ggplot2::aes(PhysActive, Pulse, fill = PhysActive)) + ggplot2::geom_boxplot(show.legend = FALSE) + ggplot2::scale_fill_manual(values = c(No = academic_colors[["gold"]], Yes = academic_colors[["sage"]])) + ggplot2::scale_x_discrete(labels = c(No = "Inactive", Yes = "Active")) + ggplot2::labs(x = "Physical activity participation", y = "Measured pulse (beats per minute)") + academic_theme()
+freq_plot_data <- nhanes_frequency_summary(freq_primary)
+frequency_plot <- nhanes_plot_frequency(freq_plot_data)
+sex_table$Sex <- factor(tolower(sex_table$Sex), levels = c("male", "female"))
+sex_labels <- c(male = paste0("Male (N=", sex_table$`Subgroup N`[sex_table$Sex == "male"], ")"),
+                female = paste0("Female (N=", sex_table$`Subgroup N`[sex_table$Sex == "female"], ")"))
+sex_plot <- ggplot2::ggplot(sex_table, ggplot2::aes(estimate, Sex)) +
+  ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") +
+  ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high), width = .18,
+                         orientation = "y", color = academic_colors[["indigo"]]) +
+  ggplot2::geom_point(size = 2.5, color = academic_colors[["indigo"]]) +
+  ggplot2::scale_y_discrete(labels = sex_labels) +
+  ggplot2::labs(x = "Adjusted activity association (bpm)", y = NULL) +
+  academic_theme() + ggplot2::theme(legend.position = "none", panel.grid.major.y = ggplot2::element_blank())
 comparison_data <- rbind(
   data.frame(model="Unadjusted", estimate=coef(m_unadj)["PhysActiveYes"], conf_low=confint(m_unadj)["PhysActiveYes",1], conf_high=confint(m_unadj)["PhysActiveYes",2], n=nobs(m_unadj)),
   data.frame(model="Demographically adjusted", estimate=coef(m_adj)["PhysActiveYes"], conf_low=confint(m_adj)["PhysActiveYes",1], conf_high=confint(m_adj)["PhysActiveYes",2], n=nobs(m_adj)),
@@ -181,27 +212,29 @@ comparison_data <- rbind(
   data.frame(model="BMI-adjusted model", estimate=coef(bmi_model)["PhysActiveYes"], conf_low=confint(bmi_model)["PhysActiveYes",1], conf_high=confint(bmi_model)["PhysActiveYes",2], n=nobs(bmi_model)),
   data.frame(model="Original resampled-record model", estimate=coef(resampled_model)["PhysActiveYes"], conf_low=NA, conf_high=NA, n=nobs(resampled_model)))
 comparison_data$model <- factor(comparison_data$model, levels=rev(c("Unadjusted", "Demographically adjusted", "BMI complete-case adjusted", "BMI-adjusted model", "Original resampled-record model")))
-comparison_plot <- ggplot2::ggplot(comparison_data, ggplot2::aes(estimate, model)) + ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") + ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high), width = .18, orientation = "y", na.rm = TRUE, color = "#4477AA") + ggplot2::geom_point(color = "#4477AA") + ggplot2::geom_text(ggplot2::aes(label = ifelse(model == "Original resampled-record model", paste0("records=", n), paste0("N=", n))), nudge_y = .22, size = 3) + ggplot2::labs(x = "Active vs inactive coefficient (Pulse bpm)", y = NULL) + ggplot2::theme_minimal()
+comparison_data$category <- ifelse(grepl("BMI", comparison_data$model), "BMI sensitivity",
+  ifelse(grepl("resampled", comparison_data$model), "Resampling sensitivity", "Participation models"))
+comparison_data$inference <- ifelse(is.na(comparison_data$conf_low), "Point estimate only", "Estimate with 95% CI")
+comparison_plot <- ggplot2::ggplot(comparison_data, ggplot2::aes(estimate, model)) + ggplot2::geom_vline(xintercept = 0, linetype = 2, color = "grey50") + ggplot2::geom_errorbar(ggplot2::aes(xmin = conf_low, xmax = conf_high, color = category), width = .18, orientation = "y", na.rm = TRUE) + ggplot2::geom_point(ggplot2::aes(color = category, shape = inference), size = 2.5) + ggplot2::geom_text(ggplot2::aes(label = ifelse(model == "Original resampled-record model", paste0("records=", n), paste0("N=", n))), nudge_y = .22, size = 3, color = "#252525") + ggplot2::scale_color_manual(values = c("Participation models" = academic_colors[["indigo"]], "BMI sensitivity" = academic_colors[["terracotta"]], "Resampling sensitivity" = academic_colors[["gold"]])) + ggplot2::scale_shape_manual(values = c("Estimate with 95% CI" = 16, "Point estimate only" = 17)) + ggplot2::labs(x = "Active vs inactive coefficient (measured pulse bpm)", y = NULL, color = "Analysis", shape = "Inference") + academic_theme()
 ```
 
 ## Abstract
 
 Physical activity may be associated with cardiovascular fitness,
-including resting pulse rate. This study examined the cross-sectional
-association between activity participation, weekly activity frequency,
-and measured pulse among adults aged 19–40 in the NHANES teaching
-datasets for 2009–2010 and 2011–2012. After auditing repeated
-participant IDs, the primary participation analysis included 1870 unique
-participants. Activity participation was associated with a mean pulse
-difference of -3.045 bpm after demographic adjustment (95% CI -4.116 to
--1.973). In the 2009–2010 frequency analysis, each additional reported
-activity day was associated with 0.627 bpm lower pulse (95% CI -1.129 to
--0.125; n = 571). A broad discrepancy in 2011–2012 activity-day values
-between the teaching datasets led us to restrict the primary frequency
-analysis to 2009–2010. Associations were similar in direction across
-sensitivity analyses, but the cross-sectional design, self-report, data
-limitations, and possible residual confounding preclude causal
-conclusions.
+including resting pulse rate. This study examined cross-sectional
+associations between physical activity participation, weekly activity
+frequency, and measured pulse among adults aged 19–40 in NHANES teaching
+datasets for 2009–2010 and 2011–2012. The primary participation analysis
+included 1870 unique participants. Active participants had a
+demographically adjusted mean measured pulse 3.04 bpm lower than
+inactive participants (95% confidence interval \[CI\] \[-4.12, -1.97\]).
+Among 571 active participants in the 2009–2010 frequency analysis, each
+additional reported activity day was associated with 0.63 bpm lower
+measured pulse on average (95% CI \[-1.13, -0.13\]). A broad
+activity-day discrepancy in 2011–2012 led us to restrict the primary
+frequency analysis to 2009–2010. The cross-sectional design,
+self-report, data limitations, and possible residual confounding
+preclude causal conclusions.
 
 ## 1 Motivation: Physical Activity and Cardiovascular Health
 
@@ -211,20 +244,20 @@ Regular exercise can improve cardiorespiratory fitness, and a systematic
 review of intervention studies found that exercise training can reduce
 resting heart rate ([Reimers et al. 2018](#ref-reimers2018)). Physical
 activity is also a central component of cardiovascular health guidance
-([American Heart Association, n.d.](#ref-aha_activity)). Pulse is not a
-complete measure of cardiovascular health, but it offers a simple
-physiological outcome for examining activity patterns in a population
+([American Heart Association, n.d.](#ref-aha_activity)). Measured pulse
+is not a comprehensive measure of cardiovascular health, but it provides
+a physiological outcome for examining activity patterns in a population
 dataset.
 
 ### 1.2 Research Objectives
 
 The primary question is whether self-reported participation in physical
-activity is associated with pulse among adults aged 19–40. Secondary
-questions examine whether the number of activity days per week is
-associated with pulse among active participants and whether the
-participation association differs by sex. BMI adjustment and use of the
-original resampled records are treated as sensitivity analyses rather
-than attempts to identify causal pathways.
+activity is associated with measured pulse among adults aged 19–40.
+Secondary questions examine whether the number of activity days per week
+is associated with measured pulse among active participants and whether
+the participation association differs by sex. BMI adjustment and use of
+the original resampled records are treated as sensitivity analyses
+rather than attempts to identify causal pathways.
 
 ## 2 Data: Sources and Study Population
 
@@ -237,8 +270,8 @@ the educational R package `NHANES` (installed version 2.1.4) ([Pruim
 `NHANES` contains 10000 resampled teaching records, while `NHANESraw`
 contains 20293 records with unique IDs in the package. The package
 describes these data as derived from NHANES and adapted for educational
-use. The analysis is observational and does not independently validate
-the package files against the [CDC NHANES source
+use. This observational analysis does not independently validate the
+package files against the [CDC NHANES source
 documentation](https://www.cdc.gov/nchs/nhanes/index.html). The cleaned
 teaching sample is not treated as a nationally representative analytic
 sample.
@@ -255,13 +288,32 @@ only; a separate exploratory analysis uses frequency values matched from
 
 ### 2.3 Variable Definitions
 
-| Role | Variable | Definition |
+Code
+
+``` r
+variable_definitions <- data.frame(
+  Role = c("Exposure", "Exposure", "Outcome", "Covariates", "Sensitivity covariate"),
+  `Dataset field` = c("PhysActive", "PhysActiveDays", "Pulse", "Age, Sex, Race1", "BMI"),
+  Definition = c(
+    "Self-reported participation in moderate- or vigorous-intensity activity (Yes/No).",
+    "Reported activity days per week; valid values are integers 1–7.",
+    "Measured pulse rate in beats per minute.",
+    "Age in years, sex, and race/ethnicity as recorded in the teaching data.",
+    "Body mass index; added only in a complete-case sensitivity analysis."
+  ), check.names = FALSE
+)
+knitr::kable(variable_definitions, row.names = FALSE)
+```
+
+| Role | Dataset field | Definition |
 |:---|:---|:---|
-| Exposure | `PhysActive` | Self-reported participation in moderate- or vigorous-intensity sports, fitness, or recreational activity (Yes/No). |
-| Exposure | `PhysActiveDays` | Reported number of activity days per week; valid values are integers 1–7. |
-| Outcome | `Pulse` | Measured pulse rate in beats per minute. |
-| Covariates | `Age`, `Sex`, `Race1` | Age in years, sex, and race/ethnicity category as recorded in the teaching data. |
-| Sensitivity covariate | `BMI` | Body mass index; added only in a complete-case sensitivity analysis. |
+| Exposure | PhysActive | Self-reported participation in moderate- or vigorous-intensity activity (Yes/No). |
+| Exposure | PhysActiveDays | Reported activity days per week; valid values are integers 1–7. |
+| Outcome | Pulse | Measured pulse rate in beats per minute. |
+| Covariates | Age, Sex, Race1 | Age in years, sex, and race/ethnicity as recorded in the teaching data. |
+| Sensitivity covariate | BMI | Body mass index; added only in a complete-case sensitivity analysis. |
+
+Table 1: Study variables and operational definitions.
 
 ## 3 Reliability: Establishing Data Integrity
 
@@ -275,14 +327,28 @@ Race1, SurveyYr, PhysActive, Pulse, or BMI. PhysActiveDays was not used
 to select the participation cohort because it has duplicate-ID
 disagreements.
 
-| Cleaning stage | Records or IDs |
-|:---|---:|
-| Teaching records | 10000 |
-| Age 19–40 records | 2983 |
-| Unique IDs in age range | 1968 |
-| Main unique-ID participation sample with complete Pulse and demographic model fields | 1870 |
-| Pulse-complete active participants in the main sample | 1125 |
-| Pulse-complete inactive participants in the main sample | 745 |
+Code
+
+``` r
+cohort_flow <- data.frame(
+  `Selection stage` = c("Teaching records", "Age 19–40 records", "Unique IDs in age range", "Complete-case participation sample", "Active participants", "Inactive participants"),
+  `Records or participants` = c(nrow(nhanes), nrow(age_rows), length(unique(age_rows$ID)), nrow(main), sum(main$PhysActive == "Yes"), sum(main$PhysActive == "No")),
+  check.names = FALSE
+)
+knitr::kable(cohort_flow, row.names = FALSE)
+```
+
+| Selection stage                    | Records or participants |
+|:-----------------------------------|------------------------:|
+| Teaching records                   |                   10000 |
+| Age 19–40 records                  |                    2983 |
+| Unique IDs in age range            |                    1968 |
+| Complete-case participation sample |                    1870 |
+| Active participants                |                    1125 |
+| Inactive participants              |                     745 |
+
+Table 2: Participant counts from the teaching records to the primary
+participation sample.
 
 ### 3.2 Activity Frequency Discrepancies
 
@@ -303,7 +369,7 @@ Code
 cycle_display <- audit_cycle
 names(cycle_display) <- c("Survey cycle", "Age-eligible records", "Matched records", "Unmatched records", "Disagreeing activity-day records", "Disagreement among matched records")
 cycle_display[[6]] <- sprintf("%.1f%%", 100 * cycle_display[[6]])
-knitr::kable(cycle_display, row.names = FALSE, caption = "Matched age-eligible records and activity-day agreement by survey cycle")
+knitr::kable(cycle_display, row.names = FALSE)
 ```
 
 | Survey cycle | Age-eligible records | Matched records | Unmatched records | Disagreeing activity-day records | Disagreement among matched records |
@@ -311,7 +377,8 @@ knitr::kable(cycle_display, row.names = FALSE, caption = "Matched age-eligible r
 | 2009_10 | 1546 | 1546 | 0 | 0 | 0.0% |
 | 2011_12 | 1437 | 1437 | 0 | 1107 | 77.0% |
 
-Matched age-eligible records and activity-day agreement by survey cycle
+Table 3: Matched age-eligible records and activity-day agreement by
+survey cycle.
 
 Code
 
@@ -320,7 +387,7 @@ group_display <- audit_group
 names(group_display) <- c("Survey cycle", "Participation", "Records", "Missing activity days", "Disagreeing activity days", "Missing (%)", "Disagreeing (%)")
 group_display[[6]] <- sprintf("%.1f%%", 100 * group_display[[6]])
 group_display[[7]] <- sprintf("%.1f%%", 100 * group_display[[7]])
-knitr::kable(group_display, row.names = FALSE, caption = "Activity-day missingness and disagreement by survey cycle and participation")
+knitr::kable(group_display, row.names = FALSE)
 ```
 
 | Survey cycle | Participation | Records | Missing activity days | Disagreeing activity days | Missing (%) | Disagreeing (%) |
@@ -330,41 +397,42 @@ knitr::kable(group_display, row.names = FALSE, caption = "Activity-day missingne
 | 2009_10 | Yes | 884 | 0 | 0 | 0.0% | 0.0% |
 | 2011_12 | Yes | 924 | 487 | 869 | 52.7% | 94.0% |
 
-Activity-day missingness and disagreement by survey cycle and
-participation
+Table 4: Activity-day missingness and cross-dataset disagreement by
+survey cycle and participation status.
 
-The participation analysis uses both cycles because `PhysActive`, Pulse,
-and demographic covariates were consistent across the repeated records.
-The primary frequency analysis is limited to 2009–2010, where
-activity-day values agree between the two teaching datasets. Matched
-NHANESraw values from both cycles are retained separately for an
-explicitly exploratory supplementary analysis.
+The participation analysis uses both survey cycles because
+participation, measured pulse, and demographic covariates were
+consistent across the repeated records. The primary frequency analysis
+is limited to 2009–2010, where activity-day values agree between the two
+teaching datasets. Matched NHANESraw values from both cycles are
+retained separately for an explicitly exploratory supplementary
+analysis.
 
 ### 3.3 Missingness and Analytical Cohorts
 
-In the participation cohort, 98 unique participants had missing Pulse
-and were excluded from the regression sample; BMI was not required. The
-frequency cohorts additionally require a valid day count and complete
-model variables. Across cycles, 1180 active unique IDs matched to
-NHANESraw and 0 did not match. Among matched participants, 0 had missing
-days, 0 had invalid nonmissing values, and 55 had missing Pulse. The
-final complete-case sample was 1125. Cycle-specific counts are shown
-below.
+In the participation cohort, 98 unique participants had missing measured
+pulse and were excluded from the regression sample; BMI was not
+required. The frequency cohorts additionally require a valid day count
+and complete model variables. Across cycles, 1180 active unique IDs
+matched to NHANESraw and 0 did not match. Among matched participants, 0
+had missing days, 0 had invalid nonmissing values, and 55 had missing
+measured pulse. The final complete-case sample was 1125. Cycle-specific
+counts are shown below.
 
 Code
 
 ``` r
 freq_selection_display <- freq_selection
-names(freq_selection_display) <- c("Survey cycle", "Active unique IDs", "Matched to NHANESraw", "Unmatched", "Missing days among matched", "Invalid days among matched", "Valid days", "Missing Pulse among matched", "Final complete cases")
-knitr::kable(freq_selection_display, row.names = FALSE, caption = "Supplementary frequency sample selection by survey cycle")
+names(freq_selection_display) <- c("Survey cycle", "Active unique IDs", "Matched to NHANESraw", "Unmatched", "Missing days among matched", "Invalid days among matched", "Valid days", "Missing measured pulse among matched", "Final complete cases")
+knitr::kable(freq_selection_display, row.names = FALSE)
 ```
 
-| Survey cycle | Active unique IDs | Matched to NHANESraw | Unmatched | Missing days among matched | Invalid days among matched | Valid days | Missing Pulse among matched | Final complete cases |
+| Survey cycle | Active unique IDs | Matched to NHANESraw | Unmatched | Missing days among matched | Invalid days among matched | Valid days | Missing measured pulse among matched | Final complete cases |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2009_10 | 597 | 597 | 0 | 0 | 0 | 597 | 26 | 571 |
 | 2011_12 | 583 | 583 | 0 | 0 | 0 | 583 | 29 | 554 |
 
-Supplementary frequency sample selection by survey cycle
+Table 5: Supplementary frequency sample selection by survey cycle.
 
 ## 4 Methodology: Statistical Framework
 
@@ -373,11 +441,12 @@ Supplementary frequency sample selection by survey cycle
 For the participation analysis, unadjusted and demographically adjusted
 ordinary least squares models were fitted on the same 1870 unique-ID
 complete cases. No was the reference category for `PhysActive`. The
-adjusted coefficient estimates the mean pulse difference between active
-and inactive participants conditional on age, sex, and race/ethnicity.
+adjusted coefficient estimates the mean measured-pulse difference
+between active and inactive participants conditional on age, sex, and
+race/ethnicity.
 
-Among active participants, frequency models regress Pulse on reported
-activity days, with a second model adjusting for age, sex, and
+Among active participants, frequency models regress measured pulse on
+reported activity days, with a second model adjusting for age, sex, and
 race/ethnicity. The primary analysis uses the 2009–2010 NHANES value;
 the supplementary analysis uses matched NHANESraw days, includes survey
 cycle as a covariate, and also reports cycle-specific adjusted slopes. A
@@ -420,15 +489,16 @@ not causal.
 
 ### 5.1 Participant Characteristics
 
-Table 1 summarizes the unique eligible participants by activity status.
-Sex and race/ethnicity percentages use the full activity-status group as
-the denominator. BMI and Pulse means use available observations, with
-their valid and missing counts shown explicitly.
+Table [Table 6](#tbl-nhanes-characteristics) summarizes the unique
+eligible participants by activity status. Sex and race/ethnicity
+percentages use each full activity-status group as the denominator. BMI
+and measured-pulse means use available observations, with valid and
+missing counts shown explicitly.
 
 Code
 
 ``` r
-knitr::kable(table1, row.names = FALSE, caption = "Table 1. Participant characteristics by physical activity status")
+knitr::kable(table1, row.names = FALSE)
 ```
 
 | Characteristic | Inactive | Active |
@@ -442,13 +512,15 @@ knitr::kable(table1, row.names = FALSE, caption = "Table 1. Participant characte
 | Race/ethnicity: Mexican | 152 (19.3%) | 132 (11.2%) |
 | Race/ethnicity: White | 349 (44.3%) | 660 (55.9%) |
 | Race/ethnicity: Other | 69 (8.8%) | 132 (11.2%) |
-| BMI, mean (SD); available and missing | 29.3 (8.0); available n = 782; missing = 6 | 27.7 (6.5); available n = 1173; missing = 7 |
-| Pulse, mean (SD); available and missing | 76.4 (12.2); available n = 745; missing = 43 | 73.2 (11.3); available n = 1125; missing = 55 |
+| BMI, mean (SD); available and missing n | 29.3 (8.0); available n = 782; missing n = 6 | 27.7 (6.5); available n = 1173; missing n = 7 |
+| Measured pulse, mean (SD); available and missing n | 76.4 (12.2); available n = 745; missing n = 43 | 73.2 (11.3); available n = 1125; missing n = 55 |
 
-Table 1. Participant characteristics by physical activity status
+Table 6: Participant characteristics by physical activity status. Sex
+and race/ethnicity percentages use each group’s total N;
+continuous-variable means use available observations.
 
-The overall Pulse distribution and the activity-group distributions are
-shown below. The boxplot describes the unadjusted difference; the
+The overall measured-pulse distribution and activity-group distributions
+are shown below. The boxplot describes the unadjusted difference; the
 regression estimates provide the adjusted comparison.
 
 Code
@@ -459,7 +531,7 @@ hist_plot
 
 ![](nhanes-analysis_files/figure-html/fig-pulse-distribution-1.png)
 
-Figure 1: Distribution of measured Pulse rate in the unique-ID
+Figure 1: Distribution of measured pulse rate in the unique-participant
 participation sample.
 
 Code
@@ -475,30 +547,34 @@ participation.
 
 ### 5.2 Physical Activity Participation
 
-In the unadjusted model, active participants had an estimated mean pulse
-3.16 bpm lower than inactive participants. After demographic adjustment,
-the estimated difference was -3.045 bpm (95% CI -4.116 to -1.973; p =
-2.86e-08). The adjustment modestly attenuated the association.
+In the unadjusted model, active participants had an estimated mean
+measured pulse 3.16 bpm lower than inactive participants. After
+demographic adjustment, the mean difference was -3.045 bpm (95% CI
+\[-4.116, -1.973\]; p-value = 2.86e-08). The adjustment modestly
+attenuated the association.
 
 Code
 
 ``` r
-knitr::kable(regression_display(main_regression), row.names = FALSE, digits = 3, caption = "Participation regression estimates")
+knitr::kable(regression_display(main_regression), row.names = FALSE, digits = 3)
 ```
 
-| Model | N | Estimate (bpm) | Standard error | 95% CI lower | 95% CI upper | P-value | Predictor |
-|:---|---:|---:|---:|---:|---:|:---|:---|
-| Unadjusted | 1870 | -3.164 | 0.549 | -4.242 | -2.087 | 9.89e-09 | Active vs inactive |
-| Demographically adjusted | 1870 | -3.045 | 0.546 | -4.116 | -1.973 | 2.86e-08 | Active vs inactive |
+| Model | N participants | Estimate (bpm) | Standard error | P-value | 95% CI |
+|:---|---:|---:|---:|:---|:---|
+| Unadjusted | 1870 | -3.164 | 0.549 | 9.89e-09 | \[-4.242, -2.087\] |
+| Demographically adjusted | 1870 | -3.045 | 0.546 | 2.86e-08 | \[-4.116, -1.973\] |
 
-Participation regression estimates
+Table 7: Unadjusted and demographically adjusted participation
+regression estimates. Both models use the same unique participants; No
+is the reference category.
 
 ### 5.3 Weekly Activity Frequency
 
 Among active participants in 2009–2010, each additional reported
-activity day per week was associated with an estimated 0.627 bpm lower
-Pulse (95% CI -1.129 to -0.125; p = 0.0144). This is a fitted linear
-association, not evidence of a verified linear or causal dose-response.
+activity day per week was associated with 0.627 bpm lower measured pulse
+on average (95% CI \[-1.129, -0.125\]; p-value = 0.014). This is an
+average fitted linear association, not evidence of a verified linear or
+causal dose-response.
 
 Code
 
@@ -508,9 +584,10 @@ frequency_plot
 
 ![](nhanes-analysis_files/figure-html/fig-pulse-frequency-1.png)
 
-Figure 3: Unadjusted mean Pulse by reported activity days per week.
-Error bars show 95% t-based confidence intervals; labels show group
-sample sizes.
+Figure 3: Unadjusted mean measured pulse by reported activity days per
+week among active participants in the 2009–2010 survey cycle. Error bars
+show 95% t-based confidence intervals; x-axis labels show group sample
+sizes.
 
 The plotted unadjusted group means are not strictly monotonic across
 activity days. The higher-frequency groups are smaller, particularly the
@@ -521,18 +598,20 @@ dose-response pattern.
 Code
 
 ``` r
-knitr::kable(regression_display(frequency_results, "Activity days per week", "bpm per additional activity day per week"), row.names = FALSE, digits = 3, caption = "Primary and supplementary activity-frequency regression estimates")
+knitr::kable(regression_display(frequency_results, "Activity days per week", "bpm per additional activity day per week"), row.names = FALSE, digits = 3)
 ```
 
-| Analysis | N | Estimate (bpm per additional activity day per week) | Standard error | 95% CI lower | 95% CI upper | P-value |
-|:---|---:|---:|---:|---:|---:|:---|
-| Primary unadjusted | 571 | -0.640 | 0.261 | -1.153 | -0.128 | 1.44e-02 |
-| Primary adjusted | 571 | -0.627 | 0.256 | -1.129 | -0.125 | 1.44e-02 |
-| NHANESraw exploratory adjusted | 1125 | -0.452 | 0.185 | -0.815 | -0.089 | 1.46e-02 |
-| Cycle-specific 2009_10 | 571 | -0.627 | 0.256 | -1.129 | -0.125 | 1.44e-02 |
-| Cycle-specific 2011_12 | 554 | -0.310 | 0.270 | -0.841 | 0.220 | 2.51e-01 |
+| Analysis | N participants | Estimate (bpm per additional activity day per week) | Standard error | P-value | 95% CI |
+|:---|---:|---:|---:|:---|:---|
+| Primary unadjusted | 571 | -0.640 | 0.261 | 0.014 | \[-1.153, -0.128\] |
+| Primary adjusted | 571 | -0.627 | 0.256 | 0.014 | \[-1.129, -0.125\] |
+| NHANESraw exploratory adjusted | 1125 | -0.452 | 0.185 | 0.015 | \[-0.815, -0.089\] |
+| Cycle-specific 2009_10 | 571 | -0.627 | 0.256 | 0.014 | \[-1.129, -0.125\] |
+| Cycle-specific 2011_12 | 554 | -0.310 | 0.270 | 0.251 | \[-0.841, 0.220\] |
 
-Primary and supplementary activity-frequency regression estimates
+Table 8: Primary 2009–2010 and supplementary NHANESraw
+activity-frequency regression estimates. The supplementary analysis uses
+matched source values and adjusts for survey cycle.
 
 The NHANESraw supplementary estimate is exploratory. The combined
 adjusted association was -0.452 bpm per additional day; cycle-specific
@@ -541,59 +620,72 @@ values do not establish that the slopes differ between cycles.
 
 ### 5.4 Sex-Specific Associations
 
-The sex interaction model estimated associations of -3.221 bpm in males
-and -2.882 bpm in females. The interaction estimate was 0.34 bpm (95% CI
--1.782 to 2.461; p = 0.753). There was no statistically significant
-evidence of effect modification by sex; this does not demonstrate
-identical associations.
+The sex interaction model estimated an activity-participation
+association of -3.221 bpm in males (95% CI \[-4.760, -1.683\]) and
+-2.882 bpm in females (95% CI \[-4.360, -1.404\]). The female-minus-male
+interaction coefficient was 0.340 bpm (95% CI \[-1.782, 2.461\]; p-value
+= 0.753). There was no statistically significant evidence of effect
+modification by sex; this does not demonstrate identical associations.
+Both subgroup contrasts were estimated from the full 1,870-participant
+interaction model.
 
 Code
 
 ``` r
 sex_counts_display <- sex_counts
-names(sex_counts_display) <- c("Sex", "Activity status", "Participants")
-knitr::kable(sex_counts_display, row.names = FALSE, caption = "Participants by sex and physical activity status")
+sex_counts_display$Sex <- factor(sex_counts_display$Sex, levels = c("male", "female"), labels = c("Male", "Female"))
+sex_counts_display$PhysActive <- factor(sex_counts_display$PhysActive, levels = c("No", "Yes"), labels = c("Inactive", "Active"))
+names(sex_counts_display) <- c("Sex", "Physical activity status", "Participants")
+knitr::kable(sex_counts_display, row.names = FALSE)
 ```
 
-| Sex    | Activity status | Participants |
-|:-------|:----------------|-------------:|
-| male   | No              |          329 |
-| female | No              |          416 |
-| male   | Yes             |          607 |
-| female | Yes             |          518 |
+| Sex    | Physical activity status | Participants |
+|:-------|:-------------------------|-------------:|
+| Male   | Inactive                 |          329 |
+| Female | Inactive                 |          416 |
+| Male   | Active                   |          607 |
+| Female | Active                   |          518 |
 
-Participants by sex and physical activity status
+Table 9: Participants by sex and physical activity status in the
+interaction-model sample.
 
 Code
 
 ``` r
 sex_display <- sex_table
-names(sex_display) <- c("Sex", "Estimate (bpm)", "Standard error", "95% CI lower", "95% CI upper", "P-value", "Subgroup N", "Interaction model N")
-sex_display$`P-value` <- formatC(as.numeric(sex_display$`P-value`), format = "e", digits = 2)
-knitr::kable(sex_display, row.names = FALSE, digits = 3, caption = "Sex-specific contrasts from the full interaction model")
+sex_display$`95% CI` <- sprintf("[%.3f, %.3f]", sex_display$conf_low, sex_display$conf_high)
+sex_display$`P-value` <- fmt_p(sex_display$p_value)
+sex_display <- sex_display[c("Sex", "estimate", "se", "95% CI", "P-value", "Subgroup N")]
+names(sex_display) <- c("Sex", "Estimate (bpm)", "Standard error", "95% CI", "P-value", "Subgroup participants (N)")
+knitr::kable(sex_display, row.names = FALSE, digits = 3)
 ```
 
-| Sex | Estimate (bpm) | Standard error | 95% CI lower | 95% CI upper | P-value | Subgroup N | Interaction model N |
-|:---|---:|---:|---:|---:|:---|---:|---:|
-| Male | -3.221 | 0.784 | -4.76 | -1.683 | 4.18e-05 | 936 | 1870 |
-| Female | -2.882 | 0.754 | -4.36 | -1.404 | 1.36e-04 | 934 | 1870 |
+| Sex | Estimate (bpm) | Standard error | 95% CI | P-value | Subgroup participants (N) |
+|:---|---:|---:|:---|:---|---:|
+| male | -3.221 | 0.784 | \[-4.760, -1.683\] | 4.18e-05 | 936 |
+| female | -2.882 | 0.754 | \[-4.360, -1.404\] | 1.36e-04 | 934 |
 
-Sex-specific contrasts from the full interaction model
+Table 10: Sex-specific activity contrasts from the full
+1,870-participant interaction model. Estimates are linear combinations
+using the fitted covariance matrix.
 
 Code
 
 ``` r
 interaction_display <- interaction_result
-names(interaction_display) <- c("Interaction estimate (bpm)", "95% CI lower", "95% CI upper", "P-value", "Standard error", "Interaction model N")
-interaction_display$`P-value` <- formatC(as.numeric(interaction_display$`P-value`), format = "e", digits = 2)
-knitr::kable(interaction_display, row.names = FALSE, digits = 3, caption = "Sex interaction coefficient")
+interaction_display$`95% CI` <- sprintf("[%.3f, %.3f]", interaction_display$conf_low, interaction_display$conf_high)
+interaction_display$`P-value` <- fmt_p(interaction_display$p_value)
+interaction_display <- interaction_display[c("estimate", "se", "95% CI", "P-value", "n")]
+names(interaction_display) <- c("Interaction coefficient (bpm)", "Standard error", "95% CI", "P-value", "Full interaction model participants (N)")
+knitr::kable(interaction_display, row.names = FALSE, digits = 3)
 ```
 
-| Interaction estimate (bpm) | 95% CI lower | 95% CI upper | P-value | Standard error | Interaction model N |
-|---:|---:|---:|:---|---:|---:|
-| 0.34 | -1.782 | 2.461 | 7.53e-01 | 1.082 | 1870 |
+| Interaction coefficient (bpm) | Standard error | 95% CI | P-value | Full interaction model participants (N) |
+|---:|---:|:---|:---|---:|
+| 0.34 | 1.082 | \[-1.782, 2.461\] | 0.753 | 1870 |
 
-Sex interaction coefficient
+Table 11: Female-minus-male interaction coefficient from the full
+participation model.
 
 Code
 
@@ -603,23 +695,28 @@ sex_plot
 
 ![](nhanes-analysis_files/figure-html/fig-sex-associations-1.png)
 
-Figure 4: Adjusted activity-participation association with Pulse within
-sex; estimates and 95% confidence intervals are contrasts from the full
-interaction model.
+Figure 4: Adjusted activity-participation associations with measured
+pulse by sex. Points and 95% confidence intervals are contrasts from the
+full interaction model.
 
 ### 5.5 Regression Diagnostics
 
 The diagnostic panels assess residual patterns, distributional
 departures, scale changes, and influence for the adjusted participation
-model. They support cautious use of conventional OLS inference, while
-the observational design and extreme residual tails remain relevant
-limitations.
+model. Labeled observation numbers are row indices in the complete-case
+sample, not participant IDs. They do not constitute complete
+verification of the assumptions for the other models.
 
 Code
 
 ``` r
-oldpar <- par(mfrow = c(2, 2))
-plot(m_adj, which = c(1, 2, 3, 4))
+oldpar <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1), oma = c(0, 0, 0, 0),
+              cex = .82, mgp = c(2.1, .65, 0))
+plot(m_adj, which = c(1, 2, 3, 4), sub.caption = "", id.n = 3, cex.id = .42,
+     col = academic_colors[["indigo"]],
+     panel = function(x, y, ...) graphics::panel.smooth(x, y,
+       col = academic_colors[["indigo"]], col.smooth = academic_colors[["terracotta"]]),
+     cook.col = academic_colors[["gold"]])
 par(oldpar)
 ```
 
@@ -627,7 +724,8 @@ par(oldpar)
 
 Figure 5: Diagnostic plots for the demographically adjusted
 participation model: residuals versus fitted, normal Q–Q,
-scale-location, and Cook’s distance.
+scale-location, and Cook’s distance. Labeled observations are
+complete-case row indices, not participant IDs.
 
 ## 6 Robustness: Sensitivity to Analytical Decisions
 
@@ -642,15 +740,16 @@ BMI.
 Code
 
 ``` r
-knitr::kable(regression_display(bmi_coefficients), row.names = FALSE, digits = 3, caption = "BMI sensitivity models fit on the same complete-case sample")
+knitr::kable(regression_display(bmi_coefficients), row.names = FALSE, digits = 3)
 ```
 
-| Model | N | Estimate (bpm) | Standard error | 95% CI lower | 95% CI upper | P-value | Predictor |
-|:---|---:|---:|---:|---:|---:|:---|:---|
-| BMI-complete demographic model | 1861 | -3.034 | 0.545 | -4.103 | -1.965 | 2.99e-08 | Active vs inactive |
-| BMI-adjusted model | 1861 | -2.624 | 0.535 | -3.673 | -1.576 | 9.98e-07 | Active vs inactive |
+| Model | N participants | Estimate (bpm) | Standard error | P-value | 95% CI |
+|:---|---:|---:|---:|:---|:---|
+| BMI-complete demographic model | 1861 | -3.034 | 0.545 | 2.99e-08 | \[-4.103, -1.965\] |
+| BMI-adjusted model | 1861 | -2.624 | 0.535 | 9.98e-07 | \[-3.673, -1.576\] |
 
-BMI sensitivity models fit on the same complete-case sample
+Table 12: Participation coefficients from both models fitted to the same
+BMI-complete participants.
 
 ### 6.2 Influence of Resampling
 
@@ -663,16 +762,18 @@ interval or P value for the resampled-record estimate.
 Code
 
 ``` r
-knitr::kable(resampling, row.names = FALSE, digits = 3, caption = "Resampling sensitivity: point estimates only; the resampled model N is a record count")
+resampling$Estimate <- sprintf("%.3f", resampling$Estimate)
+knitr::kable(resampling, row.names = FALSE, digits = 3)
 ```
 
-| Model | Records | Unique.participant.IDs | Estimate |
-|:---|---:|---:|---:|
+| Model | Records | Unique participant IDs | Estimate |
+|:---|---:|---:|:---|
 | Unique-ID adjusted model | 1870 | 1870 | -3.045 |
 | Original resampled-record adjusted model | 2851 | 1870 | -2.642 |
 
-Resampling sensitivity: point estimates only; the resampled model N is a
-record count
+Table 13: Unique-participant and original resampled-record estimates.
+Record and unique-ID counts are shown; no independent-record confidence
+interval is reported for the resampled model.
 
 ### 6.3 Alternative Activity Frequency Data
 
@@ -763,15 +864,15 @@ activity caused lower pulse.
 ChatGPT web was used during project development for research planning,
 discussion of statistical methods, explanations of R and NHANES data
 characteristics, data-quality investigation ideas, interpretation
-discussions, and report-structure planning. Codex was used for code
-implementation, debugging, data analysis, testing, visualization, and
-report integration. In this review phase, Codex was asked to “correct
-the Table 1 and regression table displays,” “verify the frequency sample
-counts and affected participant IDs,” “check figure labels and
-captions,” and “validate the vignette in package build and check.” The
-student should review the calculations, scientific interpretation,
-citations, and final submission for accuracy and course-policy
-compliance.
+discussions, and report-structure planning. OpenAI Codex was used for
+code implementation, debugging, analysis execution, tests,
+visualization, and report integration. In this final audit, Codex was
+asked to “correct the empty regional stacked bar chart,” “verify all
+interactive heatmap color values against the source proportions,” and
+“audit report tables, figures, citations, and website rendering without
+changing the approved analyses.” This disclosure records AI assistance;
+the student remains responsible for confirming understanding, accuracy,
+and course-policy compliance.
 
 ## References
 

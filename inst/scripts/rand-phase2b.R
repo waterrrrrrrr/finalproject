@@ -1,6 +1,26 @@
 # Phase 2B: regional associations and state-level robustness checks.
 root <- if (file.exists("DESCRIPTION")) "." else file.path("..", "..")
 source(file.path(root, "R", "rand-analysis.R"))
+academic_colors <- c(cream = "#F4F1DE", terracotta = "#DF7A5E", indigo = "#3C405B",
+                     sage = "#82B29A", gold = "#F2CC8E")
+region_colors <- c(Northeast = academic_colors[["indigo"]], Midwest = academic_colors[["sage"]],
+                   South = academic_colors[["gold"]], West = academic_colors[["terracotta"]])
+model_colors <- c("M1: Region" = academic_colors[["indigo"]],
+                  "M2: Region + year" = academic_colors[["sage"]],
+                  "M3: Region + period" = academic_colors[["terracotta"]],
+                  "M4: Region + period + law class" = academic_colors[["gold"]])
+academic_theme <- function(base_size = 11) {
+  ggplot2::theme_minimal(base_size = base_size) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid.major = ggplot2::element_line(color = "#E5E5E5", linewidth = .35),
+      panel.grid.minor = ggplot2::element_line(color = "#F0F0F0", linewidth = .25)
+    )
+}
 out_dir <- file.path(root, "results", "phase2b")
 fig_dir <- file.path(out_dir, "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
@@ -212,39 +232,39 @@ if (nrow(loo) != 50L) stop("Leave-one-state-out output must include all 50 state
 
 # Static figures.
 plot_effects <- regional_effects
-plot_effects$Inference <- ifelse(grepl("Model 4", plot_effects$Model), "Model-based, not clustered", "State-clustered HC1")
+plot_effects$Inference <- ifelse(grepl("Model 4", plot_effects$Model), "Model-based Wald", "State-clustered HC1")
 plot_effects$Model <- factor(plot_effects$Model, levels = names(formulas),
                              labels = c("M1: Unadjusted", "M2: + Linear year",
                                         "M3: + Period", "M4: + Law class (BR)"))
-plot_effects$Region <- factor(plot_effects$Region, levels = c("Northeast", "South", "West"))
+model_labels <- c("M1: Unadjusted" = "M1: Region",
+                  "M2: + Linear year" = "M2: Region + year",
+                  "M3: + Period" = "M3: Region + period",
+                  "M4: + Law class (BR)" = "M4: Region + period + law class")
+plot_effects$model_label <- factor(unname(model_labels[as.character(plot_effects$Model)]),
+                                   levels = names(model_colors))
+plot_effects$Region <- factor(plot_effects$Region, levels = c("West", "South", "Northeast"))
 ggplot2::ggsave(file.path(fig_dir, "regional-odds-ratio-comparison.png"),
-  ggplot2::ggplot(plot_effects, ggplot2::aes(odds_ratio, Region, color = Model, shape = Inference)) +
-    ggplot2::geom_vline(xintercept = 1, linetype = 2, color = "grey50") +
-    ggplot2::geom_errorbar(ggplot2::aes(xmin = or_ci_low, xmax = or_ci_high),
-                           orientation = "y", position = ggplot2::position_dodge(width = .65), width = .18) +
-    ggplot2::geom_point(position = ggplot2::position_dodge(width = .65), size = 2.4) +
-    ggplot2::scale_x_log10() +
-    ggplot2::scale_color_manual(values = c("#6F8795", "#B18A62", "#547A95", "#806B8A")) +
-    ggplot2::guides(color = ggplot2::guide_legend(nrow = 2, byrow = TRUE),
-                    shape = ggplot2::guide_legend(nrow = 1)) +
-    ggplot2::labs(title = "Regional odds ratios relative to the Midwest",
-                  x = "Odds ratio (log scale)", y = NULL, color = "Model", shape = "Uncertainty") +
-    ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = "bottom", legend.box = "vertical"),
+  rand_model_effect_plot(plot_effects, model_colors) +
+    ggplot2::labs(title = "Regional odds ratios relative to the Midwest"),
   width = 10, height = 6.5, dpi = 160)
 
 weighted_long <- rbind(
   data.frame(Region = weighted$Region, Weighting = "Entry-weighted", proportion = weighted$entry_weighted_proportion),
-  data.frame(Region = weighted$Region, Weighting = "State-weighted", proportion = weighted$state_weighted_proportion)
+  data.frame(Region = weighted$Region, Weighting = "Equally state-weighted", proportion = weighted$state_weighted_proportion)
 )
 weighted_long$Region <- factor(weighted_long$Region, levels = rand_region_levels())
+weighted_long$label <- sprintf("%.1f%%", 100 * weighted_long$proportion)
 ggplot2::ggsave(file.path(fig_dir, "entry-vs-state-weighted.png"),
   ggplot2::ggplot(weighted_long, ggplot2::aes(Region, proportion, fill = Weighting)) +
     ggplot2::geom_col(position = ggplot2::position_dodge(width = .76), width = .68) +
-    ggplot2::scale_fill_manual(values = c("Entry-weighted" = "#547A95", "State-weighted" = "#B18A62")) +
-    ggplot2::scale_y_continuous(labels = function(x) paste0(round(100 * x), "%"), limits = c(0, 1)) +
+    ggplot2::geom_text(ggplot2::aes(label = label), position = ggplot2::position_dodge(width = .76),
+                       vjust = 1.2, size = 2.9, color = "#252525") +
+    ggplot2::scale_fill_manual(values = c("Entry-weighted" = academic_colors[["sage"]], "Equally state-weighted" = academic_colors[["gold"]])) +
+    ggplot2::scale_y_continuous(labels = function(x) paste0(round(100 * x), "%"), breaks = seq(0, 1, .2),
+                                limits = c(0, 1), expand = ggplot2::expansion(mult = c(0, .02))) +
     ggplot2::labs(title = "Regional restrictive-entry proportions by weighting",
                   x = NULL, y = "Restrictive entries (%)", fill = "Weighting") +
-    ggplot2::theme_minimal(base_size = 11), width = 8, height = 5, dpi = 160)
+    academic_theme(), width = 8, height = 5, dpi = 160)
 
 loo$Region <- factor(loo$Region, levels = rand_region_levels())
 loo$State_plot <- stats::reorder(loo$State, loo$absolute_change_pp)
@@ -258,25 +278,14 @@ ggplot2::ggsave(file.path(fig_dir, "leave-one-state-out-influence.png"),
     ggplot2::geom_text(data = most_influential, ggplot2::aes(label = State),
                        nudge_y = .28, show.legend = FALSE, size = 2.8) +
     ggplot2::facet_grid(Region ~ ., scales = "free_y", space = "free_y") +
-    ggplot2::scale_color_manual(values = c(Northeast = "#547A95", Midwest = "#72958D",
-                                           South = "#B18A62", West = "#806B8A")) +
+    ggplot2::scale_color_manual(values = region_colors) +
     ggplot2::labs(title = "Change in regional share after omitting each state",
                   x = "Change in restrictive proportion (percentage points)", y = NULL) +
-    ggplot2::theme_minimal(base_size = 9) + ggplot2::theme(legend.position = "none"),
-  width = 8, height = 10, dpi = 160)
+    academic_theme(9) + ggplot2::theme(legend.position = "none"),
+  width = 8, height = 12.5, dpi = 160)
 
-loo_range <- merge(weighted, loo_summary, by = "Region", sort = FALSE)
-loo_range$Region <- factor(loo_range$Region, levels = rand_region_levels())
 ggplot2::ggsave(file.path(fig_dir, "leave-one-state-out-regional-range.png"),
-  ggplot2::ggplot(loo_range, ggplot2::aes(y = Region)) +
-    ggplot2::geom_segment(ggplot2::aes(x = loo_minimum, xend = loo_maximum, yend = Region),
-                          linewidth = 1.1, color = "#8AA0AA") +
-    ggplot2::geom_point(ggplot2::aes(x = entry_weighted_proportion), color = "#B18A62", size = 2.8) +
-    ggplot2::scale_x_continuous(labels = function(x) paste0(round(100 * x), "%"), limits = c(0, 1)) +
-    ggplot2::labs(title = "Regional shares and leave-one-state-out ranges",
-                  x = "Restrictive entries (%)", y = NULL,
-                  caption = "Point: full entry-weighted proportion; line: minimum–maximum after omitting one state.") +
-    ggplot2::theme_minimal(base_size = 11), width = 8, height = 5, dpi = 160)
+  rand_loo_range_plot(weighted, loo_summary), width = 8, height = 5, dpi = 160)
 
 package_versions <- data.frame(package = required_packages,
                                version = vapply(required_packages, function(p) as.character(utils::packageVersion(p)), character(1)))
