@@ -23,7 +23,7 @@ Although the studies address different scientific questions, they share a method
 **Findings.** The estimated participation association remained negative across the examined sensitivity analyses. These findings are consistent with an association between physical activity and lower measured pulse, while demonstrating how data reliability and the definition of observational units influence statistical analysis. The cross-sectional design does not establish a causal effect.
 
 <figure>
-<img src="https://raw.githubusercontent.com/waterrrrrrrr/finalproject/project-cleanup-dec14/docs/images/homepage-nhanes-frequency.png" alt="Unadjusted mean measured pulse by reported activity days per week among active participants in the 2009–2010 survey cycle; error bars show 95% confidence intervals and x-axis labels show group sample sizes." style="display: block; max-width: 100%; height: auto;">
+<img src="man/figures/homepage-nhanes-frequency.png" alt="Unadjusted mean measured pulse by reported activity days per week among active participants in the 2009–2010 survey cycle; error bars show 95% confidence intervals and x-axis labels show group sample sizes." style="display: block; max-width: 100%; height: auto;">
 <figcaption><em>Figure 1. Unadjusted mean pulse by reported activity days per week among active participants in the 2009–2010 survey cycle. Error bars show 95% confidence intervals; labels indicate group sample sizes.</em></figcaption>
 </figure>
 
@@ -40,7 +40,7 @@ Although the studies address different scientific questions, they share a method
 **Findings.** Legislative-entry composition varied substantially across regions without a uniform temporal trend. The restrictive shares in the Midwest and South were lower in 2005–2009 (26.7% and 31.6%, respectively) than in 2000–2004. The Northeast and West remained the two highest-ranked regions under both entry-weighted and equally state-weighted summaries. Equal state weighting reduced the West's restrictive share by approximately 18.3 percentage points, from 82.2% to 63.9%, and the relative ordering of the South and Midwest was sensitive to weighting and individual state contributions. These findings describe recorded legislative entries, not current legal strictness or policy effectiveness.
 
 <figure>
-<img src="https://raw.githubusercontent.com/waterrrrrrrr/finalproject/project-cleanup-dec14/docs/images/homepage-rand-heatmap.png" alt="Restrictive-entry percentages by U.S. region and five-year period; cell labels show percentages and eligible entry counts, and asterisks identify cells with fewer than 20 entries." style="display: block; max-width: 100%; height: auto;">
+<img src="man/figures/homepage-rand-heatmap.png" alt="Restrictive-entry percentages by U.S. region and five-year period; cell labels show percentages and eligible entry counts, and asterisks identify cells with fewer than 20 entries." style="display: block; max-width: 100%; height: auto;">
 <figcaption><em>Figure 2. Restrictive-entry percentages by region and five-year period. Cell labels show percentages and entry counts; asterisks indicate N &lt; 20.</em></figcaption>
 </figure>
 

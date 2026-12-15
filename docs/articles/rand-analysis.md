@@ -444,7 +444,7 @@ effect counts and the denominator. Gray denotes no records, and an
 asterisk marks N \< 20.
 
 [View the static heatmap fallback used on the project
-homepage](https://raw.githubusercontent.com/waterrrrrrrr/finalproject/project-cleanup-dec14/docs/images/homepage-rand-heatmap.png).
+homepage](https://waterrrrrrrr.github.io/finalproject/reference/figures/homepage-rand-heatmap.png).
 
 ### 5.3 Law Class Composition
 

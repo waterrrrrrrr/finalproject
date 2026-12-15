@@ -224,6 +224,81 @@ rand_region_composition_plot <- function(data) {
     )
 }
 
+rand_model_effect_plot <- function(data, model_colors,
+                                  region_levels = c("West", "South", "Northeast"),
+                                  state_inference = "State-clustered HC1",
+                                  model_inference = "Model-based Wald") {
+  if (!requireNamespace("ggplot2", quietly = TRUE)) {
+    stop("The ggplot2 package is required to create plots.")
+  }
+  required <- c("odds_ratio", "or_ci_low", "or_ci_high", "Region",
+                "model_label", "Inference")
+  if (!all(required %in% names(data))) {
+    stop("Data must contain: ", paste(required, collapse = ", "))
+  }
+  model_order <- names(model_colors)
+  if (length(model_order) != 4L || anyDuplicated(model_order)) {
+    stop("model_colors must name the four models in display order.")
+  }
+  if (!all(as.character(data$model_label) %in% model_order) ||
+      !all(as.character(data$Region) %in% region_levels) ||
+      !all(as.character(data$Inference) %in% c(state_inference, model_inference))) {
+    stop("Plot data contains an unknown model, region, or inference label.")
+  }
+
+  out <- data
+  out$model_label <- factor(as.character(out$model_label), levels = model_order)
+  out$Region <- factor(as.character(out$Region), levels = region_levels)
+  model_offset <- (match(as.character(out$model_label), model_order) -
+                     (length(model_order) + 1) / 2) * .18
+  out$plot_y <- match(as.character(out$Region), region_levels) + model_offset
+
+  shared_aes <- ggplot2::aes(
+    x = odds_ratio, y = plot_y, color = model_label,
+    shape = Inference, group = model_label
+  )
+  ggplot2::ggplot(out, shared_aes) +
+    ggplot2::geom_vline(xintercept = 1, linetype = 2, color = "grey55") +
+    ggplot2::geom_errorbar(
+      ggplot2::aes(xmin = or_ci_low, xmax = or_ci_high, linetype = Inference),
+      orientation = "y", position = "identity", width = .18, linewidth = .8
+    ) +
+    ggplot2::geom_point(position = "identity", size = 2.2) +
+    ggplot2::scale_x_log10() +
+    ggplot2::scale_y_continuous(
+      breaks = seq_along(region_levels), labels = region_levels,
+      limits = c(.5, length(region_levels) + .5),
+      expand = ggplot2::expansion(mult = 0)
+    ) +
+    ggplot2::scale_color_manual(values = model_colors, breaks = model_order) +
+    ggplot2::scale_shape_manual(values = stats::setNames(c(16, 17),
+      c(state_inference, model_inference))) +
+    ggplot2::scale_linetype_manual(
+      values = stats::setNames(c("solid", "22"), c(state_inference, model_inference)),
+      guide = "none"
+    ) +
+    ggplot2::guides(
+      color = ggplot2::guide_legend(nrow = 2, byrow = TRUE),
+      shape = ggplot2::guide_legend(nrow = 1)
+    ) +
+    ggplot2::labs(
+      x = "Odds ratio relative to Midwest (log scale)", y = NULL,
+      color = "Model", shape = "Uncertainty"
+    ) +
+    ggplot2::theme_minimal(base_size = 10) +
+    ggplot2::theme(
+      text = ggplot2::element_text(color = "#252525"),
+      axis.text = ggplot2::element_text(color = "#252525"),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.grid.major = ggplot2::element_line(color = "#E5E5E5", linewidth = .35),
+      panel.grid.minor = ggplot2::element_line(color = "#F0F0F0", linewidth = .25),
+      legend.position = "bottom", legend.box = "vertical",
+      legend.text = ggplot2::element_text(size = 8.5)
+    )
+}
+
 rand_region_period_heatmap_plot <- function(data, small_cell_n = 20L) {
   if (!requireNamespace("ggplot2", quietly = TRUE)) {
     stop("The ggplot2 package is required to create plots.")

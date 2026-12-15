@@ -41,7 +41,8 @@ if (file.exists("R/rand-analysis.R")) {
                "rand_entry_summary", "rand_region_period_heatmap_data",
                "rand_heatmap_text_colour",
                "rand_region_effect_data", "rand_region_composition_plot",
-               "rand_region_period_heatmap_plot", "rand_plotly_region_period_heatmap",
+               "rand_model_effect_plot", "rand_region_period_heatmap_plot",
+               "rand_plotly_region_period_heatmap",
                "rand_loo_range_plot",
                "rand_prepare_regression_data", "rand_region_association",
                "rand_weighted_region_summary", "rand_leave_one_state_out",
@@ -252,26 +253,9 @@ model_labels <- c("M1: Region only" = "M1: Region",
                   "M4: Region + period + law class (bias-reduced)" = "M4: Region + period + law class")
 model_effects$model_label <- factor(unname(model_labels[as.character(model_effects$Model)]),
                                     levels = names(model_colors))
-model_effects$Uncertainty <- ifelse(model_effects$Model == names(forms)[4],
+model_effects$Inference <- ifelse(model_effects$Model == names(forms)[4],
   "Model-based Wald", "State-clustered HC1")
-model_plot <- ggplot2::ggplot(model_effects,
-  ggplot2::aes(odds_ratio, Region, color = model_label, shape = Uncertainty)) +
-  ggplot2::geom_vline(xintercept = 1, linetype = 2, color = "grey55") +
-  ggplot2::geom_errorbar(ggplot2::aes(xmin = or_ci_low, xmax = or_ci_high,
-                                      linetype = Uncertainty),
-    orientation = "y", position = ggplot2::position_dodge(width = .72),
-    width = .18, linewidth = .8) +
-  ggplot2::geom_point(position = ggplot2::position_dodge(width = .72), size = 2.2) +
-  ggplot2::scale_x_log10() +
-  ggplot2::scale_color_manual(values = model_colors) +
-  ggplot2::scale_shape_manual(values = c("State-clustered HC1" = 16, "Model-based Wald" = 17)) +
-  ggplot2::scale_linetype_manual(values = c("State-clustered HC1" = "solid", "Model-based Wald" = "22"), guide = "none") +
-  ggplot2::guides(color = ggplot2::guide_legend(nrow = 2, byrow = TRUE),
-                  shape = ggplot2::guide_legend(nrow = 1)) +
-  ggplot2::labs(x = "Odds ratio relative to Midwest (log scale)", y = NULL,
-                color = "Model", shape = "Uncertainty") +
-  academic_theme(10) +
-  ggplot2::theme(legend.position = "bottom", legend.box = "vertical", legend.text = ggplot2::element_text(size = 8.5))
+model_plot <- rand_model_effect_plot(model_effects, model_colors)
 
 weighted_long <- rbind(
   data.frame(Region = weighted$Region, Weighting = "Entry-weighted", share = weighted$entry_weighted_proportion),
@@ -512,7 +496,7 @@ annual_plot
 interactive_heat
 ```
 
-[View the static heatmap fallback used on the project homepage](https://raw.githubusercontent.com/waterrrrrrrr/finalproject/project-cleanup-dec14/docs/images/homepage-rand-heatmap.png).
+[View the static heatmap fallback used on the project homepage](https://waterrrrrrrr.github.io/finalproject/reference/figures/homepage-rand-heatmap.png).
 
 ### Law Class Composition
 

@@ -57,7 +57,7 @@ design does not establish a causal effect.
 ![Unadjusted mean measured pulse by reported activity days per week
 among active participants in the 2009–2010 survey cycle; error bars show
 95% confidence intervals and x-axis labels show group sample
-sizes.](https://raw.githubusercontent.com/waterrrrrrrr/finalproject/project-cleanup-dec14/docs/images/homepage-nhanes-frequency.png)
+sizes.](reference/figures/homepage-nhanes-frequency.png)
 
 *Figure 1. Unadjusted mean pulse by reported activity days per week
 among active participants in the 2009–2010 survey cycle. Error bars show
@@ -104,7 +104,7 @@ effectiveness.
 ![Restrictive-entry percentages by U.S. region and five-year period;
 cell labels show percentages and eligible entry counts, and asterisks
 identify cells with fewer than 20
-entries.](https://raw.githubusercontent.com/waterrrrrrrr/finalproject/project-cleanup-dec14/docs/images/homepage-rand-heatmap.png)
+entries.](reference/figures/homepage-rand-heatmap.png)
 
 *Figure 2. Restrictive-entry percentages by region and five-year period.
 Cell labels show percentages and entry counts; asterisks indicate N \<

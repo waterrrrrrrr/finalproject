@@ -142,6 +142,46 @@ testthat::test_that("regional composition plot uses complete within-region propo
   testthat::expect_equal(as.numeric(tapply(bars$ymax - bars$ymin, bars$x, sum)), rep(1, 4))
 })
 
+testthat::test_that("regional odds-ratio points and intervals stay keyed to model estimates", {
+  testthat::skip_if_not_installed("ggplot2")
+  model_colors <- c("M1: Region" = "#3C405B", "M2: Region + year" = "#82B29A",
+                    "M3: Region + period" = "#DF7A5E",
+                    "M4: Region + period + law class" = "#F2CC8E")
+  model_order <- names(model_colors)
+  model_data <- expand.grid(
+    model_label = model_order,
+    Region = c("West", "South", "Northeast"),
+    stringsAsFactors = FALSE
+  )
+  model_data$odds_ratio <- exp(seq(-.3, .8, length.out = 12L))
+  model_data$or_ci_low <- model_data$odds_ratio * .72
+  model_data$or_ci_high <- model_data$odds_ratio * 1.31
+  model_data$Inference <- ifelse(model_data$model_label == model_order[4L],
+                                 "Model-based Wald", "State-clustered HC1")
+  plot <- rand_model_effect_plot(model_data, model_colors)
+  built <- ggplot2::ggplot_build(plot)
+  intervals <- built$data[[2L]]
+  points <- built$data[[3L]]
+
+  testthat::expect_equal(nrow(points), 12L)
+  testthat::expect_equal(nrow(intervals), 12L)
+  testthat::expect_equal(length(unique(points$y)), 12L)
+  testthat::expect_identical(points$y, intervals$y)
+
+  expected <- plot$data[match(points$y, plot$data$plot_y), , drop = FALSE]
+  expected_colours <- unname(model_colors[as.character(expected$model_label)])
+  testthat::expect_equal(points$x, log10(expected$odds_ratio))
+  testthat::expect_equal(intervals$xmin, log10(expected$or_ci_low))
+  testthat::expect_equal(intervals$xmax, log10(expected$or_ci_high))
+  testthat::expect_identical(points$colour, expected_colours)
+  testthat::expect_identical(intervals$colour, expected_colours)
+
+  is_model4 <- as.character(expected$model_label) == model_order[4L]
+  testthat::expect_equal(points$shape, ifelse(is_model4, 17, 16))
+  testthat::expect_identical(as.character(intervals$linetype),
+                             ifelse(is_model4, "22", "solid"))
+})
+
 testthat::test_that("static heatmap separates percentage from secondary cell counts", {
   testthat::skip_if_not_installed("ggplot2")
   utils::data("gunleg", package = "finalproject", envir = environment())

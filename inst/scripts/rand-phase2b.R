@@ -5,10 +5,10 @@ academic_colors <- c(cream = "#F4F1DE", terracotta = "#DF7A5E", indigo = "#3C405
                      sage = "#82B29A", gold = "#F2CC8E")
 region_colors <- c(Northeast = academic_colors[["indigo"]], Midwest = academic_colors[["sage"]],
                    South = academic_colors[["gold"]], West = academic_colors[["terracotta"]])
-model_colors <- c("M1: Unadjusted" = academic_colors[["indigo"]],
-                  "M2: + Linear year" = academic_colors[["sage"]],
-                  "M3: + Period" = academic_colors[["terracotta"]],
-                  "M4: + Law class (BR)" = academic_colors[["gold"]])
+model_colors <- c("M1: Region" = academic_colors[["indigo"]],
+                  "M2: Region + year" = academic_colors[["sage"]],
+                  "M3: Region + period" = academic_colors[["terracotta"]],
+                  "M4: Region + period + law class" = academic_colors[["gold"]])
 academic_theme <- function(base_size = 11) {
   ggplot2::theme_minimal(base_size = base_size) +
     ggplot2::theme(
@@ -232,26 +232,20 @@ if (nrow(loo) != 50L) stop("Leave-one-state-out output must include all 50 state
 
 # Static figures.
 plot_effects <- regional_effects
-plot_effects$Inference <- ifelse(grepl("Model 4", plot_effects$Model), "Model-based, not clustered", "State-clustered HC1")
+plot_effects$Inference <- ifelse(grepl("Model 4", plot_effects$Model), "Model-based Wald", "State-clustered HC1")
 plot_effects$Model <- factor(plot_effects$Model, levels = names(formulas),
                              labels = c("M1: Unadjusted", "M2: + Linear year",
                                         "M3: + Period", "M4: + Law class (BR)"))
-plot_effects$Region <- factor(plot_effects$Region, levels = c("Northeast", "South", "West"))
+model_labels <- c("M1: Unadjusted" = "M1: Region",
+                  "M2: + Linear year" = "M2: Region + year",
+                  "M3: + Period" = "M3: Region + period",
+                  "M4: + Law class (BR)" = "M4: Region + period + law class")
+plot_effects$model_label <- factor(unname(model_labels[as.character(plot_effects$Model)]),
+                                   levels = names(model_colors))
+plot_effects$Region <- factor(plot_effects$Region, levels = c("West", "South", "Northeast"))
 ggplot2::ggsave(file.path(fig_dir, "regional-odds-ratio-comparison.png"),
-  ggplot2::ggplot(plot_effects, ggplot2::aes(odds_ratio, Region, color = Model, shape = Inference)) +
-    ggplot2::geom_vline(xintercept = 1, linetype = 2, color = "grey50") +
-    ggplot2::geom_errorbar(ggplot2::aes(xmin = or_ci_low, xmax = or_ci_high, linetype = Inference),
-                           orientation = "y", position = ggplot2::position_dodge(width = .65), width = .18) +
-    ggplot2::geom_point(position = ggplot2::position_dodge(width = .65), size = 2.4) +
-    ggplot2::scale_x_log10() +
-    ggplot2::scale_color_manual(values = model_colors) +
-    ggplot2::scale_shape_manual(values = c("State-clustered HC1" = 16, "Model-based, not clustered" = 17)) +
-    ggplot2::scale_linetype_manual(values = c("State-clustered HC1" = "solid", "Model-based, not clustered" = "22"), guide = "none") +
-    ggplot2::guides(color = ggplot2::guide_legend(nrow = 2, byrow = TRUE),
-                    shape = ggplot2::guide_legend(nrow = 1)) +
-    ggplot2::labs(title = "Regional odds ratios relative to the Midwest",
-                  x = "Odds ratio (log scale)", y = NULL, color = "Model", shape = "Uncertainty") +
-    academic_theme(10) + ggplot2::theme(legend.position = "bottom", legend.box = "vertical"),
+  rand_model_effect_plot(plot_effects, model_colors) +
+    ggplot2::labs(title = "Regional odds ratios relative to the Midwest"),
   width = 10, height = 6.5, dpi = 160)
 
 weighted_long <- rbind(

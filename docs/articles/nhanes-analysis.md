@@ -710,9 +710,9 @@ verification of the assumptions for the other models.
 Code
 
 ``` r
-oldpar <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1), oma = c(0, 0, 1, 0),
+oldpar <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1), oma = c(0, 0, 0, 0),
               cex = .82, mgp = c(2.1, .65, 0))
-plot(m_adj, which = c(1, 2, 3, 4), id.n = 3, cex.id = .55,
+plot(m_adj, which = c(1, 2, 3, 4), sub.caption = "", id.n = 3, cex.id = .42,
      col = academic_colors[["indigo"]],
      panel = function(x, y, ...) graphics::panel.smooth(x, y,
        col = academic_colors[["indigo"]], col.smooth = academic_colors[["terracotta"]]),

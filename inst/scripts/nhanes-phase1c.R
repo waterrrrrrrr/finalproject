@@ -106,6 +106,16 @@ resampled <- resampled[complete.cases(resampled[c("Pulse", "PhysActive", "Age", 
 resampled$PhysActive <- relevel(factor(resampled$PhysActive), "No")
 resampled_model <- lm(Pulse ~ PhysActive + Age + Sex + Race1, data = resampled)
 unique_model <- lm(Pulse ~ PhysActive + Age + Sex + Race1, data = part)
+png(file.path(fig_dir, "model-diagnostics.png"), width = 1280, height = 1280, res = 160)
+oldpar <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1), oma = c(0, 0, 0, 0),
+              cex = .82, mgp = c(2.1, .65, 0))
+plot(unique_model, which = c(1, 2, 3, 4), sub.caption = "", id.n = 3, cex.id = .42,
+     col = academic_colors[["indigo"]],
+     panel = function(x, y, ...) graphics::panel.smooth(x, y,
+       col = academic_colors[["indigo"]], col.smooth = academic_colors[["terracotta"]]),
+     cook.col = academic_colors[["gold"]])
+par(oldpar)
+dev.off()
 resampling <- data.frame(model = c("Unique ID adjusted", "Original resampled records adjusted"),
                          estimate = c(coef(unique_model)["PhysActiveYes"], coef(resampled_model)["PhysActiveYes"]),
                          records = c(nrow(part), nrow(resampled)),
